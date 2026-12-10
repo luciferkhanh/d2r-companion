@@ -60,6 +60,9 @@ async function main() {
   const empty = `<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1440">${background(99, false)}</svg>`;
   await sharp(Buffer.from(empty)).png().toFile(path.join(OUT, 'synthetic-empty.png'));
   expected['synthetic-empty.png'] = { cursor: [1280, 720], box: null, quality: null, name: null, verdict: null, synthetic: true };
+  const darkEmpty = `<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1440"><rect width="2560" height="1440" fill="rgb(7,6,5)"/></svg>`;
+  await sharp(Buffer.from(darkEmpty)).png().toFile(path.join(OUT, 'synthetic-empty-dark.png'));
+  expected['synthetic-empty-dark.png'] = { cursor: [1280, 900], box: null, quality: null, name: null, verdict: null, synthetic: true };
   fs.writeFileSync(expectedPath, JSON.stringify(expected, null, 1));
   console.log('wrote', Object.keys(expected).length, 'fixtures');
 }

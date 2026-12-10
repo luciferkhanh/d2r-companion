@@ -43,14 +43,6 @@ async function showDetail(k, id) {
   }
 }
 
-function acceleratorFrom(e) {
-  const k = e.key;
-  if (['Control', 'Shift', 'Alt', 'Meta'].includes(k)) return null;
-  const mods = [e.ctrlKey && 'Ctrl', e.altKey && 'Alt', e.shiftKey && 'Shift'].filter(Boolean);
-  const key = k.length === 1 ? k.toUpperCase() : k === ' ' ? 'Space' : k;
-  return [...mods, key].join('+');
-}
-
 async function loadSettingsForm() {
   const s = await window.d2r.getSettings();
   $('#hotkey').value = s.hotkey;
@@ -76,8 +68,9 @@ $('#results').addEventListener('click', (e) => {
 });
 $('#hotkey').addEventListener('keydown', (e) => {
   e.preventDefault();
-  const acc = acceleratorFrom(e);
+  const acc = window.acceleratorFrom(e);
   if (acc) $('#hotkey').value = acc;
+  else if (!['Control', 'Shift', 'Alt', 'Meta'].includes(e.key)) $('#saveMsg').textContent = `Không dùng được phím “${e.key}”, chọn phím khác (vd: F8).`;
 });
 $('#opacity').addEventListener('input', () => { $('#opacityOut').textContent = `${Math.round($('#opacity').value * 100)}%`; });
 $('#settingsForm').addEventListener('submit', async (e) => {

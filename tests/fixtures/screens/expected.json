@@ -137,5 +137,16 @@
   "name": null,
   "verdict": null,
   "synthetic": true
+ },
+ "synthetic-empty-dark.png": {
+  "cursor": [
+   1280,
+   900
+  ],
+  "box": null,
+  "quality": null,
+  "name": null,
+  "verdict": null,
+  "synthetic": true
  }
 }

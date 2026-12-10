@@ -59,19 +59,33 @@ function createMainWindow(prefill) {
   if (prefill !== undefined) mainWin.webContents.once('did-finish-load', () => mainWin.webContents.send('prefill-search', prefill));
 }
 
+let pendingShow = false;
+
 function hideOverlay() {
   clearTimeout(hideTimer);
-  if (overlay && overlay.isVisible()) overlay.hide();
+  pendingShow = false;
+  if (overlay) {
+    overlay.setIgnoreMouseEvents(true, { forward: true }); // never leave the corner swallowing game clicks
+    if (overlay.isVisible()) overlay.hide();
+  }
   globalShortcut.unregister('Escape');
 }
 
+/** The renderer answers with the card height; the window is placed and shown then (see overlay-resize). */
 function showResult(result) {
+  overlay.setIgnoreMouseEvents(true, { forward: true });
+  pendingShow = true;
   overlay.webContents.send('lookup-result', result);
-  placeOverlay();
-  overlay.showInactive();
-  if (!globalShortcut.isRegistered('Escape')) globalShortcut.register('Escape', hideOverlay);
   clearTimeout(hideTimer);
   hideTimer = setTimeout(hideOverlay, settings.autoHideSec * 1000);
+}
+
+function onOverlayHeight(h) {
+  placeOverlay(h + 12);
+  if (!pendingShow) return;
+  pendingShow = false;
+  overlay.showInactive();
+  if (!globalShortcut.isRegistered('Escape')) globalShortcut.register('Escape', hideOverlay);
 }
 
 /** Grab the display under the cursor as RGBA, in physical pixels. */
@@ -95,6 +109,8 @@ async function onHotkey() {
   if (busy || !pipeline) return;
   busy = true;
   try {
+    // our own card must not end up in the screenshot on top of the next tooltip
+    if (overlay.isVisible()) { hideOverlay(); await new Promise((r) => setTimeout(r, 50)); }
     const t0 = Date.now();
     const { img, cursor } = await grabScreen(screen.getCursorScreenPoint());
     const grabMs = Date.now() - t0;
@@ -108,11 +124,19 @@ async function onHotkey() {
   }
 }
 
+let currentHotkey = null;
+
+/** Register the hotkey from settings; false (old one kept) when Electron refuses or throws. */
 function registerHotkey() {
-  globalShortcut.unregisterAll();
-  const ok = globalShortcut.register(settings.hotkey, onHotkey);
-  if (!ok) console.warn('hotkey busy:', settings.hotkey);
-  return ok;
+  const prev = currentHotkey;
+  if (prev) globalShortcut.unregister(prev);
+  let ok = false;
+  try { ok = globalShortcut.register(settings.hotkey, onHotkey); } catch { ok = false; }
+  if (ok) { currentHotkey = settings.hotkey; return true; }
+  console.warn('hotkey unavailable:', settings.hotkey);
+  if (prev) { try { globalShortcut.register(prev, onHotkey); } catch { /* nothing left to do */ } }
+  currentHotkey = prev;
+  return false;
 }
 
 function createTray() {
@@ -127,7 +151,7 @@ function createTray() {
 }
 
 function wireIpc() {
-  ipcMain.on('overlay-resize', (_e, h) => placeOverlay(h + 12));
+  ipcMain.on('overlay-resize', (_e, h) => onOverlayHeight(h));
   ipcMain.on('overlay-mouse', (_e, on) => overlay.setIgnoreMouseEvents(!on, { forward: true }));
   ipcMain.on('open-search', (_e, q) => { hideOverlay(); createMainWindow(q); });
   ipcMain.handle('library-search', (_e, q, kind) => searchLibrary(q, gd, kind));
@@ -135,9 +159,10 @@ function wireIpc() {
   ipcMain.handle('settings-get', () => settings);
   ipcMain.handle('settings-save', (_e, s) => {
     const prev = settings;
-    settings = settingsStore.saveSettings(s, settingsFile());
+    settings = settingsStore.sanitize(s);
     const ok = registerHotkey();
-    if (!ok) { settings = settingsStore.saveSettings(prev, settingsFile()); registerHotkey(); }
+    if (!ok) settings = { ...settings, hotkey: prev.hotkey };
+    settings = settingsStore.saveSettings(settings, settingsFile());
     overlay.setOpacity(settings.opacity);
     tray.setToolTip(`D2R Đồng hành – bấm ${settings.hotkey} khi trỏ vào item`);
     return { ok, settings };
@@ -152,6 +177,8 @@ async function runSmoke(outDir) {
   const { data, info } = await sharp(file).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   const result = await pipeline.lookup({ data, width: info.width, height: info.height }, { x: Number(cx), y: Number(cy) });
   showResult(result);
+  await new Promise((r) => setTimeout(r, 700));
+  showResult(result); // same card twice: the window must keep its full height
   mainWin.webContents.send('prefill-search', process.env.D2R_SMOKE_QUERY || 'spirit');
   await new Promise((r) => setTimeout(r, 2500));
   const sel = await mainWin.webContents.executeJavaScript("document.querySelector('#results li[data-id]') && document.querySelector('#results li[data-id]').click(); 1");

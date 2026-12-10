@@ -2,6 +2,15 @@
 
 const QUALITY_WORDS = /^(superior|cracked|damaged|crude|low quality)\s+/i;
 const TWO_LINE = new Set(['unique', 'set', 'rare', 'crafted', 'runeword']);
+const RUNES = 'El Eld Tir Nef Eth Ith Tal Ral Ort Thul Amn Sol Shael Dol Hel Io Lum Ko Fal Lem Pul Um Mal Ist Gul Vex Ohm Lo Sur Ber Jah Cham Zod'.split(' ');
+// longest names first so "Eld" wins over "El"
+const RUNE_SEQ = new RegExp(`^(${[...RUNES].sort((a, b) => b.length - a.length).join('|')}){2,6}$`, 'i');
+
+/** A runeword's rune line, e.g. 'TalThulOrtAmn' — OCR may bend the quotes, add spaces or a dot. */
+function isRuneLine(line) {
+  const core = line.replace(/^[\s'‘’"`´]+|[\s'‘’"`´.,]+$/g, '').replace(/\s+/g, '');
+  return core.length >= 4 && RUNE_SEQ.test(core);
+}
 
 /** Turn OCR'd tooltip lines into a ParsedItem. `quality` comes from the name colour. */
 function parseTooltip(rawLines, quality) {
@@ -19,7 +28,7 @@ function parseTooltip(rawLines, quality) {
   let header = 1;
   if (/\brune$/i.test(all[0])) {
     item.quality = 'rune';
-  } else if (all.some((l) => /^'[A-Za-z ]+'$/.test(l))) {
+  } else if (all.slice(1, 4).some(isRuneLine)) {
     item.quality = 'runeword';
     item.baseLine = all[1] || null;
     header = 2;
@@ -31,8 +40,8 @@ function parseTooltip(rawLines, quality) {
   } else if (quality !== 'magic') {
     item.baseLine = all[0].replace(QUALITY_WORDS, '');
   }
-  item.lines = all.slice(header).filter((l) => !/^'[A-Za-z ]+'$/.test(l));
+  item.lines = all.slice(header).filter((l) => !isRuneLine(l));
   return item;
 }
 
-module.exports = { parseTooltip };
+module.exports = { parseTooltip, isRuneLine };

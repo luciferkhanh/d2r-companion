@@ -1,6 +1,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const { isValidAccelerator } = require('../ui/accelerator');
 
 const DEFAULTS = Object.freeze({ hotkey: 'F8', corner: 'top-right', opacity: 0.92, autoHideSec: 8 });
 const CORNERS = ['top-right', 'top-left', 'bottom-right', 'bottom-left'];
@@ -11,7 +12,7 @@ function sanitize(s) {
   const op = num(o.opacity);
   const hide = num(o.autoHideSec);
   return {
-    hotkey: typeof o.hotkey === 'string' && o.hotkey.trim() ? o.hotkey.trim() : DEFAULTS.hotkey,
+    hotkey: typeof o.hotkey === 'string' && isValidAccelerator(o.hotkey.trim()) ? o.hotkey.trim() : DEFAULTS.hotkey,
     corner: CORNERS.includes(o.corner) ? o.corner : DEFAULTS.corner,
     opacity: Number.isNaN(op) ? DEFAULTS.opacity : Math.min(1, Math.max(0.4, op)),
     autoHideSec: Number.isNaN(hide) || hide <= 0 ? DEFAULTS.autoHideSec : Math.min(60, Math.round(hide)),

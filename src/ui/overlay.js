@@ -1,17 +1,14 @@
 /* global renderOverlay */
 'use strict';
 const root = document.getElementById('root');
-let lastSize = '';
-
+// always report: main shows the window only after it knows the card height
 function reportSize() {
-  const r = root.getBoundingClientRect();
-  const size = `${Math.ceil(r.width)}x${Math.ceil(r.height)}`;
-  if (size !== lastSize) { lastSize = size; window.d2r.resize(Math.ceil(r.height)); }
+  window.d2r.resize(Math.ceil(root.getBoundingClientRect().height));
 }
 
 window.d2r.onResult((result) => {
   root.innerHTML = renderOverlay(result);
-  reportSize();
+  requestAnimationFrame(reportSize);
 });
 
 // the window ignores the mouse so the game keeps it; take it back only over the button

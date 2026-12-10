@@ -8,6 +8,8 @@ const DARK_STEPS = [12, 20, 28];
 const BLOCK = 4;          // px per analysis block
 const BLOCK_DARK = 0.55;  // share of dark pixels for a block to count as dark
 const MAX_DIST = 160;     // tooltip must touch or sit near the cursor (px)
+const MAX_W = 900;        // biggest real tooltip at 1440p is ~650 x 950 px
+const MAX_H = 1150;
 
 const luma = (d, i) => (d[i] * 299 + d[i + 1] * 587 + d[i + 2] * 114) / 1000;
 
@@ -119,6 +121,9 @@ function findWith(img, cursor, DARK) {
     const w = c.x1 - c.x0 + 1;
     const h = c.y1 - c.y0 + 1;
     if (w * BLOCK < 120 || h * BLOCK < 60) continue;
+    if (w * BLOCK > MAX_W || h * BLOCK > MAX_H) continue; // a dark scene, not a tooltip
+    const edges = (c.x0 === 0) + (c.y0 === 0) + (c.x1 >= blocks.bw - 1) + (c.y1 >= blocks.bh - 1);
+    if (edges >= 3) continue;
     if (c.count / (w * h) < 0.7) continue;
     const bx0 = c.x0 * BLOCK; const by0 = c.y0 * BLOCK;
     const bx1 = (c.x1 + 1) * BLOCK - 1; const by1 = (c.y1 + 1) * BLOCK - 1;

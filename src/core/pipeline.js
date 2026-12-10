@@ -24,8 +24,9 @@ function toMatch(kind, m) {
 
 function createPipeline(gd, rules, ocr) {
   const cand = {
-    unique: gd.uniques.map((u) => ({ id: u.id, name: u.name })),
-    set: gd.sets.map((u) => ({ id: u.id, name: u.name })),
+    // same-named variants (e.g. four Rainbow Facets) must not tie with themselves
+    unique: uniqueByName(gd.uniques).map((u) => ({ id: u.id, name: u.name })),
+    set: uniqueByName(gd.sets).map((u) => ({ id: u.id, name: u.name })),
     runeword: uniqueByName(gd.runewords).map((r) => ({ id: r.id, name: r.name })),
     rune: gd.runes.map((r) => ({ id: r.code, name: r.fullName })),
     base: uniqueByName(gd.bases).map((b) => ({ id: b.code, name: b.name })),
@@ -37,7 +38,15 @@ function createPipeline(gd, rules, ocr) {
     return m.score >= CONF_SCORE ? gd.baseByCode(m.id) : null;
   };
 
-  function identify(item) {
+  /** Among same-named variants, the one whose props best overlap the stats read. */
+  function pickVariant(kind, name, stats) {
+    const list = (kind === 'unique' ? gd.uniques : gd.sets).filter((u) => normalize(u.name) === normalize(name));
+    if (list.length <= 1) return list[0] || null;
+    const overlap = (u) => u.props.filter((p) => (stats || []).some((s) => (s.aliases || [s.stat]).includes(p.stat))).length;
+    return list.reduce((a, b) => (overlap(b) > overlap(a) ? b : a));
+  }
+
+  function identify(item, stats) {
     switch (item.quality) {
       case 'rune': {
         const match = toMatch('rune', bestMatch(item.nameLine, cand.rune));
@@ -54,7 +63,9 @@ function createPipeline(gd, rules, ocr) {
           return { match, def: match.id ? gd.baseByCode(match.id) : null };
         }
         const match = toMatch(item.quality, bestMatch(item.nameLine, cand[item.quality]));
-        return { match, def: match.id ? gd.byId(item.quality, match.id) : null, base: baseFor(item.baseLine) };
+        const def = match.name ? pickVariant(item.quality, match.name, stats) : null;
+        if (def) match.id = def.id;
+        return { match, def, base: baseFor(item.baseLine) };
       }
       case 'magic': {
         // prefix + base + suffix on one line: the longest base name contained in it
@@ -81,8 +92,9 @@ function createPipeline(gd, rules, ocr) {
     const lines = await ocr.readLines(img, box);
     const t2 = Date.now();
     const item = parseTooltip(lines, quality);
-    const { match, def, base } = identify(item);
+    if (!item.nameLine || !/[a-z]{3}/i.test(item.nameLine)) return { empty: true };
     const stats = item.lines.map((l) => parseStatLine(l, gd.statTemplates)).filter(Boolean);
+    const { match, def, base } = identify(item, stats);
     const ranges = (match.kind === 'unique' || match.kind === 'set') && match.confident ? checkRanges(def, stats) : [];
     const runewords = match.kind === 'base' && def && !['magic', 'rare', 'crafted'].includes(item.quality) && !item.unidentified
       ? findRunewords(def, item.sockets, gd, rules.runewordTiers) : [];
