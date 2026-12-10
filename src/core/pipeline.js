@@ -1,0 +1,100 @@
+'use strict';
+const { captureRegion, crop, findTooltip } = require('../vision/find-tooltip');
+const { detectQuality } = require('../vision/name-color');
+const { parseTooltip } = require('./tooltip-parse');
+const { parseStatLine } = require('./stat-lines');
+const { bestMatch, normalize } = require('./fuzzy');
+const { checkRanges } = require('./ranges');
+const { findRunewords } = require('./runewords');
+const { evaluate } = require('./evaluate');
+
+const CONF_SCORE = 0.85;
+const CONF_GAP = 0.1;
+
+function uniqueByName(list, nameOf = (x) => x.name) {
+  const seen = new Map();
+  for (const x of list) if (!seen.has(normalize(nameOf(x)))) seen.set(normalize(nameOf(x)), x);
+  return [...seen.values()];
+}
+
+function toMatch(kind, m) {
+  if (!m.name) return { kind: 'none', id: null, name: null, score: 0, confident: false };
+  return { kind, id: m.id, name: m.name, score: m.score, confident: m.score >= CONF_SCORE && m.score - m.secondScore >= CONF_GAP };
+}
+
+function createPipeline(gd, rules, ocr) {
+  const cand = {
+    unique: gd.uniques.map((u) => ({ id: u.id, name: u.name })),
+    set: gd.sets.map((u) => ({ id: u.id, name: u.name })),
+    runeword: uniqueByName(gd.runewords).map((r) => ({ id: r.id, name: r.name })),
+    rune: gd.runes.map((r) => ({ id: r.code, name: r.fullName })),
+    base: uniqueByName(gd.bases).map((b) => ({ id: b.code, name: b.name })),
+  };
+  const basesByLength = uniqueByName(gd.bases).sort((a, b) => b.name.length - a.name.length);
+  const baseFor = (name) => {
+    if (!name) return null;
+    const m = bestMatch(name, cand.base);
+    return m.score >= CONF_SCORE ? gd.baseByCode(m.id) : null;
+  };
+
+  function identify(item) {
+    switch (item.quality) {
+      case 'rune': {
+        const match = toMatch('rune', bestMatch(item.nameLine, cand.rune));
+        return { match, def: match.id ? gd.byId('rune', match.id) : null };
+      }
+      case 'runeword': {
+        const match = toMatch('runeword', bestMatch(item.nameLine, cand.runeword));
+        return { match, def: gd.runewords.find((r) => r.id === match.id) || null, base: baseFor(item.baseLine) };
+      }
+      case 'unique':
+      case 'set': {
+        if (item.unidentified) {
+          const match = toMatch('base', bestMatch(item.baseLine, cand.base));
+          return { match, def: match.id ? gd.baseByCode(match.id) : null };
+        }
+        const match = toMatch(item.quality, bestMatch(item.nameLine, cand[item.quality]));
+        return { match, def: match.id ? gd.byId(item.quality, match.id) : null, base: baseFor(item.baseLine) };
+      }
+      case 'magic': {
+        // prefix + base + suffix on one line: the longest base name contained in it
+        const line = normalize(item.nameLine);
+        const b = basesByLength.find((x) => line.includes(normalize(x.name)));
+        if (b) return { match: { kind: 'base', id: b.code, name: b.name, score: 1, confident: true }, def: b };
+        return { match: toMatch('base', { id: null, name: null }), def: null };
+      }
+      default: {
+        const match = toMatch('base', bestMatch(item.baseLine || item.nameLine, cand.base));
+        return { match, def: match.id ? gd.baseByCode(match.id) : null };
+      }
+    }
+  }
+
+  async function lookup(screen, cursor) {
+    const t0 = Date.now();
+    const region = captureRegion(cursor, screen);
+    const img = crop(screen, region);
+    const box = findTooltip(img, { x: cursor.x - region.x, y: cursor.y - region.y });
+    if (!box) return { empty: true };
+    const quality = detectQuality(img, box);
+    const t1 = Date.now();
+    const lines = await ocr.readLines(img, box);
+    const t2 = Date.now();
+    const item = parseTooltip(lines, quality);
+    const { match, def, base } = identify(item);
+    const stats = item.lines.map((l) => parseStatLine(l, gd.statTemplates)).filter(Boolean);
+    const ranges = (match.kind === 'unique' || match.kind === 'set') && match.confident ? checkRanges(def, stats) : [];
+    const runewords = match.kind === 'base' && def && !['magic', 'rare', 'crafted'].includes(item.quality) && !item.unidentified
+      ? findRunewords(def, item.sockets, gd, rules.runewordTiers) : [];
+    const verdict = evaluate({ item, match, def, ranges, runewords, stats }, rules);
+    return {
+      item, match, base: base || null, stats, ranges, runewords, verdict,
+      box: { x: box.x + region.x, y: box.y + region.y, width: box.width, height: box.height },
+      timingsMs: { capture: t1 - t0, ocr: t2 - t1, total: Date.now() - t0 },
+    };
+  }
+
+  return { lookup, identify };
+}
+
+module.exports = { createPipeline };

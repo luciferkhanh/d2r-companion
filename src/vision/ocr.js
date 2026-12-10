@@ -1,0 +1,42 @@
+'use strict';
+const path = require('path');
+const sharp = require('sharp');
+const { createWorker, PSM } = require('tesseract.js');
+
+const LANG_DIR = path.dirname(require.resolve('@tesseract.js-data/eng/package.json'));
+
+/** Black text on white with a margin. At 1440p the tooltip font is already ~25 px tall, so no upscaling. */
+async function prepare(img, box) {
+  const w = box.width;
+  const h = box.height;
+  const out = Buffer.alloc(w * h);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const i = ((box.y + y) * img.width + box.x + x) * 4;
+      const bright = Math.max(img.data[i], img.data[i + 1], img.data[i + 2]);
+      out[y * w + x] = bright > 80 ? 0 : 255;
+    }
+  }
+  return sharp(out, { raw: { width: w, height: h, channels: 1 } })
+    .extend({ top: 20, bottom: 20, left: 20, right: 20, background: { r: 255, g: 255, b: 255 } })
+    .png()
+    .toBuffer();
+}
+
+async function createOcr({ langPath = path.join(LANG_DIR, '4.0.0') } = {}) {
+  const worker = await createWorker('eng', 1, { langPath, cacheMethod: 'none', gzip: true });
+  await worker.setParameters({ tessedit_pageseg_mode: PSM.SINGLE_BLOCK, preserve_interword_spaces: '1', user_defined_dpi: '96' });
+  // the first recognize is slow (model load); pay it at start-up, not on the first F8
+  const warm = await sharp({ create: { width: 64, height: 32, channels: 3, background: { r: 255, g: 255, b: 255 } } }).png().toBuffer();
+  await worker.recognize(warm);
+  return {
+    async readLines(img, box) {
+      const png = await prepare(img, box);
+      const { data } = await worker.recognize(png);
+      return data.text.split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).filter(Boolean);
+    },
+    close: () => worker.terminate(),
+  };
+}
+
+module.exports = { createOcr, prepare };
