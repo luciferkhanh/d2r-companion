@@ -1,0 +1,44 @@
+const { parseTooltip } = require('../../src/core/tooltip-parse');
+
+describe('parseTooltip', () => {
+  it('unique: name then base', () => {
+    const p = parseTooltip(['Harlequin Crest', 'Shako', 'Defense: 141', '+2 To All Skills'], 'unique');
+    expect(p).toMatchObject({ quality: 'unique', nameLine: 'Harlequin Crest', baseLine: 'Shako', ethereal: false, sockets: null, unidentified: false });
+    expect(p.lines).toEqual(['Defense: 141', '+2 To All Skills']);
+  });
+  it('plain base with sockets', () => {
+    const p = parseTooltip(['Monarch', 'Defense: 148', 'Socketed (4)'], 'normal');
+    expect(p).toMatchObject({ nameLine: 'Monarch', baseLine: 'Monarch', sockets: 4 });
+  });
+  it('strips quality words from superior and low quality bases', () => {
+    expect(parseTooltip(['Superior Monarch', 'Defense: 160'], 'superior').baseLine).toBe('Monarch');
+    expect(parseTooltip(['Cracked Monarch', 'Defense: 60'], 'low').baseLine).toBe('Monarch');
+  });
+  it('ethereal and sockets on one line', () => {
+    const p = parseTooltip(['Thresher', 'Ethereal (Cannot be Repaired), Socketed (4)'], 'low');
+    expect(p).toMatchObject({ ethereal: true, sockets: 4 });
+    expect(parseTooltip(['Thresher', 'Ethereal, Socketed (3)'], 'normal')).toMatchObject({ ethereal: true, sockets: 3 });
+  });
+  it('rare: name then base', () => {
+    expect(parseTooltip(['Doom Visage', 'Grand Crown', '+20 to Life'], 'rare')).toMatchObject({ nameLine: 'Doom Visage', baseLine: 'Grand Crown' });
+  });
+  it('magic: one line holds prefix, base and suffix', () => {
+    const p = parseTooltip(['Jagged Grand Charm of Vita', '+20 to Life'], 'magic');
+    expect(p).toMatchObject({ nameLine: 'Jagged Grand Charm of Vita', baseLine: null });
+  });
+  it('unidentified unique shows only its base', () => {
+    const p = parseTooltip(['Shako', 'Defense: 120', 'Unidentified'], 'unique');
+    expect(p).toMatchObject({ unidentified: true, nameLine: 'Shako', baseLine: 'Shako' });
+  });
+  it('runeword detected from the quoted rune line', () => {
+    const p = parseTooltip(['Spirit', 'Monarch', "'TalThulOrtAmn'", '+2 to All Skills'], 'unique');
+    expect(p).toMatchObject({ quality: 'runeword', nameLine: 'Spirit', baseLine: 'Monarch' });
+  });
+  it('rune detected from the name', () => {
+    expect(parseTooltip(['Ber Rune', 'Can be Inserted into Socketed Items'], 'crafted')).toMatchObject({ quality: 'rune', nameLine: 'Ber Rune', baseLine: null });
+  });
+  it('ignores blank lines and returns empty item for no lines', () => {
+    expect(parseTooltip(['', '  ', 'Monarch'], 'normal').nameLine).toBe('Monarch');
+    expect(parseTooltip([], 'unknown')).toMatchObject({ nameLine: '', baseLine: null, lines: [] });
+  });
+});
