@@ -1,0 +1,134 @@
+'use strict';
+
+const REGION_W = 1100;
+const REGION_H = 1300;
+// luma below the threshold counts as tooltip background; strict first so a dark scene
+// behind the tooltip does not merge with it, looser for tooltips over bright ground
+const DARK_STEPS = [12, 20, 28];
+const BLOCK = 4;          // px per analysis block
+const BLOCK_DARK = 0.55;  // share of dark pixels for a block to count as dark
+const MAX_DIST = 160;     // tooltip must touch or sit near the cursor (px)
+
+const luma = (d, i) => (d[i] * 299 + d[i + 1] * 587 + d[i + 2] * 114) / 1000;
+
+/** Screen area to grab around the cursor (tooltips sit above, or below when flipped). */
+function captureRegion(cursor, screen) {
+  const width = Math.min(REGION_W, screen.width);
+  const height = Math.min(REGION_H, screen.height);
+  const x = Math.max(0, Math.min(screen.width - width, Math.round(cursor.x - width / 2)));
+  const y = Math.max(0, Math.min(screen.height - height, Math.round(cursor.y - height * 0.7)));
+  return { x, y, width, height };
+}
+
+/** Copy a rectangle out of an RGBA image. */
+function crop(img, r) {
+  const out = Buffer.alloc(r.width * r.height * 4);
+  for (let row = 0; row < r.height; row++) {
+    const src = ((r.y + row) * img.width + r.x) * 4;
+    img.data.copy(out, row * r.width * 4, src, src + r.width * 4);
+  }
+  return { data: out, width: r.width, height: r.height };
+}
+
+function darkBlocks(img, DARK) {
+  const bw = Math.floor(img.width / BLOCK);
+  const bh = Math.floor(img.height / BLOCK);
+  const grid = new Uint8Array(bw * bh);
+  for (let by = 0; by < bh; by++) {
+    for (let bx = 0; bx < bw; bx++) {
+      let dark = 0;
+      for (let y = by * BLOCK; y < (by + 1) * BLOCK; y++) {
+        for (let x = bx * BLOCK; x < (bx + 1) * BLOCK; x++) if (luma(img.data, (y * img.width + x) * 4) < DARK) dark++;
+      }
+      grid[by * bw + bx] = dark / (BLOCK * BLOCK) >= BLOCK_DARK ? 1 : 0;
+    }
+  }
+  return { grid, bw, bh };
+}
+
+function components({ grid, bw, bh }) {
+  const label = new Int32Array(bw * bh).fill(-1);
+  const comps = [];
+  const stack = [];
+  for (let i = 0; i < grid.length; i++) {
+    if (!grid[i] || label[i] !== -1) continue;
+    const c = { x0: bw, y0: bh, x1: 0, y1: 0, count: 0 };
+    label[i] = comps.length;
+    stack.push(i);
+    while (stack.length) {
+      const j = stack.pop();
+      const x = j % bw;
+      const y = (j - x) / bw;
+      c.count++;
+      if (x < c.x0) c.x0 = x; if (x > c.x1) c.x1 = x;
+      if (y < c.y0) c.y0 = y; if (y > c.y1) c.y1 = y;
+      for (const n of [j - 1, j + 1, j - bw, j + bw]) {
+        if (n < 0 || n >= grid.length) continue;
+        if ((n === j - 1 && x === 0) || (n === j + 1 && x === bw - 1)) continue;
+        if (grid[n] && label[n] === -1) { label[n] = comps.length; stack.push(n); }
+      }
+    }
+    comps.push(c);
+  }
+  return comps;
+}
+
+function darkRatioCol(img, DARK, x, y0, y1) {
+  let d = 0;
+  for (let y = y0; y < y1; y++) if (luma(img.data, (y * img.width + x) * 4) < DARK) d++;
+  return d / Math.max(1, y1 - y0);
+}
+function darkRatioRow(img, DARK, y, x0, x1) {
+  let d = 0;
+  for (let x = x0; x < x1; x++) if (luma(img.data, (y * img.width + x) * 4) < DARK) d++;
+  return d / Math.max(1, x1 - x0);
+}
+
+/** Pixel-accurate edges: walk each edge outwards while the line is still mostly dark. */
+function refine(img, DARK, b) {
+  let { x0, y0, x1, y1 } = b;
+  const ok = 0.6;
+  const inY0 = y0 + 4; const inY1 = y1 - 4; const inX0 = x0 + 4; const inX1 = x1 - 4;
+  while (x0 > 0 && darkRatioCol(img, DARK, x0 - 1, inY0, inY1) >= ok) x0--;
+  while (x0 < x1 && darkRatioCol(img, DARK, x0, inY0, inY1) < ok) x0++;
+  while (x1 < img.width - 1 && darkRatioCol(img, DARK, x1 + 1, inY0, inY1) >= ok) x1++;
+  while (x1 > x0 && darkRatioCol(img, DARK, x1, inY0, inY1) < ok) x1--;
+  while (y0 > 0 && darkRatioRow(img, DARK, y0 - 1, inX0, inX1) >= ok) y0--;
+  while (y0 < y1 && darkRatioRow(img, DARK, y0, inX0, inX1) < ok) y0++;
+  while (y1 < img.height - 1 && darkRatioRow(img, DARK, y1 + 1, inX0, inX1) >= ok) y1++;
+  while (y1 > y0 && darkRatioRow(img, DARK, y1, inX0, inX1) < ok) y1--;
+  return { x: x0, y: y0, width: x1 - x0 + 1, height: y1 - y0 + 1 };
+}
+
+/** Find the tooltip rectangle near the cursor in an RGBA image, or null. */
+function findTooltip(img, cursor) {
+  // a too-strict threshold finds only part of a tooltip over bright ground, a too-loose one
+  // merges it with a dark scene (rejected by the fill test) — so take the biggest clean box
+  let best = null;
+  for (const dark of DARK_STEPS) {
+    const box = findWith(img, cursor, dark);
+    if (box && (!best || box.width * box.height > best.width * best.height)) best = box;
+  }
+  return best;
+}
+
+function findWith(img, cursor, DARK) {
+  const blocks = darkBlocks(img, DARK);
+  let best = null;
+  for (const c of components(blocks)) {
+    const w = c.x1 - c.x0 + 1;
+    const h = c.y1 - c.y0 + 1;
+    if (w * BLOCK < 120 || h * BLOCK < 60) continue;
+    if (c.count / (w * h) < 0.7) continue;
+    const bx0 = c.x0 * BLOCK; const by0 = c.y0 * BLOCK;
+    const bx1 = (c.x1 + 1) * BLOCK - 1; const by1 = (c.y1 + 1) * BLOCK - 1;
+    const dx = Math.max(bx0 - cursor.x, 0, cursor.x - bx1);
+    const dy = Math.max(by0 - cursor.y, 0, cursor.y - by1);
+    const dist = Math.hypot(dx, dy);
+    if (dist > MAX_DIST) continue;
+    if (!best || dist < best.dist || (dist === best.dist && c.count > best.c.count)) best = { c, dist, b: { x0: bx0, y0: by0, x1: bx1, y1: by1 } };
+  }
+  return best ? refine(img, DARK, best.b) : null;
+}
+
+module.exports = { captureRegion, crop, findTooltip, luma };

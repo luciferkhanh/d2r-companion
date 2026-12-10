@@ -1,0 +1,141 @@
+{
+ "synthetic-unique-harlequin-crest.png": {
+  "cursor": [
+   1900,
+   900
+  ],
+  "box": [
+   1580,
+   360,
+   640,
+   500
+  ],
+  "quality": "unique",
+  "name": "Harlequin Crest",
+  "verdict": "keep",
+  "synthetic": true
+ },
+ "synthetic-unique-arachnid-mesh.png": {
+  "cursor": [
+   1700,
+   1200
+  ],
+  "box": [
+   1515,
+   932,
+   370,
+   228
+  ],
+  "quality": "unique",
+  "name": "Arachnid Mesh",
+  "verdict": "keep",
+  "synthetic": true
+ },
+ "synthetic-set-tal-helm.png": {
+  "cursor": [
+   2450,
+   700
+  ],
+  "box": [
+   2130,
+   500,
+   430,
+   160
+  ],
+  "quality": "set",
+  "name": "Tal Rasha's Horadric Crest",
+  "verdict": "keep",
+  "synthetic": true
+ },
+ "synthetic-rune-ber.png": {
+  "cursor": [
+   1800,
+   300
+  ],
+  "box": [
+   1518,
+   340,
+   565,
+   126
+  ],
+  "quality": "crafted",
+  "name": "Ber Rune",
+  "verdict": "keep",
+  "synthetic": true
+ },
+ "synthetic-base-monarch.png": {
+  "cursor": [
+   1650,
+   1000
+  ],
+  "box": [
+   1480,
+   800,
+   340,
+   160
+  ],
+  "quality": "normal",
+  "name": "Monarch",
+  "verdict": "keep",
+  "synthetic": true
+ },
+ "synthetic-runeword-spirit.png": {
+  "cursor": [
+   2000,
+   1100
+  ],
+  "box": [
+   1860,
+   900,
+   280,
+   160
+  ],
+  "quality": "unique",
+  "name": "Spirit",
+  "verdict": "keep",
+  "synthetic": true
+ },
+ "synthetic-rare-crown.png": {
+  "cursor": [
+   1600,
+   800
+  ],
+  "box": [
+   1423,
+   566,
+   355,
+   194
+  ],
+  "quality": "rare",
+  "name": "Grand Crown",
+  "verdict": "consider",
+  "synthetic": true
+ },
+ "synthetic-unid-shako.png": {
+  "cursor": [
+   1750,
+   950
+  ],
+  "box": [
+   1640,
+   784,
+   220,
+   126
+  ],
+  "quality": "unique",
+  "name": "Shako",
+  "verdict": "consider",
+  "synthetic": true
+ },
+ "synthetic-empty.png": {
+  "cursor": [
+   1280,
+   720
+  ],
+  "box": null,
+  "quality": null,
+  "name": null,
+  "verdict": null,
+  "synthetic": true
+ }
+}
