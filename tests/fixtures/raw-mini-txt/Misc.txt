@@ -1,0 +1,3 @@
+name	code	type	levelreq
+Ber Rune	r30	rune	63
+El Rune	r01	rune	11

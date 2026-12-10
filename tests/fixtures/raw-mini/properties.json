@@ -1,0 +1,64 @@
+{
+ "ac%": {
+  "code": "ac%",
+  "*Id": 5,
+  "*Enabled": 1,
+  "func1": 2,
+  "stat1": "item_armor_percent",
+  "*Tooltip": "+#% Enhanced Defense",
+  "*Min": "Min %",
+  "*Max": "Max %",
+  "lineNumber": 5
+ },
+ "allskills": {
+  "code": "allskills",
+  "*Id": 104,
+  "*Enabled": 1,
+  "func1": 1,
+  "stat1": "item_allskills",
+  "*Tooltip": "+# to All Skills",
+  "*Min": "Min #",
+  "*Max": "Max #",
+  "lineNumber": 104
+ },
+ "res-all": {
+  "code": "res-all",
+  "*Id": 41,
+  "*Enabled": 1,
+  "func1": 1,
+  "stat1": "fireresist",
+  "func2": 3,
+  "stat2": "lightresist",
+  "func3": 3,
+  "stat3": "coldresist",
+  "func4": 3,
+  "stat4": "poisonresist",
+  "*Tooltip": "All Resistances +#",
+  "*Min": "Min %",
+  "*Max": "Max %",
+  "lineNumber": 41
+ },
+ "sock": {
+  "code": "sock",
+  "*Id": 133,
+  "*Enabled": 1,
+  "func1": 14,
+  "stat1": "item_numsockets",
+  "*Tooltip": "Socketed (#)",
+  "*Min": "Min #",
+  "*Max": "Max #",
+  "expansion": 1,
+  "lineNumber": 134
+ },
+ "str": {
+  "code": "str",
+  "*Id": 7,
+  "*Enabled": 1,
+  "func1": 1,
+  "stat1": "strength",
+  "*Tooltip": "+# to Strength",
+  "*Min": "Min #",
+  "*Max": "Max #",
+  "lineNumber": 7
+ }
+}
