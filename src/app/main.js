@@ -1,0 +1,170 @@
+'use strict';
+// Electron shell: hotkey → screenshot → pipeline → overlay. Never touches the game process.
+const path = require('path');
+const { app, BrowserWindow, Tray, Menu, globalShortcut, screen, desktopCapturer, ipcMain, nativeImage } = require('electron');
+const { loadGameData } = require('../core/gamedata');
+const { createPipeline } = require('../core/pipeline');
+const { createOcr } = require('../vision/ocr');
+const settingsStore = require('./settings');
+const { searchLibrary, details } = require('../core/search');
+
+const ROOT = path.join(__dirname, '../..');
+const res = (p) => (app.isPackaged ? path.join(process.resourcesPath, p) : path.join(ROOT, p));
+const OVERLAY_W = 460;
+
+let overlay = null;
+let mainWin = null;
+let tray = null;
+let pipeline = null;
+let gd = null;
+let ocr = null;
+let settings = null;
+let busy = false;
+let hideTimer = null;
+
+function placeOverlay(height) {
+  const area = screen.getPrimaryDisplay().workArea;
+  const h = Math.min(Math.max(120, height || 200), area.height - 40);
+  const m = 20;
+  const x = settings.corner.endsWith('left') ? area.x + m : area.x + area.width - OVERLAY_W - m;
+  const y = settings.corner.startsWith('top') ? area.y + m : area.y + area.height - h - m;
+  overlay.setBounds({ x, y, width: OVERLAY_W, height: h });
+}
+
+function createOverlay() {
+  overlay = new BrowserWindow({
+    width: OVERLAY_W, height: 200, show: false, frame: false, transparent: true, resizable: false,
+    skipTaskbar: true, focusable: false, alwaysOnTop: true, hasShadow: false,
+    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true },
+  });
+  overlay.setAlwaysOnTop(true, 'screen-saver');
+  overlay.setIgnoreMouseEvents(true, { forward: true });
+  overlay.setOpacity(settings.opacity);
+  overlay.loadFile(path.join(__dirname, '../ui/overlay.html'));
+}
+
+function createMainWindow(prefill) {
+  if (mainWin && !mainWin.isDestroyed()) {
+    mainWin.show();
+    mainWin.focus();
+    if (prefill !== undefined) mainWin.webContents.send('prefill-search', prefill);
+    return;
+  }
+  mainWin = new BrowserWindow({
+    width: 980, height: 720, minWidth: 760, minHeight: 520, backgroundColor: '#0e0c0a', title: 'D2R Đồng hành',
+    icon: res('assets/icon.png'), autoHideMenuBar: true,
+    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true },
+  });
+  mainWin.loadFile(path.join(__dirname, '../ui/main.html'));
+  if (prefill !== undefined) mainWin.webContents.once('did-finish-load', () => mainWin.webContents.send('prefill-search', prefill));
+}
+
+function hideOverlay() {
+  clearTimeout(hideTimer);
+  if (overlay && overlay.isVisible()) overlay.hide();
+  globalShortcut.unregister('Escape');
+}
+
+function showResult(result) {
+  overlay.webContents.send('lookup-result', result);
+  placeOverlay();
+  overlay.showInactive();
+  if (!globalShortcut.isRegistered('Escape')) globalShortcut.register('Escape', hideOverlay);
+  clearTimeout(hideTimer);
+  hideTimer = setTimeout(hideOverlay, settings.autoHideSec * 1000);
+}
+
+/** Grab the display under the cursor as RGBA, in physical pixels. */
+async function grabScreen(point) {
+  const display = screen.getDisplayNearestPoint(point);
+  const scale = display.scaleFactor;
+  const size = { width: Math.round(display.size.width * scale), height: Math.round(display.size.height * scale) };
+  const sources = await desktopCapturer.getSources({ types: ['screen'], thumbnailSize: size });
+  const src = sources.find((s) => s.display_id === String(display.id)) || sources[0];
+  const bmp = src.thumbnail.toBitmap(); // BGRA
+  for (let i = 0; i < bmp.length; i += 4) { const b = bmp[i]; bmp[i] = bmp[i + 2]; bmp[i + 2] = b; }
+  const { width, height } = src.thumbnail.getSize();
+  const cursor = {
+    x: Math.round((point.x - display.bounds.x) * (width / display.bounds.width)),
+    y: Math.round((point.y - display.bounds.y) * (height / display.bounds.height)),
+  };
+  return { img: { data: bmp, width, height }, cursor };
+}
+
+async function onHotkey() {
+  if (busy || !pipeline) return;
+  busy = true;
+  try {
+    const t0 = Date.now();
+    const { img, cursor } = await grabScreen(screen.getCursorScreenPoint());
+    const grabMs = Date.now() - t0;
+    const result = await pipeline.lookup(img, cursor);
+    if (result.timingsMs) result.timingsMs.total += grabMs;
+    showResult(result);
+  } catch (err) {
+    showResult({ error: err && err.message ? err.message : String(err) });
+  } finally {
+    busy = false;
+  }
+}
+
+function registerHotkey() {
+  globalShortcut.unregisterAll();
+  const ok = globalShortcut.register(settings.hotkey, onHotkey);
+  if (!ok) console.warn('hotkey busy:', settings.hotkey);
+  return ok;
+}
+
+function createTray() {
+  tray = new Tray(nativeImage.createFromPath(res('assets/icon.png')).resize({ width: 16, height: 16 }));
+  tray.setToolTip(`D2R Đồng hành – bấm ${settings.hotkey} khi trỏ vào item`);
+  tray.setContextMenu(Menu.buildFromTemplate([
+    { label: 'Mở thư viện', click: () => createMainWindow() },
+    { type: 'separator' },
+    { label: 'Thoát', click: () => app.quit() },
+  ]));
+  tray.on('click', () => createMainWindow());
+}
+
+function wireIpc() {
+  ipcMain.on('overlay-resize', (_e, h) => placeOverlay(h + 12));
+  ipcMain.on('overlay-mouse', (_e, on) => overlay.setIgnoreMouseEvents(!on, { forward: true }));
+  ipcMain.on('open-search', (_e, q) => { hideOverlay(); createMainWindow(q); });
+  ipcMain.handle('library-search', (_e, q, kind) => searchLibrary(q, gd, kind));
+  ipcMain.handle('library-details', (_e, kind, id) => details(kind, id, gd));
+  ipcMain.handle('settings-get', () => settings);
+  ipcMain.handle('settings-save', (_e, s) => {
+    const prev = settings;
+    settings = settingsStore.saveSettings(s, settingsFile());
+    const ok = registerHotkey();
+    if (!ok) { settings = settingsStore.saveSettings(prev, settingsFile()); registerHotkey(); }
+    overlay.setOpacity(settings.opacity);
+    tray.setToolTip(`D2R Đồng hành – bấm ${settings.hotkey} khi trỏ vào item`);
+    return { ok, settings };
+  });
+}
+
+const settingsFile = () => path.join(app.getPath('userData'), 'settings.json');
+
+if (!app.requestSingleInstanceLock()) {
+  app.quit();
+} else {
+  app.on('second-instance', () => createMainWindow());
+  app.whenReady().then(async () => {
+    settings = settingsStore.loadSettings(settingsFile());
+    gd = loadGameData(res('data/build'));
+    const rules = require(res('rules/rules.json'));
+    ocr = await createOcr(app.isPackaged ? { langPath: res('tessdata') } : {});
+    pipeline = createPipeline(gd, rules, ocr);
+    createOverlay();
+    createTray();
+    wireIpc();
+    registerHotkey();
+    createMainWindow();
+  });
+  app.on('window-all-closed', (e) => e.preventDefault()); // keep running in the tray
+  app.on('will-quit', async () => {
+    globalShortcut.unregisterAll();
+    if (ocr) await ocr.close();
+  });
+}

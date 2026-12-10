@@ -88,7 +88,7 @@ function createPipeline(gd, rules, ocr) {
       ? findRunewords(def, item.sockets, gd, rules.runewordTiers) : [];
     const verdict = evaluate({ item, match, def, ranges, runewords, stats }, rules);
     return {
-      item, match, base: base || null, stats, ranges, runewords, verdict,
+      item, match, def: def || null, base: base || null, stats, ranges, runewords, verdict,
       box: { x: box.x + region.x, y: box.y + region.y, width: box.width, height: box.height },
       timingsMs: { capture: t1 - t0, ocr: t2 - t1, total: Date.now() - t0 },
     };

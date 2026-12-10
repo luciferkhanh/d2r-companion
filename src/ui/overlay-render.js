@@ -1,0 +1,85 @@
+// Pure HTML renderer for the overlay. Works in Node (tests) and in the renderer (window.renderOverlay).
+(function (root) {
+  'use strict';
+
+  const BADGE = {
+    keep: ['GIỮ', 'v-keep'],
+    consider: ['CÂN NHẮC', 'v-consider'],
+    drop: ['BỎ', 'v-drop'],
+    unsure: ['KHÔNG CHẮC', 'v-unsure'],
+  };
+  const KIND = { unique: 'Unique', set: 'Set', runeword: 'Runeword', rune: 'Rune', base: 'Base', none: '' };
+  const TIER_VI = { normal: 'Normal', exceptional: 'Exceptional', elite: 'Elite' };
+
+  const esc = (s) => String(s === undefined || s === null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+  function qualityClass(r) {
+    if (r.match && r.match.kind === 'runeword') return 'q-unique';
+    if (r.match && r.match.kind === 'rune') return 'q-crafted';
+    return `q-${(r.item && r.item.quality) || 'normal'}`;
+  }
+
+  function subtitle(r) {
+    const parts = [];
+    const kind = KIND[r.match.kind] || '';
+    if (kind) parts.push(kind);
+    if (r.match.kind === 'unique' || r.match.kind === 'set' || r.match.kind === 'runeword') {
+      if (r.item.baseLine) parts.push(r.item.baseLine);
+    }
+    if (r.match.kind === 'base' && r.def && r.def.tier) parts.push(TIER_VI[r.def.tier]);
+    if (r.item.sockets) parts.push(`${r.item.sockets} lỗ`);
+    if (r.item.ethereal) parts.push('Ethereal');
+    if (r.item.unidentified) parts.push('Chưa identify');
+    return parts.map(esc).join(' · ');
+  }
+
+  function rangeRows(r) {
+    if (!r.ranges || !r.ranges.length) {
+      if (!r.stats || !r.stats.length) return '';
+      return `<ul class="stats">${r.stats.map((s) => `<li>${esc(s.raw)}</li>`).join('')}</ul>`;
+    }
+    const rows = r.ranges.map((g) => {
+      const st = (r.stats || []).find((s) => (s.aliases || [s.stat]).includes(g.stat));
+      const label = esc(st ? st.raw : g.stat);
+      if (g.pct === null) return `<li><span class="lbl">${label}</span><span class="fixed">cố định</span></li>`;
+      return `<li><span class="lbl">${label}</span><span class="bar"><i style="width:${g.pct}%"></i></span>`
+        + `<span class="num">${g.min}–${g.max}</span><span class="pct">${g.pct}%</span></li>`;
+    });
+    return `<ul class="ranges">${rows.join('')}</ul>`;
+  }
+
+  function runewordRows(r) {
+    if (!r.runewords || !r.runewords.length) return '';
+    const items = r.runewords.slice(0, 6).map((w) => `<li><span class="tier t-${esc(w.tier)}">${esc(w.tier)}</span>`
+      + `<span class="rw">${esc(w.name)}</span><span class="runes">${esc(w.runes.join(' '))}</span>`
+      + `${w.ladderOnly ? '<span class="ladder">ladder</span>' : ''}</li>`);
+    const more = r.runewords.length > 6 ? `<li class="more">+${r.runewords.length - 6} runeword khác</li>` : '';
+    return `<h3>Ép được</h3><ul class="runewords">${items.join('')}${more}</ul>`;
+  }
+
+  function renderOverlay(r) {
+    if (!r) return '';
+    if (r.error) return `<div class="card state"><p class="title">Có lỗi</p><p class="hint">${esc(r.error)}</p></div>`;
+    if (r.empty) {
+      return '<div class="card state"><p class="title">Không thấy item dưới con trỏ</p>'
+        + '<p class="hint">Trỏ chuột vào món đồ cho hiện bảng thông tin rồi bấm phím tắt.</p></div>';
+    }
+    const [label, cls] = BADGE[r.verdict.verdict] || BADGE.unsure;
+    const name = r.match.confident ? r.match.name : r.item.nameLine;
+    const search = r.verdict.verdict === 'unsure'
+      ? `<button class="search" data-search="${esc(r.item.nameLine)}">Tìm tay</button>` : '';
+    return `<div class="card">`
+      + `<div class="head"><span class="badge ${cls}">${label}</span>${search}</div>`
+      + `<p class="name ${qualityClass(r)}">${esc(name)}</p>`
+      + `<p class="sub">${subtitle(r)}</p>`
+      + `<p class="reason">${esc(r.verdict.reason)}</p>`
+      + rangeRows(r)
+      + runewordRows(r)
+      + (r.timingsMs ? `<p class="foot">${r.timingsMs.total} ms</p>` : '')
+      + `</div>`;
+  }
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = { renderOverlay, esc };
+  else root.renderOverlay = renderOverlay;
+}(typeof window !== 'undefined' ? window : globalThis));

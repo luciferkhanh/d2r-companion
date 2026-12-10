@@ -1,0 +1,33 @@
+html, body { margin: 0; background: transparent; overflow: hidden; font-family: 'Be Vietnam Pro', sans-serif; color: var(--ink); -webkit-user-select: none; }
+#root { padding: 6px; }
+.card { background: rgba(14, 12, 10, 0.94); border: 1px solid var(--line); border-top: 2px solid #5a4a33; border-radius: 10px; padding: 14px 16px 10px; box-shadow: 0 8px 28px rgba(0,0,0,.55); }
+.head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.badge { font-family: 'Oswald', sans-serif; font-weight: 500; letter-spacing: .08em; font-size: 15px; padding: 3px 10px; border-radius: 6px; color: #0e0c0a; }
+.v-keep { background: var(--keep); } .v-consider { background: var(--consider); } .v-drop { background: var(--drop); color: #fff; } .v-unsure { background: var(--unsure); color: #fff; }
+.search { font: 600 12px 'Be Vietnam Pro'; background: #2c241b; color: var(--ink); border: 1px solid #5a4a33; border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+.search:hover { background: #3a3024; }
+.name { font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 24px; line-height: 1.15; margin: 0; }
+.q-unique { color: var(--gold); } .q-set { color: var(--set); } .q-rare { color: var(--rare); } .q-magic { color: var(--magic); }
+.q-crafted { color: var(--craft); } .q-normal, .q-superior { color: #f1f1f1; } .q-low { color: var(--grey); } .q-unknown { color: var(--ink); }
+.sub { margin: 2px 0 8px; color: var(--muted); font-size: 12.5px; }
+.reason { margin: 0 0 10px; font-size: 14px; }
+h3 { font: 500 12px 'Oswald', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 10px 0 6px; }
+ul { list-style: none; margin: 0; padding: 0; }
+.stats li { font-size: 12.5px; color: var(--magic); padding: 1px 0; }
+.ranges li { display: grid; grid-template-columns: 1fr 70px 52px 36px; gap: 8px; align-items: center; font-size: 12.5px; padding: 3px 0; border-bottom: 1px solid #1f1913; }
+.ranges .lbl { color: var(--magic); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ranges .fixed { grid-column: 2 / span 3; color: var(--muted); font-size: 11.5px; text-align: right; }
+.bar { height: 6px; background: #2a221a; border-radius: 3px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: linear-gradient(90deg, #8a6d3b, var(--gold)); }
+.num, .pct { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--muted); text-align: right; }
+.pct { color: var(--ink); }
+.runewords li { display: flex; gap: 8px; align-items: baseline; font-size: 13px; padding: 3px 0; }
+.tier { font: 500 11px 'Oswald'; width: 18px; text-align: center; border-radius: 4px; background: #2c241b; color: var(--muted); }
+.t-S { background: #c7b377; color: #0e0c0a; } .t-A { background: #8a6d3b; color: #fff; }
+.rw { color: var(--gold); font-weight: 600; min-width: 96px; }
+.runes { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--craft); }
+.ladder { font-size: 10.5px; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; }
+.more { color: var(--muted); font-size: 12px; }
+.foot { margin: 8px 0 0; text-align: right; font: 10.5px 'JetBrains Mono'; color: #5d5447; }
+.state .title { font-family: 'Oswald'; font-size: 18px; margin: 0 0 4px; }
+.state .hint { color: var(--muted); font-size: 13px; margin: 0; }
