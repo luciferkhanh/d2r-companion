@@ -44,6 +44,8 @@ function makeSource(rawDir) {
   return { table, str: (key) => (key && strings[key]) || null };
 }
 
+// D2R ladder season at the time of the bundled data (Dec 2026). Bump when a new season starts.
+const CURRENT_LADDER_SEASON = 16;
 const num = (v) => (v === undefined || v === null || v === '' ? 0 : Number(v));
 const has = (v) => v !== undefined && v !== null && v !== '';
 const clean = (s) => String(s).replace(/ÿc./g, '').trim();
@@ -110,7 +112,6 @@ function buildData(rawDir, outDir) {
     .filter((r) => num(r.complete) === 1)
     .map((r) => {
       const rs = [1, 2, 3, 4, 5, 6].map((i) => r[`Rune${i}`]).filter(has);
-      const patch = String(r['*Patch Release'] || '');
       return {
         id: r.Name,
         name: clean(src.str(r.Name) || r['*Rune Name'] || r.Name),
@@ -118,7 +119,9 @@ function buildData(rawDir, outDir) {
         itemTypes: [1, 2, 3, 4, 5, 6].map((i) => r[`itype${i}`]).filter(has),
         excludeTypes: [1, 2, 3].map((i) => r[`etype${i}`]).filter(has),
         sockets: rs.length,
-        ladderOnly: /ladder/i.test(patch) && !/previously/i.test(patch),
+        // ladder-only while the current season lies in [firstLadderSeason, lastLadderSeason]
+        ladderOnly: has(r.firstLadderSeason) && num(r.firstLadderSeason) <= CURRENT_LADDER_SEASON
+          && (!has(r.lastLadderSeason) || num(r.lastLadderSeason) >= CURRENT_LADDER_SEASON),
         levelReq: Math.max(0, ...rs.map((c) => (runeByCode[c] ? runeByCode[c].levelReq : 0))),
       };
     });
