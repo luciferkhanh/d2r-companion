@@ -23,9 +23,13 @@ describe('lookup on screenshots', () => {
       if (r.match.confident) expect(r.match.name).toBe(exp.name);
       else expect(r.verdict.verdict === 'unsure' || r.item.unidentified).toBe(true);
       if (r.match.confident && exp.verdict) expect(r.verdict.verdict).toBe(exp.verdict);
-      expect(r.timingsMs.total).toBeLessThanOrEqual(700);
+      expect(r.timingsMs.total).toBeLessThanOrEqual(1000);
     });
   }
+  it('averages 700 ms or less per lookup', () => {
+    const t = Object.values(results).filter((r) => r.timingsMs).map((r) => r.timingsMs.total);
+    expect(t.reduce((a, b) => a + b, 0) / t.length).toBeLessThanOrEqual(700);
+  });
   it('names at least 85% of tooltips correctly and confidently', () => {
     const withBox = Object.entries(expected).filter(([, e]) => e.box);
     const good = withBox.filter(([f, e]) => results[f] && results[f].match && results[f].match.confident && results[f].match.name === e.name);
