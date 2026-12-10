@@ -6,7 +6,10 @@
   "type": "commonjs",
   "scripts": {
     "test": "vitest run",
-    "build-data": "node scripts/build-data.js"
+    "build-data": "node scripts/build-data.js",
+    "start": "electron .",
+    "dist": "electron-builder --win zip --x64",
+    "dist:installer": "electron-builder --win nsis --x64 --config.win.target=nsis --config.win.signAndEditExecutable=true"
   },
   "license": "UNLICENSED",
   "devDependencies": {
@@ -14,11 +17,73 @@
     "@fontsource/jetbrains-mono": "^5.3.1",
     "@fontsource/oswald": "^5.3.1",
     "electron": "^33.4.11",
+    "electron-builder": "^25.1.8",
     "vitest": "^2.1.9"
   },
   "dependencies": {
     "@tesseract.js-data/eng": "^1.0.0",
     "sharp": "^0.33.5",
     "tesseract.js": "^5.1.1"
+  },
+  "productName": "D2R Dong hanh",
+  "author": "Khanh",
+  "build": {
+    "appId": "vn.khanh.d2r-dong-hanh",
+    "productName": "D2R Dong hanh",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "package.json",
+      "!**/*.test.js",
+      "!node_modules/@img/*linux*/**",
+      "!node_modules/@img/*darwin*/**"
+    ],
+    "extraResources": [
+      {
+        "from": "data/build",
+        "to": "data/build"
+      },
+      {
+        "from": "rules",
+        "to": "rules"
+      },
+      {
+        "from": "assets",
+        "to": "assets"
+      },
+      {
+        "from": "node_modules/@tesseract.js-data/eng/4.0.0",
+        "to": "tessdata"
+      }
+    ],
+    "asarUnpack": [
+      "node_modules/sharp/**",
+      "node_modules/@img/**",
+      "node_modules/tesseract.js/**",
+      "node_modules/tesseract.js-core/**"
+    ],
+    "npmRebuild": false,
+    "win": {
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.png",
+      "signAndEditExecutable": false,
+      "artifactName": "D2R-Dong-hanh-${version}-win-x64.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "D2R Đồng hành",
+      "artifactName": "D2R-Dong-hanh-Setup-${version}.${ext}"
+    }
   }
 }

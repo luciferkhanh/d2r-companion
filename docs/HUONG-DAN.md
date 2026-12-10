@@ -1,13 +1,74 @@
 # D2R Đồng hành – Hướng dẫn
 
-## Cập nhật dữ liệu game (làm khi game có patch mới)
+App chạy nền trên Windows. Trong game, trỏ chuột vào một món đồ cho hiện bảng thông tin, rồi bấm **F8**: một ô nhỏ hiện ở góc màn hình cho biết món đó là gì, chỉ số so với mức tối đa, nên **GIỮ / CÂN NHẮC / BỎ**, và ép được runeword nào.
 
-App đi kèm sẵn dữ liệu item của D2R (bản dựng từ kho d2data, cập nhật 11/2026, đã có Reign of the Warlock). Khi game có patch mới, làm các bước sau để dữ liệu khớp đúng bản game trên máy:
+App chỉ chụp màn hình và đọc chữ. Nó không đọc bộ nhớ game, không chèn gì vào game, không sửa file game.
+
+## 1. Cài đặt
+
+1. Giải nén file `D2R-Dong-hanh-<phiên bản>-win-x64.zip` vào một thư mục cố định, ví dụ `D:\Apps\D2R Dong hanh\`.
+2. Mở `D2R Dong hanh.exe`. Lần đầu Windows có thể hiện cảnh báo SmartScreen (vì app chưa được ký số): bấm **More info → Run anyway**.
+3. Cửa sổ Thư viện hiện ra, và một biểu tượng nhỏ xuất hiện ở khay hệ thống (góc phải thanh taskbar). Đóng cửa sổ thì app vẫn chạy ở khay; muốn tắt hẳn thì chuột phải biểu tượng → **Thoát**.
+4. (Tùy chọn) Tạo shortcut ra Desktop: chuột phải file `.exe` → **Send to → Desktop**.
+
+## 2. Chỉnh game cho đúng
+
+- **Options → Video → Window Mode: Windowed (Borderless)**. Ở chế độ Fullscreen, ô kết quả không nổi lên trên game được.
+- Ngôn ngữ game: **English**.
+- Độ phân giải: app được chỉnh cho 2560 × 1440. Độ phân giải khác vẫn chạy nhưng có thể đọc kém hơn.
+
+## 3. Dùng trong game
+
+1. Trỏ chuột vào món đồ (trong túi, rương, hoặc dưới đất khi giữ Alt) cho bảng thông tin hiện ra.
+2. Bấm **F8**.
+3. Ô kết quả hiện ở góc trên phải, tự ẩn sau 8 giây. Muốn ẩn ngay thì bấm **Esc** (trong lúc ô đang hiện, Esc chỉ dùng để tắt ô).
+
+Ý nghĩa nhãn:
+
+| Nhãn | Nghĩa |
+| --- | --- |
+| GIỮ | Đồ tốt hoặc base tốt cho runeword mạnh |
+| CÂN NHẮC | Dùng được tùy build, hoặc cần xem kỹ chỉ số |
+| BỎ | Không đáng giữ |
+| KHÔNG CHẮC | App đọc chữ chưa chắc. Bấm **Tìm tay** để tra trong Thư viện |
+
+Thanh vàng cạnh mỗi chỉ số cho biết chỉ số đó đạt bao nhiêu % so với mức tối đa của món đồ.
+
+## 4. Thư viện và cài đặt
+
+- **Thư viện**: gõ tên runeword, unique, set hoặc rune (gõ `ber` sẽ ra các runeword dùng rune Ber). Bấm vào một dòng để xem chi tiết.
+- **Cài đặt**: đổi phím tắt (bấm vào ô rồi nhấn phím muốn dùng), vị trí ô kết quả, độ đậm, thời gian tự ẩn. Bấm **Lưu**. Nếu phím đã bị chương trình khác giữ, app báo lỗi và giữ phím cũ.
+
+## 5. Khi có vấn đề
+
+| Hiện tượng | Cách xử lý |
+| --- | --- |
+| Bấm F8 không thấy gì | Kiểm tra game đang ở Borderless; kiểm tra app còn ở khay hệ thống |
+| “Không thấy item dưới con trỏ” | Bảng thông tin phải đang hiện khi bấm F8; thử lại khi bảng đã hiện hẳn |
+| Hay ra “KHÔNG CHẮC” hoặc đọc sai | Chụp màn hình (PrintScreen) lúc bảng đang hiện và gửi lại để chỉnh |
+| SmartScreen chặn | More info → Run anyway |
+
+## 6. Cập nhật dữ liệu game (khi game có patch mới)
+
+App đi kèm dữ liệu item dựng từ kho d2data (cập nhật 11/2026, đã có Reign of the Warlock). Khi game có patch, có thể nạp lại dữ liệu từ chính bản game trên máy:
 
 1. Tải **CascView** (Ladik's CASC Viewer) tại zezula.net, giải nén, chạy `CascView.exe`.
-2. Chọn **Open Storage** → trỏ tới thư mục cài Diablo II Resurrected (thư mục có file `.build.info`).
-3. Trong cây thư mục bên trái, mở `data:data` → `global` → `excel`. Chọn các file sau, bấm **Extract**:
-   `UniqueItems.txt`, `SetItems.txt`, `Runes.txt`, `Armor.txt`, `Weapons.txt`, `Misc.txt`, `ItemTypes.txt`, `ItemStatCost.txt`, `Properties.txt`, `MagicPrefix.txt`, `MagicSuffix.txt`
-4. Mở `data:data` → `local` → `lng` → `strings`. Extract `item-names.json`, `item-runes.json`, `item-modifiers.json`.
-5. Chép tất cả vào thư mục `data/raw/` của app (giữ hay bỏ thư mục con đều được).
-6. Chạy `npm run build-data`. Màn hình in số lượng; bình thường khoảng 420+ unique, 99 runeword.
+2. **Open Storage** → trỏ tới thư mục cài Diablo II Resurrected (thư mục có file `.build.info`).
+3. Mở `data:data` → `global` → `excel`, chọn và **Extract**: `UniqueItems.txt`, `SetItems.txt`, `Runes.txt`, `Armor.txt`, `Weapons.txt`, `Misc.txt`, `ItemTypes.txt`, `ItemStatCost.txt`, `Properties.txt`, `MagicPrefix.txt`, `MagicSuffix.txt`.
+4. Mở `data:data` → `local` → `lng` → `strings`, **Extract**: `item-names.json`, `item-runes.json`, `item-modifiers.json`.
+5. Gửi các file này lại để dựng bản dữ liệu mới (hoặc, nếu có Node.js: chép vào `data/raw/` của mã nguồn rồi chạy `npm run build-data`).
+
+## 7. Cho người phát triển
+
+```bash
+npm install
+npm test                 # 100+ test, gồm cả ảnh tooltip mẫu
+npm start                # chạy app (Electron)
+npm run build-data       # data/raw → data/build
+node scripts/rules/make-rules.js         # dựng lại rules/rules.json
+node scripts/fixtures/make-synthetic.js  # vẽ lại ảnh tooltip mẫu
+npm run dist             # đóng gói zip cho Windows x64
+npm run dist:installer   # bộ cài NSIS (chạy trên Windows)
+```
+
+Thêm ảnh tooltip thật: chép PNG vào `tests/fixtures/screens/` và thêm một mục vào `expected.json` (`cursor`, `box`, `quality`, `name`, `verdict`). Test sẽ tự chạy trên ảnh đó.
