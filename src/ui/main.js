@@ -1,0 +1,96 @@
+'use strict';
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const KIND_VI = { runeword: 'Runeword', unique: 'Unique', set: 'Set', rune: 'Rune' };
+const TYPE_VI = {
+  tors: 'Giáp thân', helm: 'Mũ', shld: 'Khiên', shie: 'Khiên', pala: 'Khiên Paladin', head: 'Đầu Necro', circ: 'Vương miện',
+  swor: 'Kiếm', axe: 'Rìu', mace: 'Chùy', hamm: 'Búa', club: 'Gậy', scep: 'Quyền trượng', staf: 'Gậy phép', wand: 'Đũa',
+  pole: 'Polearm', spea: 'Giáo', bow: 'Cung', xbow: 'Nỏ', knif: 'Dao găm', h2h: 'Móng vuốt', orb: 'Orb', jave: 'Lao',
+  weap: 'Mọi vũ khí', mele: 'Vũ khí cận chiến', miss: 'Vũ khí tầm xa', blun: 'Vũ khí cùn', abow: 'Cung Amazon', aspe: 'Giáo Amazon',
+};
+let kind = '';
+let timer = null;
+
+function switchTab(tab) {
+  document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
+  document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.id === tab));
+}
+
+async function runSearch() {
+  const list = await window.d2r.search($('#q').value, kind || undefined);
+  $('#results').innerHTML = list.map((r) => `<li data-kind="${esc(r.kind)}" data-id="${esc(r.id)}">`
+    + `<span class="n-${esc(r.kind)}">${esc(r.name)}</span><span class="k">${KIND_VI[r.kind]}</span></li>`).join('')
+    || '<li class="empty">Không tìm thấy.</li>';
+}
+
+async function showDetail(k, id) {
+  const d = await window.d2r.details(k, id);
+  if (!d) { $('#detail').innerHTML = '<p class="empty">Không có dữ liệu.</p>'; return; }
+  if (k === 'runeword') {
+    const types = d.itemTypes.map((t) => TYPE_VI[t] || t);
+    $('#detail').innerHTML = `<h2 class="n-runeword">${esc(d.name)}</h2>`
+      + `<p class="meta">${d.sockets} lỗ · Yêu cầu level ${d.levelReq}${d.ladderOnly ? ' · chỉ có ở Ladder mùa này (offline vẫn ép được)' : ''}</p>`
+      + `<p class="runes">${esc(d.runes.join(' + '))}</p>`
+      + `<div class="chips">${types.map((t) => `<span class="chip">${esc(t)}</span>`).join('')}</div>`
+      + '<p class="empty">Đúng thứ tự rune từ trái sang phải, base phải có đúng số lỗ.</p>';
+  } else if (k === 'rune') {
+    $('#detail').innerHTML = `<h2 class="n-rune">${esc(d.fullName)}</h2><p class="meta">Rune #${d.rank} · Yêu cầu level ${d.levelReq}</p>`
+      + `<h3>Dùng trong ${d.usedIn.length} runeword</h3><div class="chips">${d.usedIn.map((n) => `<span class="chip">${esc(n)}</span>`).join('')}</div>`;
+  } else {
+    $('#detail').innerHTML = `<h2 class="n-${k}">${esc(d.name)}</h2>`
+      + `<p class="meta">${esc(d.baseName)}${d.setName ? ` · Bộ ${esc(d.setName)}` : ''} · Yêu cầu level ${d.levelReq}</p>`
+      + `<ul>${d.lines.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>`;
+  }
+}
+
+function acceleratorFrom(e) {
+  const k = e.key;
+  if (['Control', 'Shift', 'Alt', 'Meta'].includes(k)) return null;
+  const mods = [e.ctrlKey && 'Ctrl', e.altKey && 'Alt', e.shiftKey && 'Shift'].filter(Boolean);
+  const key = k.length === 1 ? k.toUpperCase() : k === ' ' ? 'Space' : k;
+  return [...mods, key].join('+');
+}
+
+async function loadSettingsForm() {
+  const s = await window.d2r.getSettings();
+  $('#hotkey').value = s.hotkey;
+  $('#hotkeyHint').textContent = s.hotkey;
+  $('#corner').value = s.corner;
+  $('#opacity').value = s.opacity;
+  $('#opacityOut').textContent = `${Math.round(s.opacity * 100)}%`;
+  $('#autoHideSec').value = s.autoHideSec;
+}
+
+document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+document.querySelectorAll('.kind').forEach((b) => b.addEventListener('click', () => {
+  kind = b.dataset.kind;
+  document.querySelectorAll('.kind').forEach((x) => x.classList.toggle('active', x === b));
+  runSearch();
+}));
+$('#q').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(runSearch, 120); });
+$('#results').addEventListener('click', (e) => {
+  const li = e.target.closest('li[data-id]');
+  if (!li) return;
+  document.querySelectorAll('#results li').forEach((x) => x.classList.toggle('sel', x === li));
+  showDetail(li.dataset.kind, li.dataset.id);
+});
+$('#hotkey').addEventListener('keydown', (e) => {
+  e.preventDefault();
+  const acc = acceleratorFrom(e);
+  if (acc) $('#hotkey').value = acc;
+});
+$('#opacity').addEventListener('input', () => { $('#opacityOut').textContent = `${Math.round($('#opacity').value * 100)}%`; });
+$('#settingsForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const r = await window.d2r.saveSettings({
+    hotkey: $('#hotkey').value, corner: $('#corner').value,
+    opacity: Number($('#opacity').value), autoHideSec: Number($('#autoHideSec').value),
+  });
+  $('#saveMsg').className = r.ok ? '' : 'err';
+  $('#saveMsg').textContent = r.ok ? 'Đã lưu.' : 'Phím tắt này đang bị chương trình khác dùng – giữ phím cũ.';
+  loadSettingsForm();
+});
+window.d2r.onSearch((q) => { switchTab('library'); $('#q').value = q || ''; runSearch(); $('#q').focus(); });
+
+loadSettingsForm();
+runSearch();

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:">
+  <title>D2R Đồng hành</title>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <header>
+    <div class="brand">D2R <span>Đồng hành</span></div>
+    <nav>
+      <button class="tab active" data-tab="library">Thư viện</button>
+      <button class="tab" data-tab="settings">Cài đặt</button>
+    </nav>
+    <div class="hint" id="hint">Trỏ vào item trong game rồi bấm <kbd id="hotkeyHint">F8</kbd></div>
+  </header>
+
+  <main id="library" class="panel active">
+    <div class="searchbar">
+      <input id="q" type="search" placeholder="Tìm runeword, unique, set, rune… (vd: spirit, ber, harlequin)" autofocus>
+      <div class="kinds">
+        <button class="kind active" data-kind="">Tất cả</button>
+        <button class="kind" data-kind="runeword">Runeword</button>
+        <button class="kind" data-kind="unique">Unique</button>
+        <button class="kind" data-kind="set">Set</button>
+        <button class="kind" data-kind="rune">Rune</button>
+      </div>
+    </div>
+    <div class="split">
+      <ul id="results"></ul>
+      <section id="detail"><p class="empty">Chọn một mục bên trái để xem chi tiết.</p></section>
+    </div>
+  </main>
+
+  <main id="settings" class="panel">
+    <form id="settingsForm">
+      <label>Phím tắt tra item
+        <input id="hotkey" readonly placeholder="Bấm tổ hợp phím…">
+        <small>Bấm vào ô rồi nhấn phím muốn dùng (vd: F8, Ctrl+Shift+D).</small>
+      </label>
+      <label>Vị trí ô kết quả
+        <select id="corner">
+          <option value="top-right">Góc trên phải</option>
+          <option value="top-left">Góc trên trái</option>
+          <option value="bottom-right">Góc dưới phải</option>
+          <option value="bottom-left">Góc dưới trái</option>
+        </select>
+      </label>
+      <label>Độ đậm ô kết quả <output id="opacityOut"></output>
+        <input id="opacity" type="range" min="0.4" max="1" step="0.02">
+      </label>
+      <label>Tự ẩn sau (giây)
+        <input id="autoHideSec" type="number" min="1" max="60">
+      </label>
+      <button type="submit" class="primary">Lưu</button>
+      <p id="saveMsg" role="status"></p>
+    </form>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>

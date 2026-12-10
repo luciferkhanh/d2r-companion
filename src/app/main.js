@@ -144,6 +144,26 @@ function wireIpc() {
   });
 }
 
+/** Dev check: look up a saved screenshot, then save PNGs of both windows (D2R_SMOKE=outDir). */
+async function runSmoke(outDir) {
+  const fs = require('fs');
+  const sharp = require('sharp');
+  const [file, cx, cy] = (process.env.D2R_SMOKE_SCREEN || '').split(',');
+  const { data, info } = await sharp(file).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const result = await pipeline.lookup({ data, width: info.width, height: info.height }, { x: Number(cx), y: Number(cy) });
+  showResult(result);
+  mainWin.webContents.send('prefill-search', process.env.D2R_SMOKE_QUERY || 'spirit');
+  await new Promise((r) => setTimeout(r, 2500));
+  const sel = await mainWin.webContents.executeJavaScript("document.querySelector('#results li[data-id]') && document.querySelector('#results li[data-id]').click(); 1");
+  void sel;
+  await new Promise((r) => setTimeout(r, 800));
+  fs.mkdirSync(outDir, { recursive: true });
+  fs.writeFileSync(path.join(outDir, 'overlay.png'), (await overlay.webContents.capturePage()).toPNG());
+  fs.writeFileSync(path.join(outDir, 'main.png'), (await mainWin.webContents.capturePage()).toPNG());
+  console.log('SMOKE', JSON.stringify({ verdict: result.verdict, match: result.match && result.match.name, ms: result.timingsMs }));
+  app.quit();
+}
+
 const settingsFile = () => path.join(app.getPath('userData'), 'settings.json');
 
 if (!app.requestSingleInstanceLock()) {
@@ -161,6 +181,7 @@ if (!app.requestSingleInstanceLock()) {
     wireIpc();
     registerHotkey();
     createMainWindow();
+    if (process.env.D2R_SMOKE) runSmoke(process.env.D2R_SMOKE);
   });
   app.on('window-all-closed', (e) => e.preventDefault()); // keep running in the tray
   app.on('will-quit', async () => {

@@ -1,5 +1,8 @@
 'use strict';
+const fs = require('fs');
+const os = require('os');
 const path = require('path');
+const zlib = require('zlib');
 const sharp = require('sharp');
 const { createWorker, PSM } = require('tesseract.js');
 
@@ -23,8 +26,25 @@ async function prepare(img, box) {
     .toBuffer();
 }
 
-async function createOcr({ langPath = path.join(LANG_DIR, '4.0.0') } = {}) {
-  const worker = await createWorker('eng', 1, { langPath, cacheMethod: 'none', gzip: true });
+/**
+ * Tesseract reads the model from its cache folder. Inside Electron its own loader treats a
+ * local langPath as a URL and fails, so we unpack the bundled model into the cache ourselves.
+ */
+function ensureModel(langPath, cacheDir) {
+  const target = path.join(cacheDir, 'eng.traineddata');
+  if (!fs.existsSync(target)) {
+    fs.mkdirSync(cacheDir, { recursive: true });
+    const gz = path.join(langPath, 'eng.traineddata.gz');
+    const raw = fs.existsSync(gz) ? zlib.gunzipSync(fs.readFileSync(gz)) : fs.readFileSync(path.join(langPath, 'eng.traineddata'));
+    fs.writeFileSync(`${target}.tmp`, raw);
+    fs.renameSync(`${target}.tmp`, target);
+  }
+  return cacheDir;
+}
+
+async function createOcr({ langPath = path.join(LANG_DIR, '4.0.0'), cacheDir = path.join(os.tmpdir(), 'd2r-dong-hanh-tessdata') } = {}) {
+  const cachePath = ensureModel(langPath, cacheDir);
+  const worker = await createWorker('eng', 1, { cachePath, cacheMethod: 'readOnly' });
   await worker.setParameters({ tessedit_pageseg_mode: PSM.SINGLE_BLOCK, preserve_interword_spaces: '1', user_defined_dpi: '96' });
   // the first recognize is slow (model load); pay it at start-up, not on the first F8
   const warm = await sharp({ create: { width: 64, height: 32, channels: 3, background: { r: 255, g: 255, b: 255 } } }).png().toBuffer();
