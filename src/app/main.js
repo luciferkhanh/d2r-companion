@@ -1,7 +1,8 @@
 'use strict';
 // Electron shell: hotkey → screenshot → pipeline → overlay. Never touches the game process.
 const path = require('path');
-const { app, BrowserWindow, Tray, Menu, globalShortcut, screen, desktopCapturer, ipcMain, nativeImage } = require('electron');
+const fs = require('fs');
+const { app, BrowserWindow, Tray, Menu, globalShortcut, screen, desktopCapturer, ipcMain, nativeImage, dialog, shell } = require('electron');
 const { loadGameData } = require('../core/gamedata');
 const { createPipeline } = require('../core/pipeline');
 const { createOcr } = require('../vision/ocr');
@@ -11,6 +12,16 @@ const { searchLibrary, details } = require('../core/search');
 const ROOT = path.join(__dirname, '../..');
 const res = (p) => (app.isPackaged ? path.join(process.resourcesPath, p) : path.join(ROOT, p));
 const OVERLAY_W = 460;
+const LOOKUP_TIMEOUT_MS = 6000;
+
+const logFile = () => path.join(app.getPath('userData'), 'nhat-ky.log');
+/** Plain-text log next to settings.json, so a silent failure can be diagnosed on the user's PC. */
+function log(...parts) {
+  const line = `${new Date().toISOString()} ${parts.map((p) => (typeof p === 'string' ? p : JSON.stringify(p))).join(' ')}\n`;
+  try { fs.appendFileSync(logFile(), line); } catch { /* logging must never break the app */ }
+}
+process.on('uncaughtException', (e) => log('uncaughtException', e && e.stack ? e.stack : String(e)));
+process.on('unhandledRejection', (e) => log('unhandledRejection', e && e.stack ? e.stack : String(e)));
 
 let overlay = null;
 let mainWin = null;
@@ -105,7 +116,10 @@ async function grabScreen(point) {
   return { img: { data: bmp, width, height }, cursor };
 }
 
+const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('Tra quá lâu, thử lại')), ms))]);
+
 async function onHotkey() {
+  log('hotkey pressed', { busy, ready: !!pipeline });
   if (busy || !pipeline) return;
   busy = true;
   try {
@@ -114,10 +128,13 @@ async function onHotkey() {
     const t0 = Date.now();
     const { img, cursor } = await grabScreen(screen.getCursorScreenPoint());
     const grabMs = Date.now() - t0;
-    const result = await pipeline.lookup(img, cursor);
+    log('screen grabbed', { w: img.width, h: img.height, cursor, grabMs });
+    const result = await withTimeout(pipeline.lookup(img, cursor), LOOKUP_TIMEOUT_MS);
     if (result.timingsMs) result.timingsMs.total += grabMs;
+    log('lookup', result.empty ? 'empty' : { name: result.match && result.match.name, verdict: result.verdict && result.verdict.verdict, lines: result.item && [result.item.nameLine, result.item.baseLine], ms: result.timingsMs });
     showResult(result);
   } catch (err) {
+    log('lookup error', err && err.stack ? err.stack : String(err));
     showResult({ error: err && err.message ? err.message : String(err) });
   } finally {
     busy = false;
@@ -132,8 +149,8 @@ function registerHotkey() {
   if (prev) globalShortcut.unregister(prev);
   let ok = false;
   try { ok = globalShortcut.register(settings.hotkey, onHotkey); } catch { ok = false; }
-  if (ok) { currentHotkey = settings.hotkey; return true; }
-  console.warn('hotkey unavailable:', settings.hotkey);
+  if (ok) { currentHotkey = settings.hotkey; log('hotkey registered', settings.hotkey); return true; }
+  log('hotkey unavailable', settings.hotkey);
   if (prev) { try { globalShortcut.register(prev, onHotkey); } catch { /* nothing left to do */ } }
   currentHotkey = prev;
   return false;
@@ -144,6 +161,8 @@ function createTray() {
   tray.setToolTip(`D2R Đồng hành – bấm ${settings.hotkey} khi trỏ vào item`);
   tray.setContextMenu(Menu.buildFromTemplate([
     { label: 'Mở thư viện', click: () => createMainWindow() },
+    { label: 'Thử tra ngay (không cần phím tắt)', click: () => setTimeout(onHotkey, 1500) },
+    { label: 'Mở file nhật ký', click: () => shell.openPath(logFile()) },
     { type: 'separator' },
     { label: 'Thoát', click: () => app.quit() },
   ]));
@@ -156,7 +175,7 @@ function wireIpc() {
   ipcMain.on('open-search', (_e, q) => { hideOverlay(); createMainWindow(q); });
   ipcMain.handle('library-search', (_e, q, kind) => searchLibrary(q, gd, kind));
   ipcMain.handle('library-details', (_e, kind, id) => details(kind, id, gd));
-  ipcMain.handle('settings-get', () => settings);
+  ipcMain.handle('settings-get', () => ({ ...settings, hotkeyActive: currentHotkey === settings.hotkey }));
   ipcMain.handle('settings-save', (_e, s) => {
     const prev = settings;
     settings = settingsStore.sanitize(s);
@@ -198,6 +217,7 @@ if (!app.requestSingleInstanceLock()) {
 } else {
   app.on('second-instance', () => createMainWindow());
   app.whenReady().then(async () => {
+    log('start', { version: app.getVersion(), displays: screen.getAllDisplays().map((d) => ({ id: d.id, bounds: d.bounds, scale: d.scaleFactor })) });
     settings = settingsStore.loadSettings(settingsFile());
     gd = loadGameData(res('data/build'));
     const rules = require(res('rules/rules.json'));
@@ -206,8 +226,15 @@ if (!app.requestSingleInstanceLock()) {
     createOverlay();
     createTray();
     wireIpc();
-    registerHotkey();
+    const hotkeyOk = registerHotkey();
     createMainWindow();
+    if (!hotkeyOk) {
+      dialog.showMessageBox(mainWin, {
+        type: 'warning', title: 'D2R Đồng hành',
+        message: `Phím ${settings.hotkey} đang bị một chương trình khác giữ.`,
+        detail: 'Vào tab Cài đặt, chọn phím khác (ví dụ Ctrl+Shift+D) rồi bấm Lưu.',
+      });
+    }
     if (process.env.D2R_SMOKE) runSmoke(process.env.D2R_SMOKE);
   });
   app.on('window-all-closed', (e) => e.preventDefault()); // keep running in the tray

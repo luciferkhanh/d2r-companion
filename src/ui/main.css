@@ -38,3 +38,5 @@ input, select { font: 14px 'Be Vietnam Pro'; padding: 8px 12px; background: var(
 .primary { align-self: flex-start; font: 500 15px 'Oswald'; letter-spacing: .06em; background: var(--gold); color: #0e0c0a; border: 0; border-radius: 6px; padding: 8px 22px; cursor: pointer; }
 #saveMsg { min-height: 1.2em; color: var(--keep); margin: 0; }
 #saveMsg.err { color: var(--drop); }
+
+.hint.bad { color: var(--drop); }

@@ -47,6 +47,8 @@ async function loadSettingsForm() {
   const s = await window.d2r.getSettings();
   $('#hotkey').value = s.hotkey;
   $('#hotkeyHint').textContent = s.hotkey;
+  $('#hint').classList.toggle('bad', s.hotkeyActive === false);
+  if (s.hotkeyActive === false) $('#hint').innerHTML = `Phím <kbd>${esc(s.hotkey)}</kbd> đang bị chương trình khác giữ – đổi phím trong Cài đặt`;
   $('#corner').value = s.corner;
   $('#opacity').value = s.opacity;
   $('#opacityOut').textContent = `${Math.round(s.opacity * 100)}%`;
