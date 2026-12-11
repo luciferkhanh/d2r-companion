@@ -10,6 +10,7 @@ const BLOCK_DARK = 0.9;   // share of dark pixels for a block to count as dark (
                           // thin border/grid lines split the tooltip from inventory cells)
 const MIN_FILL = 0.5;     // dark blocks / bbox: text lines leave holes
 const MAX_DIST = 160;     // tooltip must touch or sit near the cursor (px)
+const MAX_DIST_ABOVE = 340; // …or sit straight above/below it: a 4-cell item puts the cursor far from its tooltip
 const MAX_W = 900;        // biggest real tooltip at 1440p is ~650 x 950 px
 const MAX_H = 1150;
 
@@ -162,7 +163,8 @@ function findWith(img, cursor, DARK) {
     const dx = Math.max(bx0 - cursor.x, 0, cursor.x - bx1);
     const dy = Math.max(by0 - cursor.y, 0, cursor.y - by1);
     const dist = Math.hypot(dx, dy);
-    if (dist > MAX_DIST) continue;
+    const inColumn = dx === 0;
+    if (dist > (inColumn ? MAX_DIST_ABOVE : MAX_DIST)) continue;
     if (!best || dist < best.dist || (dist === best.dist && c.count > best.c.count)) best = { c, dist, b: { x0: bx0, y0: by0, x1: bx1, y1: by1 } };
   }
   return best ? refine(img, DARK, best.b) : null;

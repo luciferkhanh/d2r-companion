@@ -78,6 +78,22 @@ function createMainWindow(prefill) {
 }
 
 let pendingShow = false;
+let lastGrab = null;
+
+/** Save the last screenshot (with the cursor marked) so a failed lookup can be sent as a bug report. */
+async function saveLastGrab() {
+  if (!lastGrab) return;
+  const sharp = require('sharp');
+  const { img, cursor } = lastGrab;
+  const dir = path.join(app.getPath('userData'), 'bao-loi');
+  fs.mkdirSync(dir, { recursive: true });
+  const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+  const mark = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${img.width}" height="${img.height}"><circle cx="${cursor.x}" cy="${cursor.y}" r="14" fill="none" stroke="#ff00ff" stroke-width="3"/></svg>`);
+  const file = path.join(dir, `tra-${stamp}_x${cursor.x}_y${cursor.y}.png`);
+  await sharp(Buffer.from(img.data), { raw: { width: img.width, height: img.height, channels: 4 } }).composite([{ input: mark }]).png().toFile(file);
+  log('saved bug image', file);
+  shell.showItemInFolder(file);
+}
 
 function hideOverlay() {
   clearTimeout(hideTimer);
@@ -142,6 +158,7 @@ async function onHotkey() {
     const { img, cursor } = await grabScreen(screen.getCursorScreenPoint());
     const grabMs = Date.now() - t0;
     log('screen grabbed', { w: img.width, h: img.height, cursor, grabMs });
+    lastGrab = { img, cursor };
     const result = await withTimeout(pipeline.lookup(img, cursor), LOOKUP_TIMEOUT_MS);
     if (result.timingsMs) result.timingsMs.total += grabMs;
     log('lookup', result.empty ? 'empty' : { name: result.match && result.match.name, verdict: result.verdict && result.verdict.verdict, lines: result.item && [result.item.nameLine, result.item.baseLine], ms: result.timingsMs });
@@ -175,6 +192,7 @@ function buildTrayMenu() {
     { label: L('t.open'), click: () => createMainWindow() },
     { label: L('t.test'), click: () => setTimeout(onHotkey, 1500) },
     { label: L('t.log'), click: () => shell.openPath(logFile()) },
+    { label: L('t.snap'), click: () => saveLastGrab().catch((e) => log('save image failed', String(e))) },
     { type: 'separator' },
     { label: L('t.quit'), click: () => app.quit() },
   ]));

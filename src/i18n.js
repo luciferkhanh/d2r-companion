@@ -64,7 +64,7 @@
       'ty.xbow': 'Nỏ', 'ty.knif': 'Dao găm', 'ty.h2h': 'Móng vuốt', 'ty.orb': 'Orb', 'ty.jave': 'Lao', 'ty.weap': 'Mọi vũ khí',
       'ty.mele': 'Vũ khí cận chiến', 'ty.miss': 'Vũ khí tầm xa', 'ty.blun': 'Vũ khí cùn', 'ty.abow': 'Cung Amazon', 'ty.aspe': 'Giáo Amazon',
       // tray / dialogs
-      't.open': 'Mở thư viện', 't.test': 'Thử tra ngay (không cần phím tắt)', 't.log': 'Mở file nhật ký', 't.quit': 'Thoát',
+      't.open': 'Mở thư viện', 't.test': 'Thử tra ngay (không cần phím tắt)', 't.log': 'Mở file nhật ký', 't.snap': 'Lưu ảnh lần tra vừa rồi (để gửi báo lỗi)', 't.quit': 'Thoát',
       't.tip': 'D2R Đồng hành – bấm {key} khi trỏ vào item',
       'd.keyTaken': 'Phím {key} đang bị một chương trình khác giữ.',
       'd.keyTakenDetail': 'Vào tab Cài đặt, chọn phím khác (ví dụ Ctrl+Shift+D) rồi bấm Lưu.',
@@ -128,7 +128,7 @@
       'ty.scep': 'Scepter', 'ty.staf': 'Staff', 'ty.wand': 'Wand', 'ty.pole': 'Polearm', 'ty.spea': 'Spear', 'ty.bow': 'Bow',
       'ty.xbow': 'Crossbow', 'ty.knif': 'Dagger', 'ty.h2h': 'Claw', 'ty.orb': 'Orb', 'ty.jave': 'Javelin', 'ty.weap': 'Any weapon',
       'ty.mele': 'Melee weapon', 'ty.miss': 'Missile weapon', 'ty.blun': 'Blunt weapon', 'ty.abow': 'Amazon bow', 'ty.aspe': 'Amazon spear',
-      't.open': 'Open library', 't.test': 'Look up now (no hotkey)', 't.log': 'Open log file', 't.quit': 'Quit',
+      't.open': 'Open library', 't.test': 'Look up now (no hotkey)', 't.log': 'Open log file', 't.snap': 'Save last lookup image (for bug reports)', 't.quit': 'Quit',
       't.tip': 'D2R Companion – press {key} while hovering an item',
       'd.keyTaken': '{key} is taken by another program.',
       'd.keyTakenDetail': 'Open Settings, pick another key (e.g. Ctrl+Shift+D) and click Save.',

@@ -34,3 +34,14 @@ describe('findTooltip', () => {
     });
   }
 });
+
+describe('tall items (charms, polearms): cursor far below the tooltip', () => {
+  it('finds the tooltip when the cursor sits at the bottom of a 3–4 cell item', async () => {
+    const full = await load('real-superior-javelin.png');
+    const cursor = { x: 1435, y: 850 }; // bottom of the javelin stack, ~180 px under the tooltip
+    const region = captureRegion(cursor, full);
+    const box = findTooltip(crop(full, region), { x: cursor.x - region.x, y: cursor.y - region.y });
+    expect(box).not.toBe(null);
+    expect(Math.abs(box.x + region.x - 1209)).toBeLessThanOrEqual(8);
+  });
+});
