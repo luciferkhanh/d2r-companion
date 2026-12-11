@@ -1,0 +1,3279 @@
+{
+ "patch": "3.3",
+ "updated": "2026-12-11",
+ "classes": [
+  "Amazon",
+  "Assassin",
+  "Barbarian",
+  "Druid",
+  "Necromancer",
+  "Paladin",
+  "Sorceress",
+  "Warlock"
+ ],
+ "builds": [
+  {
+   "id": "blizzard-sorc",
+   "class": "Sorceress",
+   "name": "Blizzard Sorceress",
+   "tier": "S",
+   "difficulty": 1,
+   "summary": {
+    "vi": "Phép băng diện rộng, an toàn, rẻ đồ. Build farm đồ (Mephisto, Andariel, Pindleskin) kinh điển. Lên level bằng Fire rồi respec sang Blizzard khi vào Nightmare.",
+    "en": "Safe, cheap cold AoE caster and the classic magic-find farmer (Mephisto, Andariel, Pindleskin). Level with Fire, then respec to Blizzard in Nightmare."
+   },
+   "final": [
+    [
+     "Blizzard",
+     20
+    ],
+    [
+     "Ice Blast",
+     20
+    ],
+    [
+     "Glacial Spike",
+     20
+    ],
+    [
+     "Ice Bolt",
+     20
+    ],
+    [
+     "Cold Mastery",
+     "còn lại / rest"
+    ],
+    [
+     "Teleport",
+     1
+    ],
+    [
+     "Frozen Armor",
+     1
+    ],
+    [
+     "Static Field",
+     1
+    ],
+    [
+     "Warmth",
+     1
+    ]
+   ],
+   "leveling": [
+    [
+     "2–11",
+     "Fire Bolt"
+    ],
+    [
+     "12–23",
+     "Fire Ball"
+    ],
+    [
+     "18",
+     "Teleport (1)"
+    ],
+    [
+     "24–29",
+     "Fire Ball, Warmth (1)"
+    ],
+    [
+     "30+",
+     "Respec (Akara) → Blizzard và các synergy / Blizzard and synergies"
+    ]
+   ],
+   "stats": {
+    "str": "Đủ mặc đồ (≈156 nếu dùng khiên Spirit Monarch)",
+    "dex": "0",
+    "vit": "Tất cả còn lại",
+    "energy": "0",
+    "en": "Str for gear (≈156 for a Spirit Monarch), no Dex, everything else Vitality, no Energy."
+   },
+   "gear": {
+    "early": [
+     [
+      "weapon",
+      [
+       "Spirit",
+       "Leaf"
+      ]
+     ],
+     [
+      "offhand",
+      [
+       "Spirit"
+      ]
+     ],
+     [
+      "helm",
+      [
+       "Lore"
+      ]
+     ],
+     [
+      "armor",
+      [
+       "Stealth",
+       "Smoke"
+      ]
+     ],
+     [
+      "belt",
+      [
+       "Arachnid Mesh"
+      ]
+     ],
+     [
+      "gloves",
+      [
+       "Magefist"
+      ]
+     ]
+    ],
+    "end": [
+     [
+      "weapon",
+      [
+       "Heart of the Oak",
+       "Death's Fathom"
+      ]
+     ],
+     [
+      "offhand",
+      [
+       "Spirit"
+      ]
+     ],
+     [
+      "helm",
+      [
+       "Harlequin Crest"
+      ]
+     ],
+     [
+      "armor",
+      [
+       "Enigma"
+      ]
+     ],
+     [
+      "gloves",
+      [
+       "Magefist",
+       "Trang-Oul's Claws"
+      ]
+     ],
+     [
+      "belt",
+      [
+       "Arachnid Mesh"
+      ]
+     ],
+     [
+      "boots",
+      [
+       "Sandstorm Trek",
+       "War Traveler"
+      ]
+     ],
+     [
+      "amulet",
+      [
+       "Mara's Kaleidoscope"
+      ]
+     ],
+     [
+      "rings",
+      [
+       "The Stone of Jordan",
+       "Bul-Kathos' Wedding Band"
+      ]
+     ],
+     [
+      "charms",
+      [
+       "Annihilus",
+       "Hellfire Torch",
+       "Cold skiller Grand Charm"
+      ]
+     ]
+    ]
+   },
+   "merc": {
+    "act": 2,
+    "vi": "Act 2 Nightmare – Holy Freeze (an toàn) hoặc Might (sát thương). Insight lúc đầu (hồi mana), Infinity ở endgame để phá kháng băng.",
+    "en": "Act 2 Nightmare – Holy Freeze (safe) or Might (damage). Insight early for mana, Infinity endgame to break cold immunity.",
+    "gear": [
+     "Insight",
+     "Infinity",
+     "Fortitude",
+     "Treachery",
+     "Andariel's Visage"
+    ]
+   },
+   "breakpoint": "FCR 63% / 105%"
+  },
+  {
+   "id": "light-sorc",
+   "class": "Sorceress",
+   "name": "Lightning Sorceress",
+   "tier": "S",
+   "difficulty": 2,
+   "summary": {
+    "vi": "Chain Lightning dọn bầy rất nhanh, mạnh nhất ở Chaos Sanctuary và Terror Zone. Cần Infinity trên merc để phá kháng điện.",
+    "en": "Chain Lightning clears packs fast; great in Chaos Sanctuary and Terror Zones. Needs Infinity on the merc to break lightning immunity."
+   },
+   "final": [
+    [
+     "Chain Lightning",
+     20
+    ],
+    [
+     "Lightning",
+     20
+    ],
+    [
+     "Lightning Mastery",
+     20
+    ],
+    [
+     "Charged Bolt",
+     20
+    ],
+    [
+     "Static Field",
+     "1–5"
+    ],
+    [
+     "Teleport",
+     1
+    ],
+    [
+     "Energy Shield",
+     "tuỳ / optional"
+    ],
+    [
+     "Warmth",
+     1
+    ]
+   ],
+   "leveling": [
+    [
+     "2–17",
+     "Charged Bolt"
+    ],
+    [
+     "18–23",
+     "Lightning, Teleport (1)"
+    ],
+    [
+     "24–29",
+     "Chain Lightning, Static Field"
+    ],
+    [
+     "30+",
+     "Lightning Mastery, rồi max Chain Lightning / then max Chain Lightning"
+    ]
+   ],
+   "stats": {
+    "str": "Đủ mặc đồ",
+    "dex": "0",
+    "vit": "Tất cả còn lại",
+    "energy": "0 (có thể thêm nếu dùng Energy Shield)",
+    "en": "Str for gear, no Dex, rest Vitality; Energy only if you rely on Energy Shield."
+   },
+   "gear": {
+    "early": [
+     [
+      "weapon",
+      [
+       "Spirit"
+      ]
+     ],
+     [
+      "offhand",
+      [
+       "Spirit"
+      ]
+     ],
+     [
+      "helm",
+      [
+       "Lore"
+      ]
+     ],
+     [
+      "armor",
+      [
+       "Stealth"
+      ]
+     ],
+     [
+      "amulet",
+      [
+       "The Eye of Etlich"
+      ]
+     ]
+    ],
+    "end": [
+     [
+      "weapon",
+      [
+       "Heart of the Oak",
+       "Eschuta's Temper"
+      ]
+     ],
+     [
+      "offhand",
+      [
+       "Spirit"
+      ]
+     ],
+     [
+      "helm",
+      [
+       "Griffon's Eye"
+      ]
+     ],
+     [
+      "armor",
+      [
+       "Enigma"
+      ]
+     ],
+     [
+      "gloves",
+      [
+       "Magefist"
+      ]
+     ],
+     [
+      "belt",
+      [
+       "Arachnid Mesh"
+      ]
+     ],
+     [
+      "boots",
+      [
+       "Sandstorm Trek"
+      ]
+     ],
+     [
+      "amulet",
+      [
+       "Mara's Kaleidoscope"
+      ]
+     ],
+     [
+      "rings",
+      [
+       "The Stone of Jordan"
+      ]
+     ],
+     [
+      "charms",
+      [
+       "Annihilus",
+       "Hellfire Torch",
+       "Lightning skiller Grand Charm",
+       "Lightning Sunder Charm"
+      ]
+     ]
+    ]
+   },
+   "merc": {
+    "act": 2,
+    "vi": "Act 2 – Might hoặc Holy Freeze. Infinity (aura Conviction) gần như bắt buộc ở Hell.",
+    "en": "Act 2 – Might or Holy Freeze. Infinity (Conviction aura) is close to mandatory in Hell.",
+    "gear": [
+     "Insight",
+     "Infinity",
+     "Fortitude",
+     "Andariel's Visage"
+    ]
+   },
+   "breakpoint": "FCR 63% / 105%"
+  },
+  {
+   "id": "fire-sorc",
+   "class": "Sorceress",
+   "name": "Fire Ball / Meteor Sorceress",
+   "tier": "A",
+   "difficulty": 1,
+   "summary": {
+    "vi": "Lên level dễ nhất cho Sorceress, giữ luôn tới endgame với set Tal Rasha. Gặp quái kháng lửa thì cần merc Infinity.",
+    "en": "The easiest Sorceress to level and it carries into endgame with the Tal Rasha set. Fire-immunes need an Infinity merc."
+   },
+   "final": [
+    [
+     "Fire Ball",
+     20
+    ],
+    [
+     "Meteor",
+     20
+    ],
+    [
+     "Fire Mastery",
+     20
+    ],
+    [
+     "Fire Bolt",
+     20
+    ],
+    [
+     "Teleport",
+     1
+    ],
+    [
+     "Warmth",
+     1
+    ],
+    [
+     "Static Field",
+     1
+    ],
+    [
+     "Frozen Armor",
+     1
+    ]
+   ],
+   "leveling": [
+    [
+     "2–11",
+     "Fire Bolt"
+    ],
+    [
+     "12–23",
+     "Fire Ball"
+    ],
+    [
+     "18",
+     "Teleport (1)"
+    ],
+    [
+     "24–29",
+     "Fire Ball, Meteor (1)"
+    ],
+    [
+     "30+",
+     "Fire Mastery (1) → max Fire Ball, Meteor, Fire Mastery, Fire Bolt"
+    ]
+   ],
+   "stats": {
+    "str": "Đủ mặc đồ",
+    "dex": "0",
+    "vit": "Tất cả còn lại",
+    "energy": "0",
+    "en": "Str for gear, no Dex, rest Vitality, no Energy."
+   },
+   "gear": {
+    "early": [
+     [
+      "weapon",
+      [
+       "Spirit",
+       "Leaf"
+      ]
+     ],
+     [
+      "offhand",
+      [
+       "Spirit"
+      ]
+     ],
+     [
+      "helm",
+      [
+       "Lore"
+      ]
+     ],
+     [
+      "armor",
+      [
+       "Stealth"
+      ]
+     ]
+    ],
+    "end": [
+     [
+      "weapon",
+      [
+       "Tal Rasha's Lidless Eye",
+       "Heart of the Oak"
+      ]
+     ],
+     [
+      "offhand",
+      [
+       "Spirit"
+      ]
+     ],
+     [
+      "helm",
+      [
+       "Tal Rasha's Horadric Crest",
+       "Harlequin Crest"
+      ]
+     ],
+     [
+      "armor",
+      [
+       "Tal Rasha's Guardianship",
+       "Enigma"
+      ]
+     ],
+     [
+      "gloves",
+      [
+       "Magefist"
+      ]
+     ],
+     [
+      "belt",
+      [
+       "Tal Rasha's Fine-Spun Cloth"
+      ]
+     ],
+     [
+      "boots",
+      [
+       "Sandstorm Trek"
+      ]
+     ],
+     [
+      "amulet",
+      [
+       "Tal Rasha's Adjudication"
+      ]
+     ],
+     [
+      "rings",
+      [
+       "The Stone of Jordan",
+       "Bul-Kathos' Wedding Band"
+      ]
+     ],
+     [
+      "charms",
+      [
+       "Annihilus",
+       "Hellfire Torch",
+       "Fire skiller Grand Charm",
+       "Fire Sunder Charm"
+      ]
+     ]
+    ]
+   },
+   "merc": {
+    "act": 2,
+    "vi": "Act 2 – Might hoặc Holy Freeze, Insight rồi Infinity.",
+    "en": "Act 2 – Might or Holy Freeze, Insight then Infinity.",
+    "gear": [
+     "Insight",
+     "Infinity",
+     "Fortitude",
+     "Andariel's Visage"
+    ]
+   },
+   "breakpoint": "FCR 63% / 105%"
+  },
+  {
+   "id": "javazon",
+   "class": "Amazon",
+   "name": "Lightning Javazon",
+   "tier": "S",
+   "difficulty": 2,
+   "summary": {
+    "vi": "Lightning Fury nổ dây chuyền dọn cả màn hình, Charged Strike đánh boss. Một trong những build farm Terror Zone nhanh nhất.",
+    "en": "Lightning Fury chains across the screen and Charged Strike handles bosses. One of the fastest Terror Zone farmers."
+   },
+   "final": [
+    [
+     "Lightning Fury",
+     20
+    ],
+    [
+     "Charged Strike",
+     20
+    ],
+    [
+     "Power Strike",
+     20
+    ],
+    [
+     "Lightning Bolt",
+     20
+    ],
+    [
+     "Valkyrie",
+     1
+    ],
+    [
+     "Decoy",
+     1
+    ],
+    [
+     "Dodge / Avoid / Evade",
+     1
+    ],
+    [
+     "Critical Strike",
+     "còn lại / rest"
+    ]
+   ],
+   "leveling": [
+    [
+     "2–5",
+     "Jab, Power Strike (1)"
+    ],
+    [
+     "6–17",
+     "Power Strike"
+    ],
+    [
+     "18–29",
+     "Charged Strike, Lightning Bolt"
+    ],
+    [
+     "30+",
+     "Lightning Fury → max theo thứ tự trên / max in the order above"
+    ]
+   ],
+   "stats": {
+    "str": "Đủ mặc đồ",
+    "dex": "Đủ cho max block nếu dùng khiên",
+    "vit": "Còn lại",
+    "energy": "0",
+    "en": "Str for gear, Dex for max block if using a shield, rest Vitality."
+   },
+   "gear": {
+    "early": [
+     [
+      "weapon",
+      [
+       "Javelin hiếm/magic +Javelin skills"
+      ]
+     ],
+     [
+      "offhand",
+      [
+       "Spirit"
+      ]
+     ],
+     [
+      "helm",
+      [
+       "Lore"
+      ]
+     ],
+     [
+      "armor",
+      [
+       "Stealth",
+       "Smoke"
+      ]
+     ]
+    ],
+    "end": [
+     [
+      "weapon",
+      [
+       "Titan's Revenge"
+      ]
+     ],
+     [
+      "offhand",
+      [
+       "Spirit",
+       "Stormshield"
+      ]
+     ],
+     [
+      "helm",
+      [
+       "Griffon's Eye"
+      ]
+     ],
+     [
+      "armor",
+      [
+       "Enigma",
+       "Chains of Honor"
+      ]
+     ],
+     [
+      "belt",
+      [
+       "Thundergod's Vigor"
+      ]
+     ],
+     [
+      "boots",
+      [
+       "War Traveler"
+      ]
+     ],
+     [
+      "amulet",
+      [
+       "Highlord's Wrath"
+      ]
+     ],
+     [
+      "rings",
+      [
+       "Raven Frost",
+       "Bul-Kathos' Wedding Band"
+      ]
+     ],
+     [
+      "charms",
+      [
+       "Annihilus",
+       "Hellfire Torch",
+       "Javelin skiller Grand Charm",
+       "Lightning Sunder Charm"
+      ]
+     ]
+    ]
+   },
+   "merc": {
+    "act": 2,
+    "vi": "Act 2 – Might, Insight rồi Infinity để phá kháng điện.",
+    "en": "Act 2 – Might, Insight then Infinity for lightning immunes.",
+    "gear": [
+     "Insight",
+     "Infinity",
+     "Fortitude",
+     "Andariel's Visage"
+    ]
+   }
+  },
+  {
+   "id": "bowazon",
+   "class": "Amazon",
+   "name": "Bowazon (Multiple Shot / Strafe)",
+   "tier": "S",
+   "difficulty": 2,
+   "summary": {
+    "vi": "Bắn cung vật lý từ xa, rất an toàn. Mạnh nhất khi có cung Faith (aura Fanaticism) hoặc Windforce.",
+    "en": "Safe physical archer. Strongest with Faith (Fanaticism aura) or Windforce."
+   },
+   "final": [
+    [
+     "Multiple Shot",
+     20
+    ],
+    [
+     "Strafe",
+     20
+    ],
+    [
+     "Penetrate",
+     20
+    ],
+    [
+     "Valkyrie",
+     1
+    ],
+    [
+     "Pierce",
+     "còn lại / rest"
+    ],
+    [
+     "Critical Strike",
+     1
+    ],
+    [
+     "Decoy",
+     1
+    ],
+    [
+     "Dodge / Avoid / Evade",
+     1
+    ]
+   ],
+   "leveling": [
+    [
+     "2–5",
+     "Magic Arrow"
+    ],
+    [
+     "6–17",
+     "Multiple Shot"
+    ],
+    [
+     "18–29",
+     "Strafe (1), Critical Strike, Penetrate"
+    ],
+    [
+     "30+",
+     "Valkyrie (1), max Multiple Shot và Strafe"
+    ]
+   ],
+   "stats": {
+    "str": "Đủ mặc đồ",
+    "dex": "Nhiều (tăng sát thương cung)",
+    "vit": "Còn lại",
+    "energy": "0",
+    "en": "Str for gear, lots of Dex (bow damage), rest Vitality."
+   },
+   "gear": {
+    "early": [
+     [
+      "weapon",
+      [
+       "Harmony",
+       "Kuko Shakaku",
+       "Witherstring"
+      ]
+     ],
+     [
+      "helm",
+      [
+       "Lore"
+      ]
+     ],
+     [
+      "armor",
+      [
+       "Stealth"
+      ]
+     ]
+    ],
+    "end": [
+     [
+      "weapon",
+      [
+       "Faith",
+       "Windforce"
+      ]
+     ],
+     [
+      "helm",
+      [
+       "Harlequin Crest",
+       "Griffon's Eye"
+      ]
+     ],
+     [
+      "armor",
+      [
+       "Fortitude",
+       "Enigma"
+      ]
+     ],
+     [
+      "gloves",
+      [
+       "Laying of Hands"
+      ]
+     ],
+     [
+      "belt",
+      [
+       "Nosferatu's Coil"
+      ]
+     ],
+     [
+      "boots",
+      [
+       "War Traveler"
+      ]
+     ],
+     [
+      "amulet",
+      [
+       "Highlord's Wrath"
+      ]
+     ],
+     [
+      "rings",
+      [
+       "Raven Frost",
+       "Bul-Kathos' Wedding Band"
+      ]
+     ],
+     [
+      "charms",
+      [
+       "Annihilus",
+       "Hellfire Torch",
+       "Bow skiller Grand Charm"
+      ]
+     ]
+    ]
+   },
+   "merc": {
+    "act": 2,
+    "vi": "Act 2 – Holy Freeze làm chậm quái, hoặc Might.",
+    "en": "Act 2 – Holy Freeze to slow monsters, or Might.",
+    "gear": [
+     "Insight",
+     "The Reaper's Toll",
+     "Fortitude",
+     "Andariel's Visage"
+    ]
+   }
+  },
+  {
+   "id": "trapsin",
+   "class": "Assassin",
+   "name": "Lightning Trapsin",
+   "tier": "S",
+   "difficulty": 2,
+   "summary": {
+    "vi": "Đặt bẫy điện rồi để bẫy và Death Sentry (nổ xác) dọn bầy. Mạnh, an toàn, rẻ.",
+    "en": "Lay lightning traps and let them plus Death Sentry (corpse explosions) clear packs. Strong, safe and cheap."
+   },
+   "final": [
+    [
+     "Lightning Sentry",
+     20
+    ],
+    [
+     "Death Sentry",
+     20
+    ],
+    [
+     "Shock Web",
+     20
+    ],
+    [
+     "Charged Bolt Sentry",
+     20
+    ],
+    [
+     "Fade",
+     1
+    ],
+    [
+     "Burst of Speed",
+     1
+    ],
+    [
+     "Shadow Master",
+     "1+"
+    ],
+    [
+     "Mind Blast",
+     1
+    ]
+   ],
+   "leveling": [
+    [
+     "2–11",
+     "Fire Blast"
+    ],
+    [
+     "12–23",
+     "Fire Blast, Shock Web, Charged Bolt Sentry"
+    ],
+    [
+     "24–29",
+     "Lightning Sentry"
+    ],
+    [
+     "30+",
+     "Death Sentry (1) → max Lightning Sentry, Death Sentry, Shock Web, Charged Bolt Sentry"
+    ]
+   ],
+   "stats": {
+    "str": "Đủ mặc đồ",
+    "dex": "0",
+    "vit": "Còn lại",
+    "energy": "0",
+    "en": "Str for gear, rest Vitality."
+   },
+   "gear": {
+    "early": [
+     [
+      "weapon",
+      [
+       "Spirit"
+      ]
+     ],
+     [
+      "offhand",
+      [
+       "Spirit"
+      ]
+     ],
+     [
+      "helm",
+      [
+       "Lore"
+      ]
+     ],
+     [
+      "armor",
+      [
+       "Stealth"
+      ]
+     ]
+    ],
+    "end": [
+     [
+      "weapon",
+      [
+       "Heart of the Oak",
+       "Spirit"
+      ]
+     ],
+     [
+      "offhand",
+      [
+       "Spirit"
+      ]
+     ],
+     [
+      "helm",
+      [
+       "Harlequin Crest",
+       "Griffon's Eye"
+      ]
+     ],
+     [
+      "armor",
+      [
+       "Enigma"
+      ]
+     ],
+     [
+      "gloves",
+      [
+       "Magefist"
+      ]
+     ],
+     [
+      "belt",
+      [
+       "Arachnid Mesh"
+      ]
+     ],
+     [
+      "boots",
+      [
+       "Sandstorm Trek",
+       "War Traveler"
+      ]
+     ],
+     [
+      "amulet",
+      [
+       "Mara's Kaleidoscope"
+      ]
+     ],
+     [
+      "rings",
+      [
+       "The Stone of Jordan",
+       "Bul-Kathos' Wedding Band"
+      ]
+     ],
+     [
+      "charms",
+      [
+       "Annihilus",
+       "Hellfire Torch",
+       "Traps skiller Grand Charm",
+       "Lightning Sunder Charm"
+      ]
+     ]
+    ]
+   },
+   "merc": {
+    "act": 2,
+    "vi": "Act 2 – Might, Insight rồi Infinity.",
+    "en": "Act 2 – Might, Insight then Infinity.",
+    "gear": [
+     "Insight",
+     "Infinity",
+     "Fortitude",
+     "Andariel's Visage"
+    ]
+   }
+  },
+  {
+   "id": "mosaic",
+   "class": "Assassin",
+   "name": "Mosaic Martial Arts Assassin",
+   "tier": "S",
+   "difficulty": 3,
+   "summary": {
+    "vi": "Dồn charge Martial Arts rồi bung bằng finisher; runeword Mosaic giữ charge, sát thương rất cao. Khó chơi và cần đồ đắt hơn.",
+    "en": "Build Martial Arts charges and release them; the Mosaic runeword keeps charges up for huge damage. Harder to play and gear."
+   },
+   "final": [
+    [
+     "Phoenix Strike",
+     20
+    ],
+    [
+     "Tiger Strike",
+     20
+    ],
+    [
+     "Claws of Thunder",
+     20
+    ],
+    [
+     "Fists of Fire",
+     20
+    ],
+    [
+     "Blades of Ice",
+     "còn lại / rest"
+    ],
+    [
+     "Dragon Flight",
+     1
+    ],
+    [
+     "Burst of Speed",
+     1
+    ],
+    [
+     "Fade",
+     1
+    ],
+    [
+     "Claw Mastery",
+     1
+    ]
+   ],
+   "leveling": [
+    [
+     "2–17",
+     "Tiger Strike, Dragon Talon (kick)"
+    ],
+    [
+     "18–29",
+     "Fists of Fire, Claws of Thunder"
+    ],
+    [
+     "30+",
+     "Phoenix Strike → max theo thứ tự trên"
+    ]
+   ],
+   "stats": {
+    "str": "Đủ mặc đồ",
+    "dex": "Đủ mặc móng vuốt / chút cho hit chance",
+    "vit": "Còn lại",
+    "energy": "0",
+    "en": "Str and Dex for gear and some attack rating, rest Vitality."
+   },
+   "gear": {
+    "early": [
+     [
+      "weapon",
+      [
+       "Mosaic (2 móng vuốt / two claws)"
+      ]
+     ],
+     [
+      "helm",
+      [
+       "Lore"
+      ]
+     ],
+     [
+      "armor",
+      [
+       "Stealth"
+      ]
+     ]
+    ],
+    "end": [
+     [
+      "weapon",
+      [
+       "Mosaic"
+      ]
+     ],
+     [
+      "helm",
+      [
+       "Harlequin Crest"
+      ]
+     ],
+     [
+      "armor",
+      [
+       "Fortitude",
+       "Chains of Honor"
+      ]
+     ],
+     [
+      "gloves",
+      [
+       "Dracul's Grasp"
+      ]
+     ],
+     [
+      "belt",
+      [
+       "Verdungo's Hearty Cord"
+      ]
+     ],
+     [
+      "boots",
+      [
+       "Gore Rider"
+      ]
+     ],
+     [
+      "amulet",
+      [
+       "Highlord's Wrath"
+      ]
+     ],
+     [
+      "rings",
+      [
+       "Raven Frost",
+       "Bul-Kathos' Wedding Band"
+      ]
+     ],
+     [
+      "charms",
+      [
+       "Annihilus",
+       "Hellfire Torch",
+       "Martial Arts skiller Grand Charm"
+      ]
+     ]
+    ]
+   },
+   "merc": {
+    "act": 2,
+    "vi": "Act 2 – Might, The Reaper's Toll (Decrepify).",
+    "en": "Act 2 – Might with The Reaper's Toll (Decrepify).",
+    "gear": [
+     "Insight",
+     "The Reaper's Toll",
+     "Fortitude",
+     "Andariel's Visage"
+    ]
+   }
+  },
+  {
+   "id": "ww-barb",
+   "class": "Barbarian",
+   "name": "Whirlwind Barbarian",
+   "tier": "S",
+   "difficulty": 2,
+   "summary": {
+    "vi": "Xoay Whirlwind xuyên bầy quái, tự buff Battle Orders. Cần vũ khí tốt (Grief) mới mạnh.",
+    "en": "Spin through packs with Whirlwind and buff yourself with Battle Orders. Needs a strong weapon (Grief)."
+   },
+   "final": [
+    [
+     "Whirlwind",
+     20
+    ],
+    [
+     "Sword Mastery (hoặc mastery của vũ khí)",
+     20
+    ],
+    [
+     "Battle Orders",
+     20
+    ],
+    [
+     "Natural Resistance",
+     "còn lại / rest"
+    ],
+    [
+     "Battle Command",
+     1
+    ],
+    [
+     "Shout",
+     1
+    ],
+    [
+     "Increased Speed",
+     1
+    ],
+    [
+     "Find Item",
+     1
+    ],
+    [
+     "Leap",
+     1
+    ]
+   ],
+   "leveling": [
+    [
+     "2–5",
+     "Bash"
+    ],
+    [
+     "6–17",
+     "Double Swing, Sword Mastery"
+    ],
+    [
+     "18–29",
+     "Frenzy hoặc Double Swing, Battle Orders"
+    ],
+    [
+     "30+",
+     "Whirlwind → max Whirlwind, mastery, Battle Orders"
+    ]
+   ],
+   "stats": {
+    "str": "Đủ mặc đồ",
+    "dex": "Đủ mặc vũ khí",
+    "vit": "Còn lại",
+    "energy": "0",
+    "en": "Str/Dex for gear, rest Vitality."
+   },
+   "gear": {
+    "early": [
+     [
+      "weapon",
+      [
+       "Steel",
+       "Kingslayer",
+       "Oath"
+      ]
+     ],
+     [
+      "helm",
+      [
+       "Lore"
+      ]
+     ],
+     [
+      "armor",
+      [
+       "Smoke",
+       "Treachery"
+      ]
+     ]
+    ],
+    "end": [
+     [
+      "weapon",
+      [
+       "Grief",
+       "Breath of the Dying"
+      ]
+     ],
+     [
+      "helm",
+      [
+       "Arreat's Face",
+       "Guillaume's Face"
+      ]
+     ],
+     [
+      "armor",
+      [
+       "Fortitude",
+       "Chains of Honor"
+      ]
+     ],
+     [
+      "gloves",
+      [
+       "Dracul's Grasp"
+      ]
+     ],
+     [
+      "belt",
+      [
+       "Verdungo's Hearty Cord",
+       "Thundergod's Vigor"
+      ]
+     ],
+     [
+      "boots",
+      [
+       "Gore Rider"
+      ]
+     ],
+     [
+      "amulet",
+      [
+       "Highlord's Wrath"
+      ]
+     ],
+     [
+      "rings",
+      [
+       "Raven Frost",
+       "Bul-Kathos' Wedding Band"
+      ]
+     ],
+     [
+      "swap",
+      [
+       "Call to Arms",
+       "Spirit"
+      ]
+     ],
+     [
+      "charms",
+      [
+       "Annihilus",
+       "Hellfire Torch",
+       "Combat skiller Grand Charm"
+      ]
+     ]
+    ]
+   },
+   "merc": {
+    "act": 2,
+    "vi": "Act 2 – Might, The Reaper's Toll để Decrepify.",
+    "en": "Act 2 – Might with The Reaper's Toll for Decrepify.",
+    "gear": [
+     "Insight",
+     "The Reaper's Toll",
+     "Fortitude",
+     "Andariel's Visage"
+    ]
+   }
+  },
+  {
+   "id": "frenzy-barb",
+   "class": "Barbarian",
+   "name": "Frenzy Barbarian",
+   "tier": "S",
+   "difficulty": 2,
+   "summary": {
+    "vi": "Cầm 2 vũ khí, Frenzy tăng tốc đánh và tốc chạy liên tục. Mạnh đơn mục tiêu, dọn bầy tốt khi có Grief.",
+    "en": "Dual-wield with Frenzy for stacking attack and move speed. Great single target, good clear with Grief."
+   },
+   "final": [
+    [
+     "Frenzy",
+     20
+    ],
+    [
+     "Double Swing",
+     20
+    ],
+    [
+     "Sword Mastery",
+     20
+    ],
+    [
+     "Battle Orders",
+     20
+    ],
+    [
+     "Battle Command",
+     1
+    ],
+    [
+     "Shout",
+     1
+    ],
+    [
+     "Taunt",
+     1
+    ],
+    [
+     "Natural Resistance",
+     "còn lại / rest"
+    ]
+   ],
+   "leveling": [
+    [
+     "2–5",
+     "Bash"
+    ],
+    [
+     "6–17",
+     "Double Swing, Sword Mastery"
+    ],
+    [
+     "18–29",
+     "Frenzy, Battle Orders"
+    ],
+    [
+     "30+",
+     "Max Frenzy, Double Swing, Sword Mastery"
+    ]
+   ],
+   "stats": {
+    "str": "Đủ mặc đồ",
+    "dex": "Đủ mặc vũ khí",
+    "vit": "Còn lại",
+    "energy": "0",
+    "en": "Str/Dex for gear, rest Vitality."
+   },
+   "gear": {
+    "early": [
+     [
+      "weapon",
+      [
+       "Steel",
+       "Strength",
+       "Kingslayer"
+      ]
+     ],
+     [
+      "helm",
+      [
+       "Lore"
+      ]
+     ],
+     [
+      "armor",
+      [
+       "Smoke"
+      ]
+     ]
+    ],
+    "end": [
+     [
+      "weapon",
+      [
+       "Grief",
+       "Breath of the Dying"
+      ]
+     ],
+     [
+      "helm",
+      [
+       "Arreat's Face"
+      ]
+     ],
+     [
+      "armor",
+      [
+       "Fortitude",
+       "Chains of Honor"
+      ]
+     ],
+     [
+      "gloves",
+      [
+       "Dracul's Grasp"
+      ]
+     ],
+     [
+      "belt",
+      [
+       "Thundergod's Vigor"
+      ]
+     ],
+     [
+      "boots",
+      [
+       "Gore Rider"
+      ]
+     ],
+     [
+      "amulet",
+      [
+       "Highlord's Wrath"
+      ]
+     ],
+     [
+      "rings",
+      [
+       "Raven Frost",
+       "Bul-Kathos' Wedding Band"
+      ]
+     ],
+     [
+      "swap",
+      [
+       "Call to Arms"
+      ]
+     ],
+     [
+      "charms",
+      [
+       "Annihilus",
+       "Hellfire Torch",
+       "Combat skiller Grand Charm"
+      ]
+     ]
+    ]
+   },
+   "merc": {
+    "act": 2,
+    "vi": "Act 2 – Might hoặc Holy Freeze.",
+    "en": "Act 2 – Might or Holy Freeze.",
+    "gear": [
+     "Insight",
+     "The Reaper's Toll",
+     "Fortitude",
+     "Andariel's Visage"
+    ]
+   }
+  },
+  {
+   "id": "wind-druid",
+   "class": "Druid",
+   "name": "Wind Druid (Tornado / Hurricane)",
+   "tier": "S",
+   "difficulty": 1,
+   "summary": {
+    "vi": "Tornado sát thương vật lý nên hầu như không sợ kháng nguyên tố, Hurricane và Cyclone Armor rất trâu. Build druid phổ biến nhất.",
+    "en": "Tornado deals physical damage so few immunities matter; Hurricane and Cyclone Armor keep you safe. The most popular Druid."
+   },
+   "final": [
+    [
+     "Tornado",
+     20
+    ],
+    [
+     "Hurricane",
+     20
+    ],
+    [
+     "Twister",
+     20
+    ],
+    [
+     "Cyclone Armor",
+     20
+    ],
+    [
+     "Oak Sage",
+     1
+    ],
+    [
+     "Summon Grizzly",
+     1
+    ],
+    [
+     "Armageddon",
+     1
+    ],
+    [
+     "Arctic Blast",
+     1
+    ]
+   ],
+   "leveling": [
+    [
+     "2–5",
+     "Firestorm"
+    ],
+    [
+     "6–17",
+     "Arctic Blast, Firestorm"
+    ],
+    [
+     "18–23",
+     "Cyclone Armor, Twister, Oak Sage (1)"
+    ],
+    [
+     "24–29",
+     "Twister, Tornado (lv 24)"
+    ],
+    [
+     "30+",
+     "Hurricane (1) → max Tornado, Hurricane, Twister, Cyclone Armor"
+    ]
+   ],
+   "stats": {
+    "str": "Đủ mặc đồ",
+    "dex": "0",
+    "vit": "Còn lại",
+    "energy": "0",
+    "en": "Str for gear, rest Vitality."
+   },
+   "gear": {
+    "early": [
+     [
+      "weapon",
+      [
+       "Spirit",
+       "Leaf"
+      ]
+     ],
+     [
+      "offhand",
+      [
+       "Spirit"
+      ]
+     ],
+     [
+      "helm",
+      [
+       "Lore"
+      ]
+     ],
+     [
+      "armor",
+      [
+       "Stealth"
+      ]
+     ]
+    ],
+    "end": [
+     [
+      "weapon",
+      [
+       "Heart of the Oak"
+      ]
+     ],
+     [
+      "offhand",
+      [
+       "Spirit"
+      ]
+     ],
+     [
+      "helm",
+      [
+       "Jalal's Mane",
+       "Harlequin Crest"
+      ]
+     ],
+     [
+      "armor",
+      [
+       "Enigma"
+      ]
+     ],
+     [
+      "gloves",
+      [
+       "Magefist"
+      ]
+     ],
+     [
+      "belt",
+      [
+       "Arachnid Mesh"
+      ]
+     ],
+     [
+      "boots",
+      [
+       "Sandstorm Trek"
+      ]
+     ],
+     [
+      "amulet",
+      [
+       "Mara's Kaleidoscope"
+      ]
+     ],
+     [
+      "rings",
+      [
+       "The Stone of Jordan",
+       "Bul-Kathos' Wedding Band"
+      ]
+     ],
+     [
+      "charms",
+      [
+       "Annihilus",
+       "Hellfire Torch",
+       "Elemental skiller Grand Charm"
+      ]
+     ]
+    ]
+   },
+   "merc": {
+    "act": 2,
+    "vi": "Act 2 – Might hoặc Holy Freeze, Insight / Infinity.",
+    "en": "Act 2 – Might or Holy Freeze, Insight / Infinity.",
+    "gear": [
+     "Insight",
+     "Infinity",
+     "Fortitude",
+     "Andariel's Visage"
+    ]
+   },
+   "breakpoint": "FCR 99% / 163%"
+  },
+  {
+   "id": "fire-druid",
+   "class": "Druid",
+   "name": "Fire Druid (Fissure / Volcano)",
+   "tier": "A",
+   "difficulty": 1,
+   "summary": {
+    "vi": "Lên level bằng lửa rất mượt, dùng tiếp ở endgame nếu có merc Infinity hoặc Fire Sunder Charm.",
+    "en": "Smooth fire leveling that continues into endgame with an Infinity merc or a Fire Sunder Charm."
+   },
+   "final": [
+    [
+     "Fissure",
+     20
+    ],
+    [
+     "Volcano",
+     20
+    ],
+    [
+     "Molten Boulder",
+     20
+    ],
+    [
+     "Firestorm",
+     20
+    ],
+    [
+     "Armageddon",
+     "1+"
+    ],
+    [
+     "Cyclone Armor",
+     1
+    ],
+    [
+     "Oak Sage",
+     1
+    ],
+    [
+     "Summon Grizzly",
+     1
+    ]
+   ],
+   "leveling": [
+    [
+     "2–11",
+     "Firestorm"
+    ],
+    [
+     "12–17",
+     "Molten Boulder"
+    ],
+    [
+     "18–23",
+     "Fissure"
+    ],
+    [
+     "24–29",
+     "Fissure, Oak Sage (1)"
+    ],
+    [
+     "30+",
+     "Volcano, Armageddon (1) → max theo thứ tự trên"
+    ]
+   ],
+   "stats": {
+    "str": "Đủ mặc đồ",
+    "dex": "0",
+    "vit": "Còn lại",
+    "energy": "0",
+    "en": "Str for gear, rest Vitality."
+   },
+   "gear": {
+    "early": [
+     [
+      "weapon",
+      [
+       "Spirit",
+       "Leaf"
+      ]
+     ],
+     [
+      "offhand",
+      [
+       "Spirit"
+      ]
+     ],
+     [
+      "helm",
+      [
+       "Lore"
+      ]
+     ],
+     [
+      "armor",
+      [
+       "Stealth"
+      ]
+     ]
+    ],
+    "end": [
+     [
+      "weapon",
+      [
+       "Heart of the Oak"
+      ]
+     ],
+     [
+      "offhand",
+      [
+       "Spirit"
+      ]
+     ],
+     [
+      "helm",
+      [
+       "Jalal's Mane",
+       "Harlequin Crest"
+      ]
+     ],
+     [
+      "armor",
+      [
+       "Enigma"
+      ]
+     ],
+     [
+      "gloves",
+      [
+       "Magefist"
+      ]
+     ],
+     [
+      "belt",
+      [
+       "Arachnid Mesh"
+      ]
+     ],
+     [
+      "boots",
+      [
+       "Sandstorm Trek"
+      ]
+     ],
+     [
+      "amulet",
+      [
+       "Mara's Kaleidoscope"
+      ]
+     ],
+     [
+      "rings",
+      [
+       "The Stone of Jordan"
+      ]
+     ],
+     [
+      "charms",
+      [
+       "Annihilus",
+       "Hellfire Torch",
+       "Elemental skiller Grand Charm",
+       "Fire Sunder Charm"
+      ]
+     ]
+    ]
+   },
+   "merc": {
+    "act": 2,
+    "vi": "Act 2 – Might, Insight rồi Infinity.",
+    "en": "Act 2 – Might, Insight then Infinity.",
+    "gear": [
+     "Insight",
+     "Infinity",
+     "Fortitude",
+     "Andariel's Visage"
+    ]
+   },
+   "breakpoint": "FCR 99% / 163%"
+  },
+  {
+   "id": "summon-necro",
+   "class": "Necromancer",
+   "name": "Summoner Necromancer",
+   "tier": "S",
+   "difficulty": 1,
+   "summary": {
+    "vi": "Đội quân xương và Corpse Explosion đi trước, mình đứng sau rất an toàn. Build dễ nhất cho người mới.",
+    "en": "A skeleton army plus Corpse Explosion does the work while you stay safe behind it. The easiest build for new players."
+   },
+   "final": [
+    [
+     "Raise Skeleton",
+     20
+    ],
+    [
+     "Skeleton Mastery",
+     20
+    ],
+    [
+     "Corpse Explosion",
+     20
+    ],
+    [
+     "Amplify Damage",
+     1
+    ],
+    [
+     "Decrepify",
+     1
+    ],
+    [
+     "Clay Golem",
+     1
+    ],
+    [
+     "Golem Mastery",
+     1
+    ],
+    [
+     "Summon Resist",
+     1
+    ],
+    [
+     "Revive",
+     "1+"
+    ],
+    [
+     "Bone Armor",
+     1
+    ]
+   ],
+   "leveling": [
+    [
+     "2–17",
+     "Raise Skeleton, Skeleton Mastery, Amplify Damage (1)"
+    ],
+    [
+     "18–23",
+     "Corpse Explosion"
+    ],
+    [
+     "24–29",
+     "Decrepify (1), Summon Resist (1)"
+    ],
+    [
+     "30+",
+     "Max Raise Skeleton, Skeleton Mastery, Corpse Explosion; Revive"
+    ]
+   ],
+   "stats": {
+    "str": "Đủ mặc đồ",
+    "dex": "0",
+    "vit": "Còn lại",
+    "energy": "0",
+    "en": "Str for gear, rest Vitality."
+   },
+   "gear": {
+    "early": [
+     [
+      "weapon",
+      [
+       "White",
+       "Spirit"
+      ]
+     ],
+     [
+      "offhand",
+      [
+       "Rhyme",
+       "Spirit"
+      ]
+     ],
+     [
+      "helm",
+      [
+       "Lore"
+      ]
+     ],
+     [
+      "armor",
+      [
+       "Stealth"
+      ]
+     ]
+    ],
+    "end": [
+     [
+      "weapon",
+      [
+       "Heart of the Oak",
+       "White"
+      ]
+     ],
+     [
+      "offhand",
+      [
+       "Homunculus",
+       "Spirit"
+      ]
+     ],
+     [
+      "helm",
+      [
+       "Harlequin Crest"
+      ]
+     ],
+     [
+      "armor",
+      [
+       "Enigma"
+      ]
+     ],
+     [
+      "gloves",
+      [
+       "Trang-Oul's Claws",
+       "Magefist"
+      ]
+     ],
+     [
+      "belt",
+      [
+       "Arachnid Mesh"
+      ]
+     ],
+     [
+      "boots",
+      [
+       "Sandstorm Trek"
+      ]
+     ],
+     [
+      "amulet",
+      [
+       "Mara's Kaleidoscope"
+      ]
+     ],
+     [
+      "rings",
+      [
+       "The Stone of Jordan",
+       "Bul-Kathos' Wedding Band"
+      ]
+     ],
+     [
+      "charms",
+      [
+       "Annihilus",
+       "Hellfire Torch",
+       "Summoning skiller Grand Charm"
+      ]
+     ]
+    ]
+   },
+   "merc": {
+    "act": 2,
+    "vi": "Act 2 – Might (aura tăng sát thương cho cả đội xương).",
+    "en": "Act 2 – Might (the aura boosts the whole skeleton army).",
+    "gear": [
+     "Insight",
+     "Infinity",
+     "Fortitude",
+     "Andariel's Visage"
+    ]
+   }
+  },
+  {
+   "id": "bone-necro",
+   "class": "Necromancer",
+   "name": "Bone Necromancer",
+   "tier": "S",
+   "difficulty": 2,
+   "summary": {
+    "vi": "Bone Spear và Bone Spirit là sát thương phép thuần (magic), gần như không quái nào kháng. Mạnh với boss và Uber.",
+    "en": "Bone Spear and Bone Spirit deal pure magic damage that almost nothing resists. Strong on bosses and Ubers."
+   },
+   "final": [
+    [
+     "Bone Spear",
+     20
+    ],
+    [
+     "Bone Spirit",
+     20
+    ],
+    [
+     "Teeth",
+     20
+    ],
+    [
+     "Bone Wall",
+     20
+    ],
+    [
+     "Bone Prison",
+     1
+    ],
+    [
+     "Amplify Damage",
+     1
+    ],
+    [
+     "Decrepify",
+     1
+    ],
+    [
+     "Clay Golem",
+     1
+    ],
+    [
+     "Bone Armor",
+     1
+    ]
+   ],
+   "leveling": [
+    [
+     "2–5",
+     "Teeth"
+    ],
+    [
+     "6–17",
+     "Teeth, Corpse Explosion, Raise Skeleton"
+    ],
+    [
+     "18–29",
+     "Bone Spear"
+    ],
+    [
+     "30+",
+     "Bone Spirit → max Bone Spear, Bone Spirit, Teeth, Bone Wall"
+    ]
+   ],
+   "stats": {
+    "str": "Đủ mặc đồ",
+    "dex": "0",
+    "vit": "Còn lại",
+    "energy": "0",
+    "en": "Str for gear, rest Vitality."
+   },
+   "gear": {
+    "early": [
+     [
+      "weapon",
+      [
+       "White"
+      ]
+     ],
+     [
+      "offhand",
+      [
+       "Rhyme"
+      ]
+     ],
+     [
+      "helm",
+      [
+       "Lore"
+      ]
+     ],
+     [
+      "armor",
+      [
+       "Stealth"
+      ]
+     ]
+    ],
+    "end": [
+     [
+      "weapon",
+      [
+       "White",
+       "Death's Web"
+      ]
+     ],
+     [
+      "offhand",
+      [
+       "Homunculus",
+       "Darkforce Spawn"
+      ]
+     ],
+     [
+      "helm",
+      [
+       "Harlequin Crest"
+      ]
+     ],
+     [
+      "armor",
+      [
+       "Enigma"
+      ]
+     ],
+     [
+      "gloves",
+      [
+       "Trang-Oul's Claws"
+      ]
+     ],
+     [
+      "belt",
+      [
+       "Arachnid Mesh"
+      ]
+     ],
+     [
+      "boots",
+      [
+       "Sandstorm Trek",
+       "Marrowwalk"
+      ]
+     ],
+     [
+      "amulet",
+      [
+       "Mara's Kaleidoscope"
+      ]
+     ],
+     [
+      "rings",
+      [
+       "The Stone of Jordan",
+       "Bul-Kathos' Wedding Band"
+      ]
+     ],
+     [
+      "charms",
+      [
+       "Annihilus",
+       "Hellfire Torch",
+       "Poison and Bone skiller Grand Charm"
+      ]
+     ]
+    ]
+   },
+   "merc": {
+    "act": 2,
+    "vi": "Act 2 – Holy Freeze để làm chậm, Insight.",
+    "en": "Act 2 – Holy Freeze to slow, Insight.",
+    "gear": [
+     "Insight",
+     "Fortitude",
+     "Andariel's Visage"
+    ]
+   },
+   "breakpoint": "FCR 75% / 125%"
+  },
+  {
+   "id": "hammerdin",
+   "class": "Paladin",
+   "name": "Hammerdin",
+   "tier": "S",
+   "difficulty": 1,
+   "summary": {
+    "vi": "Blessed Hammer (sát thương phép) + aura Concentration. Rất mạnh, rất ít quái kháng; build farm Chaos Sanctuary kinh điển.",
+    "en": "Blessed Hammer (magic damage) with Concentration. Very strong with almost no immunities; the classic Chaos Sanctuary farmer."
+   },
+   "final": [
+    [
+     "Blessed Hammer",
+     20
+    ],
+    [
+     "Concentration",
+     20
+    ],
+    [
+     "Blessed Aim",
+     20
+    ],
+    [
+     "Vigor",
+     20
+    ],
+    [
+     "Holy Shield",
+     "1+"
+    ],
+    [
+     "Charge",
+     1
+    ],
+    [
+     "Redemption",
+     1
+    ],
+    [
+     "Salvation",
+     1
+    ]
+   ],
+   "leveling": [
+    [
+     "2–5",
+     "Might, Sacrifice hoặc Smite"
+    ],
+    [
+     "6–17",
+     "Holy Fire / Zeal (Act 1–2)"
+    ],
+    [
+     "18–23",
+     "Blessed Hammer"
+    ],
+    [
+     "24–29",
+     "Blessed Hammer, Concentration (lv 18)"
+    ],
+    [
+     "30+",
+     "Respec nếu cần → max Blessed Hammer, Concentration, Blessed Aim, Vigor"
+    ]
+   ],
+   "stats": {
+    "str": "Đủ mặc đồ",
+    "dex": "Đủ cho max block (75%) nếu muốn",
+    "vit": "Còn lại",
+    "energy": "0",
+    "en": "Str for gear, Dex for max block if you want, rest Vitality."
+   },
+   "gear": {
+    "early": [
+     [
+      "weapon",
+      [
+       "Spirit",
+       "Steel"
+      ]
+     ],
+     [
+      "offhand",
+      [
+       "Spirit",
+       "Ancient's Pledge"
+      ]
+     ],
+     [
+      "helm",
+      [
+       "Lore"
+      ]
+     ],
+     [
+      "armor",
+      [
+       "Stealth"
+      ]
+     ]
+    ],
+    "end": [
+     [
+      "weapon",
+      [
+       "Heart of the Oak"
+      ]
+     ],
+     [
+      "offhand",
+      [
+       "Herald of Zakarum",
+       "Spirit"
+      ]
+     ],
+     [
+      "helm",
+      [
+       "Harlequin Crest"
+      ]
+     ],
+     [
+      "armor",
+      [
+       "Enigma"
+      ]
+     ],
+     [
+      "gloves",
+      [
+       "Magefist",
+       "Trang-Oul's Claws"
+      ]
+     ],
+     [
+      "belt",
+      [
+       "Arachnid Mesh"
+      ]
+     ],
+     [
+      "boots",
+      [
+       "Sandstorm Trek",
+       "War Traveler"
+      ]
+     ],
+     [
+      "amulet",
+      [
+       "Mara's Kaleidoscope"
+      ]
+     ],
+     [
+      "rings",
+      [
+       "The Stone of Jordan",
+       "Bul-Kathos' Wedding Band"
+      ]
+     ],
+     [
+      "charms",
+      [
+       "Annihilus",
+       "Hellfire Torch",
+       "Paladin Combat skiller Grand Charm"
+      ]
+     ]
+    ]
+   },
+   "merc": {
+    "act": 2,
+    "vi": "Act 2 – Holy Freeze (an toàn) hoặc Might.",
+    "en": "Act 2 – Holy Freeze (safe) or Might.",
+    "gear": [
+     "Insight",
+     "Infinity",
+     "Fortitude",
+     "Andariel's Visage"
+    ]
+   },
+   "breakpoint": "FCR 75% / 125%"
+  },
+  {
+   "id": "smiter",
+   "class": "Paladin",
+   "name": "Smiter",
+   "tier": "S",
+   "difficulty": 2,
+   "summary": {
+    "vi": "Smite luôn trúng và có Crushing Blow, chuyên giết boss và Uber Tristram. Không dọn bầy nhanh.",
+    "en": "Smite always hits and stacks Crushing Blow; specialised for bosses and Uber Tristram. Not a fast clearer."
+   },
+   "final": [
+    [
+     "Fanaticism",
+     20
+    ],
+    [
+     "Holy Shield",
+     20
+    ],
+    [
+     "Smite",
+     "còn lại / rest"
+    ],
+    [
+     "Charge",
+     1
+    ],
+    [
+     "Vigor",
+     1
+    ],
+    [
+     "Salvation / Resist",
+     "1+"
+    ],
+    [
+     "Defiance",
+     1
+    ]
+   ],
+   "leveling": [
+    [
+     "2–17",
+     "Zeal, Might"
+    ],
+    [
+     "18–29",
+     "Holy Shield, Fanaticism (lv 30)"
+    ],
+    [
+     "30+",
+     "Max Fanaticism, Holy Shield; Smite"
+    ]
+   ],
+   "stats": {
+    "str": "Đủ mặc đồ",
+    "dex": "Đủ cho max block",
+    "vit": "Còn lại",
+    "energy": "0",
+    "en": "Str for gear, Dex for max block, rest Vitality."
+   },
+   "gear": {
+    "early": [
+     [
+      "weapon",
+      [
+       "Steel",
+       "Kingslayer"
+      ]
+     ],
+     [
+      "offhand",
+      [
+       "Spirit"
+      ]
+     ],
+     [
+      "helm",
+      [
+       "Lore"
+      ]
+     ],
+     [
+      "armor",
+      [
+       "Smoke"
+      ]
+     ]
+    ],
+    "end": [
+     [
+      "weapon",
+      [
+       "Grief",
+       "Last Wish"
+      ]
+     ],
+     [
+      "offhand",
+      [
+       "Herald of Zakarum"
+      ]
+     ],
+     [
+      "helm",
+      [
+       "Guillaume's Face",
+       "Harlequin Crest"
+      ]
+     ],
+     [
+      "armor",
+      [
+       "Fortitude",
+       "Chains of Honor"
+      ]
+     ],
+     [
+      "gloves",
+      [
+       "Dracul's Grasp"
+      ]
+     ],
+     [
+      "belt",
+      [
+       "Verdungo's Hearty Cord"
+      ]
+     ],
+     [
+      "boots",
+      [
+       "Gore Rider"
+      ]
+     ],
+     [
+      "amulet",
+      [
+       "Highlord's Wrath"
+      ]
+     ],
+     [
+      "rings",
+      [
+       "Raven Frost",
+       "Bul-Kathos' Wedding Band"
+      ]
+     ],
+     [
+      "charms",
+      [
+       "Annihilus",
+       "Hellfire Torch",
+       "Paladin Combat skiller Grand Charm"
+      ]
+     ]
+    ]
+   },
+   "merc": {
+    "act": 2,
+    "vi": "Act 2 – Might, The Reaper's Toll (Decrepify).",
+    "en": "Act 2 – Might with The Reaper's Toll (Decrepify).",
+    "gear": [
+     "The Reaper's Toll",
+     "Fortitude",
+     "Andariel's Visage"
+    ]
+   }
+  },
+  {
+   "id": "fire-warlock",
+   "class": "Warlock",
+   "name": "Fire Warlock",
+   "tier": "S",
+   "difficulty": 1,
+   "summary": {
+    "vi": "Ring of Fire, Flame Wave và Apocalypse bên nhánh Chaos; Consume ăn Tainted để tăng sát thương lửa. Cách lên level nhanh nhất cho Warlock (theo Icy Veins, patch 3.2).",
+    "en": "Ring of Fire, Flame Wave and Apocalypse from the Chaos tree; Consume eats a Tainted for extra fire damage. The fastest way to level a Warlock (Icy Veins, patch 3.2)."
+   },
+   "final": [
+    [
+     "Ring of Fire",
+     20
+    ],
+    [
+     "Flame Wave",
+     20
+    ],
+    [
+     "Apocalypse",
+     20
+    ],
+    [
+     "Consume",
+     20
+    ],
+    [
+     "Summon Tainted",
+     "1 / 20"
+    ],
+    [
+     "Demonic Mastery",
+     "5–10"
+    ],
+    [
+     "Bind Demon",
+     15
+    ],
+    [
+     "Sigil: Death",
+     1
+    ],
+    [
+     "Sigil: Lethargy",
+     1
+    ]
+   ],
+   "leveling": [
+    [
+     "2–5",
+     "Miasma Bolt"
+    ],
+    [
+     "6–17",
+     "Ring of Fire (Radament: Sigil: Lethargy)"
+    ],
+    [
+     "18–29",
+     "Flame Wave (Izual: Sigil: Rancor, Sigil: Death)"
+    ],
+    [
+     "30–48",
+     "Apocalypse"
+    ],
+    [
+     "19",
+     "Leaf trong staff / Leaf in a staff"
+    ]
+   ],
+   "stats": {
+    "str": "Đủ mặc đồ",
+    "dex": "Đủ mặc đồ",
+    "vit": "Còn lại",
+    "energy": "0",
+    "en": "Str/Dex for gear, rest Vitality, no Energy."
+   },
+   "gear": {
+    "early": [
+     [
+      "weapon",
+      [
+       "Leaf",
+       "Spirit"
+      ]
+     ],
+     [
+      "offhand",
+      [
+       "Spirit"
+      ]
+     ],
+     [
+      "helm",
+      [
+       "Lore"
+      ]
+     ],
+     [
+      "armor",
+      [
+       "Stealth"
+      ]
+     ]
+    ],
+    "end": [
+     [
+      "weapon",
+      [
+       "Mang Song's Lesson",
+       "Obsession"
+      ]
+     ],
+     [
+      "offhand",
+      [
+       "Ars Al'Diablolos"
+      ]
+     ],
+     [
+      "helm",
+      [
+       "Flame (Flickering Flame)",
+       "Hellwarden's Will"
+      ]
+     ],
+     [
+      "armor",
+      [
+       "Enigma"
+      ]
+     ],
+     [
+      "gloves",
+      [
+       "Magefist"
+      ]
+     ],
+     [
+      "belt",
+      [
+       "Arachnid Mesh",
+       "String of Ears"
+      ]
+     ],
+     [
+      "boots",
+      [
+       "Wraithstep",
+       "Sandstorm Trek"
+      ]
+     ],
+     [
+      "amulet",
+      [
+       "Mara's Kaleidoscope",
+       "Seraph's Hymn"
+      ]
+     ],
+     [
+      "rings",
+      [
+       "The Stone of Jordan",
+       "Opalvein"
+      ]
+     ],
+     [
+      "swap",
+      [
+       "Call to Arms",
+       "Spirit"
+      ]
+     ],
+     [
+      "charms",
+      [
+       "Hellfire Torch (Warlock)",
+       "Annihilus",
+       "Chaos skiller Grand Charm",
+       "Fire Sunder Charm"
+      ]
+     ]
+    ]
+   },
+   "merc": {
+    "act": 2,
+    "vi": "Act 2 Nightmare – Holy Freeze (an toàn) hoặc Might (sát thương).",
+    "en": "Act 2 Nightmare – Holy Freeze (safe) or Might (damage).",
+    "gear": [
+     "Insight",
+     "The Reaper's Toll",
+     "Fortitude",
+     "Andariel's Visage"
+    ]
+   },
+   "breakpoint": "FCR 48% / 75% / 125%",
+   "source": "https://www.icy-veins.com/d2/fire-warlock-build"
+  },
+  {
+   "id": "magic-warlock",
+   "class": "Warlock",
+   "name": "Magic Warlock (Miasma / Abyss)",
+   "tier": "S",
+   "difficulty": 2,
+   "summary": {
+    "vi": "Miasma Chain và Abyss gây sát thương phép, xử lý quái kháng tốt hơn Fire. Icy Veins khuyên chuyển từ Fire sang Magic khoảng Nightmare Act 4 hoặc đầu Hell (respec ở level 49).",
+    "en": "Miasma Chain and Abyss deal magic damage and handle immunities better than Fire. Icy Veins suggests switching from Fire around Nightmare Act 4 or early Hell (respec at level 49)."
+   },
+   "final": [
+    [
+     "Miasma Bolt",
+     20
+    ],
+    [
+     "Miasma Chain",
+     20
+    ],
+    [
+     "Abyss",
+     20
+    ],
+    [
+     "Consume",
+     20
+    ],
+    [
+     "Demonic Mastery",
+     10
+    ],
+    [
+     "Enhanced Entropy",
+     "≈20 (có trần / capped)"
+    ],
+    [
+     "Levitation Mastery",
+     1
+    ],
+    [
+     "Summon Defiler",
+     1
+    ]
+   ],
+   "leveling": [
+    [
+     "2–48",
+     "Theo Fire Warlock / follow Fire Warlock"
+    ],
+    [
+     "49",
+     "Respec: Miasma Chain 20, Abyss 20, Miasma Bolt 9, Enhanced Entropy, Summon Goatman/Tainted/Defiler, Demonic Mastery, Blood Oath, Consume; 30 Str, 10 Energy"
+    ],
+    [
+     "50–59",
+     "Miasma Bolt"
+    ],
+    [
+     "60–75",
+     "Enhanced Entropy"
+    ]
+   ],
+   "stats": {
+    "str": "Đủ mặc đồ (≈30 lúc respec)",
+    "dex": "Đủ mặc đồ",
+    "vit": "Còn lại",
+    "energy": "0 (10 lúc respec)",
+    "en": "Str/Dex for gear, rest Vitality, no Energy (respec guide uses 30 Str, 10 Energy)."
+   },
+   "gear": {
+    "early": [
+     [
+      "weapon",
+      [
+       "Leaf",
+       "Spirit"
+      ]
+     ],
+     [
+      "offhand",
+      [
+       "Spirit"
+      ]
+     ],
+     [
+      "helm",
+      [
+       "Lore"
+      ]
+     ],
+     [
+      "armor",
+      [
+       "Stealth"
+      ]
+     ]
+    ],
+    "end": [
+     [
+      "weapon",
+      [
+       "Void (+3 Abyss / +3 Miasma Chain)"
+      ]
+     ],
+     [
+      "offhand",
+      [
+       "Ars Dul'Mephistos"
+      ]
+     ],
+     [
+      "helm",
+      [
+       "Hellwarden's Will"
+      ]
+     ],
+     [
+      "armor",
+      [
+       "Enigma"
+      ]
+     ],
+     [
+      "gloves",
+      [
+       "Trang-Oul's Claws"
+      ]
+     ],
+     [
+      "belt",
+      [
+       "Gheed's Wager"
+      ]
+     ],
+     [
+      "boots",
+      [
+       "Wraithstep"
+      ]
+     ],
+     [
+      "amulet",
+      [
+       "Mara's Kaleidoscope",
+       "Entropy Locket"
+      ]
+     ],
+     [
+      "rings",
+      [
+       "Sling",
+       "Opalvein"
+      ]
+     ],
+     [
+      "swap",
+      [
+       "Call to Arms",
+       "Spirit"
+      ]
+     ],
+     [
+      "charms",
+      [
+       "Hellfire Torch (Warlock)",
+       "Annihilus",
+       "Chaos skiller Grand Charm",
+       "Magic Sunder Charm"
+      ]
+     ]
+    ]
+   },
+   "merc": {
+    "act": 2,
+    "vi": "Act 2 Nightmare – Holy Freeze hoặc Might.",
+    "en": "Act 2 Nightmare – Holy Freeze or Might.",
+    "gear": [
+     "Insight",
+     "The Reaper's Toll",
+     "Fortitude",
+     "Andariel's Visage"
+    ]
+   },
+   "breakpoint": "FCR 48% / 75% / 125%",
+   "source": "https://www.icy-veins.com/d2/magic-warlock-build"
+  },
+  {
+   "id": "echo-warlock",
+   "class": "Warlock",
+   "name": "Echoing Strike / Hex: Purge Warlock",
+   "tier": "S",
+   "difficulty": 3,
+   "summary": {
+    "vi": "Hex: Purge diện rộng kết hợp Echoing Strike, đánh bằng tốc độ phép (FCR) chứ không phải tốc đánh (IAS). Hầu như không có quái kháng, hợp farm đồ.",
+    "en": "AoE Hex: Purge combined with Echoing Strike, scaling with cast rate (FCR) rather than attack speed (IAS). Almost no immunities; good for magic-find."
+   },
+   "final": [
+    [
+     "Hex: Purge",
+     20
+    ],
+    [
+     "Hex: Bane",
+     20
+    ],
+    [
+     "Eldritch Blast",
+     20
+    ],
+    [
+     "Mirrored Blades",
+     20
+    ],
+    [
+     "Echoing Strike",
+     "còn lại / rest"
+    ],
+    [
+     "Levitation Mastery",
+     1
+    ],
+    [
+     "Summon Defiler",
+     1
+    ],
+    [
+     "Consume",
+     1
+    ]
+   ],
+   "leveling": [
+    [
+     "2–5",
+     "Miasma Bolt"
+    ],
+    [
+     "6–17",
+     "Ring of Fire"
+    ],
+    [
+     "18–29",
+     "Flame Wave"
+    ],
+    [
+     "30–48",
+     "Apocalypse"
+    ],
+    [
+     "49+",
+     "Respec: Hex: Purge, Hex: Bane, Eldritch Blast, Mirrored Blades 20; Echoing Strike phần còn lại / the rest"
+    ]
+   ],
+   "stats": {
+    "str": "Đủ mặc đồ",
+    "dex": "Đủ mặc đồ",
+    "vit": "Còn lại",
+    "energy": "0",
+    "en": "Str/Dex for gear, rest Vitality, no Energy."
+   },
+   "gear": {
+    "early": [
+     [
+      "weapon",
+      [
+       "Spirit",
+       "Insight"
+      ]
+     ],
+     [
+      "offhand",
+      [
+       "Spirit"
+      ]
+     ],
+     [
+      "helm",
+      [
+       "Lore"
+      ]
+     ],
+     [
+      "armor",
+      [
+       "Stealth"
+      ]
+     ]
+    ],
+    "end": [
+     [
+      "weapon",
+      [
+       "Arioc's Needle",
+       "Fortitude",
+       "Insight"
+      ]
+     ],
+     [
+      "offhand",
+      [
+       "Ars Dul'Mephistos"
+      ]
+     ],
+     [
+      "helm",
+      [
+       "Harlequin Crest",
+       "Hellwarden's Will"
+      ]
+     ],
+     [
+      "armor",
+      [
+       "Enigma",
+       "Fortitude"
+      ]
+     ],
+     [
+      "gloves",
+      [
+       "Trang-Oul's Claws"
+      ]
+     ],
+     [
+      "belt",
+      [
+       "Arachnid Mesh",
+       "Gheed's Wager"
+      ]
+     ],
+     [
+      "boots",
+      [
+       "Sandstorm Trek",
+       "Waterwalk",
+       "Aldur's Advance"
+      ]
+     ],
+     [
+      "amulet",
+      [
+       "Mara's Kaleidoscope",
+       "Highlord's Wrath"
+      ]
+     ],
+     [
+      "rings",
+      [
+       "Sling",
+       "Opalvein"
+      ]
+     ],
+     [
+      "swap",
+      [
+       "Call to Arms",
+       "Spirit"
+      ]
+     ],
+     [
+      "charms",
+      [
+       "Hellfire Torch (Warlock)",
+       "Annihilus",
+       "Eldritch skiller Grand Charm",
+       "Magic Sunder Charm"
+      ]
+     ]
+    ]
+   },
+   "merc": {
+    "act": 2,
+    "vi": "Act 2 Nightmare – Holy Freeze hoặc Might.",
+    "en": "Act 2 Nightmare – Holy Freeze or Might.",
+    "gear": [
+     "Insight",
+     "The Reaper's Toll",
+     "Fortitude",
+     "Andariel's Visage"
+    ]
+   },
+   "breakpoint": "FCR 75% (10 frame)",
+   "source": "https://www.icy-veins.com/d2/echoing-strike-hex-purge-warlock-build"
+  }
+ ]
+}

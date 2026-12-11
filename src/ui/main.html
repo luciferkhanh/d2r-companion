@@ -12,7 +12,9 @@
     <div class="brand">D2R <span data-i18n="m.brand">Đồng hành</span></div>
     <nav>
       <button class="tab active" data-tab="library" data-i18n="m.library">Thư viện</button>
+      <button class="tab" data-tab="builds" data-i18n="m.builds">Build</button>
       <button class="tab" data-tab="settings" data-i18n="m.settings">Cài đặt</button>
+      <button class="tab" data-tab="about" data-i18n="m.about">Giới thiệu</button>
     </nav>
     <div class="hint" id="hint"><span data-i18n="m.hint">Trỏ vào item trong game rồi bấm</span> <kbd id="hotkeyHint">F8</kbd></div>
   </header>
@@ -32,6 +34,34 @@
       <ul id="results"></ul>
       <section id="detail"><p class="empty" data-i18n="m.pick"></p></section>
     </div>
+  </main>
+
+  <main id="builds" class="panel">
+    <div class="kinds" id="classChips"></div>
+    <div class="split">
+      <ul id="buildList"></ul>
+      <section id="buildDetail"><p class="empty" data-i18n="b.pick"></p></section>
+    </div>
+  </main>
+
+  <main id="about" class="panel">
+    <section class="about">
+      <div class="about-head"><img src="logo.png" alt="" class="about-logo"><div><h2 data-i18n="a.title"></h2><p class="meta" id="appVersion"></p></div></div>
+      <p data-i18n="a.what"></p>
+      <h3 data-i18n="a.supports"></h3>
+      <ul class="sup"><li data-i18n="a.sup1"></li><li data-i18n="a.sup2"></li><li data-i18n="a.sup3"></li><li data-i18n="a.sup4"></li><li data-i18n="a.sup5"></li><li data-i18n="a.sup6"></li></ul>
+      <h3 data-i18n="a.contact"></h3>
+      <p data-i18n="a.contactText"></p>
+      <p><a href="#" id="mailLink"></a></p>
+      <h3 data-i18n="a.donate"></h3>
+      <p data-i18n="a.donateText"></p>
+      <table class="donate">
+        <tr><th data-i18n="a.bank"></th><td id="dBank"></td><td></td></tr>
+        <tr><th data-i18n="a.account"></th><td id="dAccount" class="mono"></td><td><button type="button" class="copy" data-copy="account" data-i18n="a.copy"></button></td></tr>
+        <tr><th data-i18n="a.holder"></th><td id="dHolder"></td><td></td></tr>
+      </table>
+      <p class="legal" data-i18n="a.legal"></p>
+    </section>
   </main>
 
   <main id="settings" class="panel">

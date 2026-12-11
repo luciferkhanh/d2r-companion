@@ -39,6 +39,11 @@ Thanh vàng cạnh mỗi chỉ số cho biết chỉ số đó đạt bao nhiêu
 - **Thư viện**: gõ tên runeword, unique, set hoặc rune (gõ `ber` sẽ ra các runeword dùng rune Ber). Bấm vào một dòng để xem chi tiết.
 - **Cài đặt**: đổi phím tắt (bấm vào ô rồi nhấn phím muốn dùng), vị trí ô kết quả, độ đậm, thời gian tự ẩn. Bấm **Lưu**. Nếu phím đã bị chương trình khác giữ, app báo lỗi và giữ phím cũ.
 
+## 4b. Build và Giới thiệu
+
+- **Build**: 18 hướng dẫn build cho 8 class (kể cả Warlock), mỗi build có cộng điểm skill cuối cùng, cộng điểm theo level, cộng điểm stat, đồ giai đoạn đầu và endgame (runeword kèm rune, unique kèm base), lính đánh thuê. Lọc theo class bằng các nút trên cùng. Nội dung tham khảo cho patch 3.3; build Warlock theo Icy Veins (patch 3.2).
+- **Giới thiệu**: phiên bản app, bản game được hỗ trợ, email liên hệ, thông tin ủng hộ (bấm **Chép** để chép số tài khoản). Email và thông tin ủng hộ sửa trong `src/data/about.json`.
+
 ## 5. Nạp hình ảnh item (làm một lần)
 
 App không kèm sẵn hình của game (hình thuộc bản quyền Blizzard). App lấy hình từ chính bản game trên máy, và hình chỉ lưu trên máy này.

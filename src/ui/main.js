@@ -9,7 +9,8 @@ let kind = '';
 let timer = null;
 let lastDetail = null;
 const tr = (k, p) => i18n.t(lang, k, p);
-const icon = (code, cls = 'mini') => (code ? `<img class="${cls}" src="d2r-icon://icon/${esc(code)}.png" alt="">` : '');
+let haveIcons = new Set();
+const icon = (code, cls = 'mini') => (code && haveIcons.has(code) ? `<img class="${cls}" src="d2r-icon://icon/${esc(code)}.png" alt="">` : '');
 
 /** Static labels carry data-i18n (text) or data-i18n-ph (placeholder). */
 function applyLanguage() {
@@ -80,18 +81,102 @@ async function loadSettingsForm() {
 }
 
 async function iconsStatus() {
-  const { count } = await window.d2r.iconsStatus();
+  const { count, codes } = await window.d2r.iconsStatus();
+  haveIcons = new Set(codes || []);
   $('#iconsMsg').className = '';
   $('#iconsMsg').textContent = count ? tr('m.iconsHave', { n: count }) : tr('m.iconsNone');
   document.body.classList.toggle('no-icons', !count);
 }
 
+// ---- Builds tab ----
+let buildClass = '';
+let lastBuild = null;
+const loc = (o) => (o && typeof o === 'object' ? (o[lang] || o.vi) : o);
+
+function itemHtml(i) {
+  let extra = '';
+  if (i.kind === 'runeword') extra = ` <span class="runes">${esc(i.runes.join(' '))}</span>`;
+  else if ((i.kind === 'unique' || i.kind === 'set') && i.base) extra = ` <span class="muted">${esc(tr('b.base', { b: i.base }))}</span>`;
+  return `<span class="gi k-${esc(i.kind)}">${i.icon ? icon(i.icon) : ''}<span class="nm-${esc(i.kind)}">${esc(i.name)}</span>${extra}</span>`;
+}
+
+function gearTable(list) {
+  return `<table class="gear">${list.map(([slot, items]) => `<tr><th>${esc(tr(`b.slot.${slot}`))}</th><td>${items.map(itemHtml).join('<span class="or"> / </span>')}</td></tr>`).join('')}</table>`;
+}
+
+async function loadBuildList() {
+  const r = await window.d2r.buildsList(buildClass || undefined);
+  $('#classChips').innerHTML = [`<button class="kind${buildClass ? '' : ' active'}" data-cls="">${esc(tr('m.allClasses'))}</button>`]
+    .concat(r.classes.map((c) => `<button class="kind${buildClass === c ? ' active' : ''}" data-cls="${esc(c)}">${esc(c)}</button>`)).join('');
+  $('#buildList').innerHTML = r.list.map((b) => `<li data-build="${esc(b.id)}"${lastBuild === b.id ? ' class="sel"' : ''}><span class="nm">${esc(b.name)}</span><span class="k">${esc(b.class)} · ${esc(b.tier)}</span></li>`).join('');
+}
+
+async function showBuild(id) {
+  lastBuild = id;
+  const b = await window.d2r.buildDetails(id);
+  if (!b) return;
+  const st = b.stats;
+  $('#buildDetail').innerHTML = `<h2 class="n-runeword">${esc(b.name)}</h2>`
+    + `<p class="meta">${esc(b.class)} · ${esc(tr('b.tier', { t: b.tier }))} · ${esc(tr('b.diff'))}: ${esc(tr(`b.diff${b.difficulty}`))}${b.breakpoint ? ` · ${esc(tr('b.breakpoint'))}: ${esc(b.breakpoint)}` : ''}</p>`
+    + `<p>${esc(loc(b.summary))}</p>`
+    + `<h3>${esc(tr('b.final'))}</h3><table class="gear">${b.final.map(([sk, pts]) => `<tr><th>${esc(sk)}</th><td class="mono">${esc(pts)}</td></tr>`).join('')}</table>`
+    + `<h3>${esc(tr('b.leveling'))}</h3><table class="gear"><tr><th>${esc(tr('b.colLevel'))}</th><td class="muted">${esc(tr('b.colSkill'))}</td></tr>${b.leveling.map(([lv, sk]) => `<tr><th class="mono">${esc(lv)}</th><td>${esc(sk)}</td></tr>`).join('')}</table>`
+    + `<h3>${esc(tr('b.stats'))}</h3>`
+    + (lang === 'vi'
+      ? `<table class="gear"><tr><th>Strength</th><td>${esc(st.str)}</td></tr><tr><th>Dexterity</th><td>${esc(st.dex)}</td></tr><tr><th>Vitality</th><td>${esc(st.vit)}</td></tr><tr><th>Energy</th><td>${esc(st.energy)}</td></tr></table>`
+      : `<p>${esc(st.en)}</p>`)
+    + `<h3>${esc(tr('b.gearEarly'))}</h3>${gearTable(b.gear.early)}`
+    + `<h3>${esc(tr('b.gearEnd'))}</h3>${gearTable(b.gear.end)}`
+    + `<h3>${esc(tr('b.merc'))}</h3><p>${esc(loc(b.merc))}</p><p>${b.merc.gear.map(itemHtml).join('<span class="or"> · </span>')}</p>`
+    + (b.source ? `<h3>${esc(tr('b.source'))}</h3><p><a href="#" data-link="${esc(b.source)}">${esc(b.source)}</a></p>` : '')
+    + `<p class="legal">${esc(tr('b.note', { p: '3.3' }))}</p>`;
+}
+
+$('#classChips').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-cls]');
+  if (!b) return;
+  buildClass = b.dataset.cls;
+  loadBuildList();
+});
+$('#buildList').addEventListener('click', (e) => {
+  const li = e.target.closest('li[data-build]');
+  if (!li) return;
+  document.querySelectorAll('#buildList li').forEach((x) => x.classList.toggle('sel', x === li));
+  showBuild(li.dataset.build);
+});
+$('#buildDetail').addEventListener('click', (e) => {
+  const a = e.target.closest('[data-link]');
+  if (a) { e.preventDefault(); window.d2r.openLink(a.dataset.link); }
+});
+
+// ---- About tab ----
+let appInfo = null;
+async function loadAbout() {
+  appInfo = appInfo || await window.d2r.appInfo();
+  $('#appVersion').textContent = tr('a.version', { v: appInfo.version });
+  $('#mailLink').textContent = appInfo.email;
+  $('#dBank').textContent = appInfo.donate.bank;
+  $('#dAccount').textContent = appInfo.donate.account;
+  $('#dHolder').textContent = appInfo.donate.holder;
+}
+$('#mailLink').addEventListener('click', (e) => { e.preventDefault(); window.d2r.openMail(); });
+document.querySelector('.donate').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-copy]');
+  if (!b) return;
+  window.d2r.copyText(appInfo.donate.account);
+  b.textContent = tr('a.copied');
+  setTimeout(() => { b.textContent = tr('a.copy'); }, 1500);
+});
+
 /** Re-render everything that holds translated text. */
 async function refreshAll() {
   await loadSettingsForm();
-  iconsStatus();
+  await iconsStatus();
   await runSearch();
   if (lastDetail) showDetail(...lastDetail);
+  await loadBuildList();
+  if (lastBuild) showBuild(lastBuild);
+  loadAbout();
 }
 
 document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
@@ -132,6 +217,8 @@ $('#importIcons').addEventListener('click', async () => {
   if (r.error) { $('#iconsMsg').className = 'err'; $('#iconsMsg').textContent = r.error; return; }
   $('#iconsMsg').textContent = tr('m.iconsDone', { w: r.written, m: r.missing, n: r.count });
   document.body.classList.toggle('no-icons', !r.count);
+  await iconsStatus();
+  $('#iconsMsg').textContent = tr('m.iconsDone', { w: r.written, m: r.missing, n: r.count });
   runSearch();
   if (lastDetail) showDetail(...lastDetail);
 });

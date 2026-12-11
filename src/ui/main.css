@@ -62,3 +62,37 @@ table.bases tr:hover td { background: #1d1813; }
 #results li .nm { display: flex; align-items: center; }
 
 .no-icons img.mini, .no-icons img.big-icon { display: none; }
+
+#builds .kinds { margin-bottom: 14px; flex-wrap: wrap; }
+#buildList { list-style: none; margin: 0; padding: 0; overflow-y: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+#buildList li { padding: 9px 14px; cursor: pointer; border-bottom: 1px solid #1f1913; display: flex; flex-direction: column; gap: 2px; }
+#buildList li:hover, #buildList li.sel { background: #231c15; }
+#buildList .nm { color: var(--gold); font-weight: 600; }
+#buildList .k { font-size: 11.5px; color: var(--muted); }
+#buildDetail { overflow-y: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); padding: 18px 22px; }
+#buildDetail h2 { font: 500 26px 'Oswald', sans-serif; margin: 0 0 4px; }
+#buildDetail h3, .about h3 { font: 500 13px 'Oswald', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 20px 0 6px; }
+#buildDetail p { line-height: 1.55; }
+table.gear { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+table.gear th { text-align: left; font-weight: 600; width: 34%; padding: 5px 10px 5px 0; vertical-align: top; color: var(--ink); }
+table.gear td { padding: 5px 0; border-bottom: 1px solid #1f1913; }
+table.gear tr th { border-bottom: 1px solid #1f1913; }
+.mono { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; }
+.muted { color: var(--muted); font-size: 12px; }
+.or { color: var(--muted); }
+.gi { display: inline-flex; align-items: center; gap: 4px; }
+.nm-runeword, .nm-unique { color: var(--gold); } .nm-set { color: var(--set); } .nm-text { color: var(--ink); }
+.legal { color: #6f655a; font-size: 12px; margin-top: 22px; }
+#about { overflow-y: auto; }
+.about { max-width: 720px; line-height: 1.6; }
+.about-head { display: flex; gap: 16px; align-items: center; }
+.about-logo { width: 64px; height: 64px; }
+.about h2 { font: 500 28px 'Oswald', sans-serif; color: var(--gold); margin: 0; }
+.sup { padding-left: 18px; margin: 0; }
+#mailLink, #buildDetail a { color: var(--gold); }
+table.donate { border-collapse: collapse; }
+table.donate th { text-align: left; color: var(--muted); font-weight: 400; padding: 4px 16px 4px 0; }
+table.donate td { padding: 4px 12px 4px 0; font-weight: 600; }
+.copy { font: 600 12px 'Be Vietnam Pro'; background: #2c241b; color: var(--ink); border: 1px solid #5a4a33; border-radius: 6px; padding: 3px 10px; cursor: pointer; }
+
+.gi .runes { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--craft); margin-left: 4px; }

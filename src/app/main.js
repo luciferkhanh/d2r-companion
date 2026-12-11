@@ -2,7 +2,7 @@
 // Electron shell: hotkey → screenshot → pipeline → overlay. Never touches the game process.
 const path = require('path');
 const fs = require('fs');
-const { app, BrowserWindow, Tray, Menu, globalShortcut, screen, desktopCapturer, ipcMain, nativeImage, dialog, shell, protocol, net } = require('electron');
+const { app, BrowserWindow, Tray, Menu, globalShortcut, screen, desktopCapturer, ipcMain, nativeImage, dialog, shell, protocol, net, clipboard } = require('electron');
 const { pathToFileURL } = require('url');
 const { importIcons } = require('../core/icons');
 const { t } = require('../i18n');
@@ -14,6 +14,8 @@ const { createPipeline } = require('../core/pipeline');
 const { createOcr } = require('../vision/ocr');
 const settingsStore = require('./settings');
 const { searchLibrary, details } = require('../core/search');
+const { loadBuilds, listBuilds, buildDetails } = require('../core/builds');
+const ABOUT = require('../data/about.json');
 
 const ROOT = path.join(__dirname, '../..');
 const res = (p) => (app.isPackaged ? path.join(process.resourcesPath, p) : path.join(ROOT, p));
@@ -210,7 +212,18 @@ function wireIpc() {
   ipcMain.on('open-search', (_e, q) => { hideOverlay(); createMainWindow(q); });
   ipcMain.handle('library-search', (_e, q, kind) => searchLibrary(q, gd, kind));
   ipcMain.handle('library-details', (_e, kind, id) => details(kind, id, gd));
-  ipcMain.handle('icons-status', () => ({ count: iconCount() }));
+  const builds = loadBuilds();
+  ipcMain.handle('builds-list', (_e, cls) => ({ classes: builds.classes, patch: builds.patch, list: listBuilds(builds, cls) }));
+  ipcMain.handle('build-details', (_e, id) => buildDetails(builds, id, gd));
+  ipcMain.handle('app-info', () => ({ version: app.getVersion(), ...ABOUT }));
+  ipcMain.on('open-mail', () => shell.openExternal(`mailto:${ABOUT.email}?subject=${encodeURIComponent('D2R Đồng hành ' + app.getVersion())}`));
+  ipcMain.on('open-link', (_e, url) => { if (/^https:\/\/(www\.)?icy-veins\.com\//.test(url)) shell.openExternal(url); });
+  ipcMain.on('copy-text', (_e, text) => clipboard.writeText(String(text).slice(0, 200)));
+  ipcMain.handle('icons-status', () => {
+    let codes = [];
+    try { codes = fs.readdirSync(iconsDir()).filter((f) => f.endsWith('.png')).map((f) => f.slice(0, -4)); } catch { /* none yet */ }
+    return { count: codes.length, codes };
+  });
   ipcMain.handle('icons-import', async () => {
     const pick = await dialog.showOpenDialog(mainWin, {
       title: L('d.pickFolder'), properties: ['openDirectory'],
@@ -262,6 +275,10 @@ async function runSmoke(outDir) {
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(path.join(outDir, 'overlay.png'), (await overlay.webContents.capturePage()).toPNG());
   fs.writeFileSync(path.join(outDir, 'main.png'), (await mainWin.webContents.capturePage()).toPNG());
+  const shot = async (js, name) => { await mainWin.webContents.executeJavaScript(js); await new Promise((r) => setTimeout(r, 900)); fs.writeFileSync(path.join(outDir, name), (await mainWin.webContents.capturePage()).toPNG()); };
+  await shot(`document.querySelector('[data-tab=builds]').click(); setTimeout(() => document.querySelector('#buildList li[data-build="${process.env.D2R_SMOKE_BUILD || 'fire-warlock'}"]').click(), 300); 1`, 'builds.png');
+  await shot("document.querySelector('#buildDetail').scrollTop = 900; 1", 'builds2.png');
+  await shot("document.querySelector('[data-tab=about]').click(); 1", 'about.png');
   console.log('SMOKE', JSON.stringify({ verdict: result.verdict, match: result.match && result.match.name, ms: result.timingsMs }));
   app.quit();
 }
