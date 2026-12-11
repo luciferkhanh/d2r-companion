@@ -14,6 +14,8 @@ contextBridge.exposeInMainWorld('d2r', {
   saveSettings: (s) => ipcRenderer.invoke('settings-save', s),
   buildsList: (cls) => ipcRenderer.invoke('builds-list', cls),
   buildDetails: (id) => ipcRenderer.invoke('build-details', id),
+  guidesList: (section, query) => ipcRenderer.invoke('guides-list', section, query),
+  guideDetails: (id) => ipcRenderer.invoke('guide-details', id),
   appInfo: () => ipcRenderer.invoke('app-info'),
   openMail: () => ipcRenderer.send('open-mail'),
   openLink: (url) => ipcRenderer.send('open-link', url),

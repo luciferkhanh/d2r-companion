@@ -15,6 +15,7 @@ const { createOcr } = require('../vision/ocr');
 const settingsStore = require('./settings');
 const { searchLibrary, details } = require('../core/search');
 const { loadBuilds, listBuilds, buildDetails } = require('../core/builds');
+const { loadGuides, listGuides, guideDetails } = require('../core/guides');
 const ABOUT = require('../data/about.json');
 
 const ROOT = path.join(__dirname, '../..');
@@ -215,6 +216,13 @@ function wireIpc() {
   const builds = loadBuilds();
   ipcMain.handle('builds-list', (_e, cls) => ({ classes: builds.classes, patch: builds.patch, list: listBuilds(builds, cls) }));
   ipcMain.handle('build-details', (_e, id) => buildDetails(builds, id, gd));
+  const guides = loadGuides();
+  ipcMain.handle('guides-list', (_e, section, query) => ({
+    patch: guides.patch,
+    sections: guides.sections.map((s) => ({ id: s.id, title: s.title })),
+    list: listGuides(guides, section, query, settings.language),
+  }));
+  ipcMain.handle('guide-details', (_e, id) => guideDetails(guides, id, settings.language));
   ipcMain.handle('app-info', () => ({ version: app.getVersion(), ...ABOUT }));
   ipcMain.on('open-mail', () => shell.openExternal(`mailto:${ABOUT.email}?subject=${encodeURIComponent('D2R Đồng hành ' + app.getVersion())}`));
   ipcMain.on('open-link', (_e, url) => { if (/^https:\/\/(www\.)?icy-veins\.com\//.test(url)) shell.openExternal(url); });
@@ -278,6 +286,7 @@ async function runSmoke(outDir) {
   const shot = async (js, name) => { await mainWin.webContents.executeJavaScript(js); await new Promise((r) => setTimeout(r, 900)); fs.writeFileSync(path.join(outDir, name), (await mainWin.webContents.capturePage()).toPNG()); };
   await shot(`document.querySelector('[data-tab=builds]').click(); setTimeout(() => document.querySelector('#buildList li[data-build="${process.env.D2R_SMOKE_BUILD || 'fire-warlock'}"]').click(), 300); 1`, 'builds.png');
   await shot("document.querySelector('#buildDetail').scrollTop = 900; 1", 'builds2.png');
+  await shot("document.querySelector('[data-tab=guides]').click(); setTimeout(() => document.querySelector('#guideList li[data-guide=\"uber-trist\"]').click(), 300); 1", 'guides.png');
   await shot("document.querySelector('[data-tab=about]').click(); 1", 'about.png');
   console.log('SMOKE', JSON.stringify({ verdict: result.verdict, match: result.match && result.match.name, ms: result.timingsMs }));
   app.quit();

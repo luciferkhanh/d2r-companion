@@ -91,6 +91,7 @@ async function iconsStatus() {
 // ---- Builds tab ----
 let buildClass = '';
 let lastBuild = null;
+let buildPatch = '3.4';
 const loc = (o) => (o && typeof o === 'object' ? (o[lang] || o.vi) : o);
 
 function itemHtml(i) {
@@ -106,6 +107,7 @@ function gearTable(list) {
 
 async function loadBuildList() {
   const r = await window.d2r.buildsList(buildClass || undefined);
+  buildPatch = r.patch || buildPatch;
   $('#classChips').innerHTML = [`<button class="kind${buildClass ? '' : ' active'}" data-cls="">${esc(tr('m.allClasses'))}</button>`]
     .concat(r.classes.map((c) => `<button class="kind${buildClass === c ? ' active' : ''}" data-cls="${esc(c)}">${esc(c)}</button>`)).join('');
   $('#buildList').innerHTML = r.list.map((b) => `<li data-build="${esc(b.id)}"${lastBuild === b.id ? ' class="sel"' : ''}><span class="nm">${esc(b.name)}</span><span class="k">${esc(b.class)} · ${esc(b.tier)}</span></li>`).join('');
@@ -129,7 +131,7 @@ async function showBuild(id) {
     + `<h3>${esc(tr('b.gearEnd'))}</h3>${gearTable(b.gear.end)}`
     + `<h3>${esc(tr('b.merc'))}</h3><p>${esc(loc(b.merc))}</p><p>${b.merc.gear.map(itemHtml).join('<span class="or"> · </span>')}</p>`
     + (b.source ? `<h3>${esc(tr('b.source'))}</h3><p><a href="#" data-link="${esc(b.source)}">${esc(b.source)}</a></p>` : '')
-    + `<p class="legal">${esc(tr('b.note', { p: '3.3' }))}</p>`;
+    + `<p class="legal">${esc(tr('b.note', { p: buildPatch }))}</p>`;
 }
 
 $('#classChips').addEventListener('click', (e) => {
@@ -147,6 +149,54 @@ $('#buildList').addEventListener('click', (e) => {
 $('#buildDetail').addEventListener('click', (e) => {
   const a = e.target.closest('[data-link]');
   if (a) { e.preventDefault(); window.d2r.openLink(a.dataset.link); }
+});
+
+// ---- Guides tab ----
+let guideSection = '';
+let lastGuide = null;
+let guidePatch = '3.4';
+
+async function loadGuideList() {
+  const r = await window.d2r.guidesList(guideSection || undefined, $('#gq').value.trim() || undefined);
+  guidePatch = r.patch || guidePatch;
+  $('#guideChips').innerHTML = [`<button class="kind${guideSection ? '' : ' active'}" data-sec="">${esc(tr('g.all'))}</button>`]
+    .concat(r.sections.map((s) => `<button class="kind${guideSection === s.id ? ' active' : ''}" data-sec="${esc(s.id)}">${esc(loc(s.title))}</button>`)).join('');
+  let head = '';
+  const rows = [];
+  for (const g of r.list) {
+    const h = g.act ? tr('g.act', { n: g.act }) : (r.sections.find((s) => s.id === g.section) || {}).title;
+    const hs = loc(h);
+    if (hs !== head) { head = hs; rows.push(`<li class="act">${esc(hs)}</li>`); }
+    rows.push(`<li data-guide="${esc(g.id)}"${lastGuide === g.id ? ' class="sel"' : ''}><span class="nm">${esc(g.name)}</span>${g.where ? `<span class="k">${esc(g.where)}</span>` : ''}</li>`);
+  }
+  $('#guideList').innerHTML = rows.join('') || `<li class="act">${esc(tr('g.none'))}</li>`;
+}
+
+async function showGuide(id) {
+  lastGuide = id;
+  const g = await window.d2r.guideDetails(id);
+  if (!g) return;
+  const meta = [g.act ? tr('g.act', { n: g.act }) : g.sectionTitle, g.giver ? `${tr('g.giver')}: ${g.giver}` : '', g.where ? `${tr('g.where')}: ${g.where}` : ''].filter(Boolean);
+  $('#guideDetail').innerHTML = `<h2 class="n-unique">${esc(g.name)}</h2>`
+    + `<p class="meta">${meta.map(esc).join(' · ')}</p>`
+    + (g.danger ? `<div class="box warn"><b>${esc(tr('g.danger'))}:</b> ${esc(g.danger)}</div>` : '')
+    + `<h3>${esc(tr(g.section === 'bosses' ? 'g.tips' : 'g.how'))}</h3><p>${esc(g.text)}</p>`
+    + (g.reward ? `<h3>${esc(tr('g.reward'))}</h3><div class="box">${esc(g.reward)}</div>` : '')
+    + `<p class="legal">${esc(tr('g.note', { p: guidePatch }))}</p>`;
+}
+
+$('#guideChips').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-sec]');
+  if (!b) return;
+  guideSection = b.dataset.sec;
+  loadGuideList();
+});
+$('#gq').addEventListener('input', () => loadGuideList());
+$('#guideList').addEventListener('click', (e) => {
+  const li = e.target.closest('li[data-guide]');
+  if (!li) return;
+  document.querySelectorAll('#guideList li').forEach((x) => x.classList.toggle('sel', x === li));
+  showGuide(li.dataset.guide);
 });
 
 // ---- About tab ----
@@ -176,6 +226,8 @@ async function refreshAll() {
   if (lastDetail) showDetail(...lastDetail);
   await loadBuildList();
   if (lastBuild) showBuild(lastBuild);
+  await loadGuideList();
+  if (lastGuide) showGuide(lastGuide);
   loadAbout();
 }
 

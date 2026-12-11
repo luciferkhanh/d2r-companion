@@ -13,6 +13,7 @@
     <nav>
       <button class="tab active" data-tab="library" data-i18n="m.library">Thư viện</button>
       <button class="tab" data-tab="builds" data-i18n="m.builds">Build</button>
+      <button class="tab" data-tab="guides" data-i18n="m.guides">Hướng dẫn</button>
       <button class="tab" data-tab="settings" data-i18n="m.settings">Cài đặt</button>
       <button class="tab" data-tab="about" data-i18n="m.about">Giới thiệu</button>
     </nav>
@@ -41,6 +42,14 @@
     <div class="split">
       <ul id="buildList"></ul>
       <section id="buildDetail"><p class="empty" data-i18n="b.pick"></p></section>
+    </div>
+  </main>
+
+  <main id="guides" class="panel">
+    <div class="searchbar"><input id="gq" type="search" data-i18n-ph="g.searchPh"><div class="kinds" id="guideChips"></div></div>
+    <div class="split">
+      <ul id="guideList"></ul>
+      <section id="guideDetail"><p class="empty" data-i18n="g.pick"></p></section>
     </div>
   </main>
 

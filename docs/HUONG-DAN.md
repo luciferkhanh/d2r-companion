@@ -41,8 +41,10 @@ Thanh vàng cạnh mỗi chỉ số cho biết chỉ số đó đạt bao nhiêu
 
 ## 4b. Build và Giới thiệu
 
-- **Build**: 18 hướng dẫn build cho 8 class (kể cả Warlock), mỗi build có cộng điểm skill cuối cùng, cộng điểm theo level, cộng điểm stat, đồ giai đoạn đầu và endgame (runeword kèm rune, unique kèm base), lính đánh thuê. Lọc theo class bằng các nút trên cùng. Nội dung tham khảo cho patch 3.3; build Warlock theo Icy Veins (patch 3.2).
+- **Build**: 18 hướng dẫn build cho 8 class (kể cả Warlock), mỗi build có cộng điểm skill cuối cùng, cộng điểm theo level, cộng điểm stat, đồ giai đoạn đầu và endgame (runeword kèm rune, unique kèm base), lính đánh thuê. Lọc theo class bằng các nút trên cùng. Nội dung tham khảo cho patch 3.4; build Warlock theo Icy Veins (patch 3.2).
 - **Giới thiệu**: phiên bản app, bản game được hỗ trợ, email liên hệ, thông tin ủng hộ (bấm **Chép** để chép số tài khoản). Email và thông tin ủng hộ sửa trong `src/data/about.json`.
+
+- **Hướng dẫn**: 27 quest của 5 Act (cách làm và phần thưởng, đánh dấu các phần thưởng vĩnh viễn như +skill, +stat, +máu, +kháng), các bí mật và sự kiện (Cow Level, Pandemonium/Uber Tristram, Diablo Clone khi chơi offline, Token of Absolution, Terror Zone, Herald, Worldstone Shard, Colossal Ancients, công thức đục lỗ và nâng rune bằng Cube) và cách đánh 14 boss. Lọc theo nhóm bằng các nút trên cùng hoặc gõ tên vào ô tìm kiếm.
 
 ## 5. Nạp hình ảnh item (làm một lần)
 

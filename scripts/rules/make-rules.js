@@ -52,7 +52,7 @@ for (const [tier, names] of Object.entries(rw)) for (const n of names) {
 for (const [n] of goodBases) if (!knownBase.has(normalize(n))) console.warn('base not in data:', n);
 
 const rules = {
-  patch: '3.3',
+  patch: '3.4',
   sources: ['https://maxroll.gg/d2/tierlists/runeword-tier-list', 'https://www.purediablo.com/strategy/what-diablo-2-resurrected-items-to-keep'],
   uniqueTiers, // uniques and set items share one table
   runeMinKeepRank: 20,
