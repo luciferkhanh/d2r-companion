@@ -1,29 +1,33 @@
+/* global i18n */
 'use strict';
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const KIND_VI = { runeword: 'Runeword', unique: 'Unique', set: 'Set', rune: 'Rune' };
-const TYPE_VI = {
-  tors: 'Giáp thân', helm: 'Mũ', shld: 'Khiên', shie: 'Khiên', pala: 'Khiên Paladin', head: 'Đầu Necro', circ: 'Vương miện',
-  swor: 'Kiếm', axe: 'Rìu', mace: 'Chùy', hamm: 'Búa', club: 'Gậy', scep: 'Quyền trượng', staf: 'Gậy phép', wand: 'Đũa',
-  pole: 'Polearm', spea: 'Giáo', bow: 'Cung', xbow: 'Nỏ', knif: 'Dao găm', h2h: 'Móng vuốt', orb: 'Orb', jave: 'Lao',
-  weap: 'Mọi vũ khí', mele: 'Vũ khí cận chiến', miss: 'Vũ khí tầm xa', blun: 'Vũ khí cùn', abow: 'Cung Amazon', aspe: 'Giáo Amazon',
-};
-const TIER_VI = { normal: 'Normal', exceptional: 'Exceptional', elite: 'Elite' };
+const TIER_NAME = { normal: 'Normal', exceptional: 'Exceptional', elite: 'Elite' };
 const CLASS_ONLY = { ashd: 'Paladin', head: 'Necromancer', phlm: 'Barbarian', pelt: 'Druid', orb: 'Sorceress', abow: 'Amazon', aspe: 'Amazon', ajav: 'Amazon', h2h: 'Assassin', h2h2: 'Assassin' };
+let lang = 'vi';
 let kind = '';
+let timer = null;
+let lastDetail = null;
+const tr = (k, p) => i18n.t(lang, k, p);
 const icon = (code, cls = 'mini') => (code ? `<img class="${cls}" src="d2r-icon://icon/${esc(code)}.png" alt="">` : '');
 
+/** Static labels carry data-i18n (text) or data-i18n-ph (placeholder). */
+function applyLanguage() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = tr(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-ph]').forEach((el) => { el.placeholder = tr(el.dataset.i18nPh); });
+}
+
 function basesTable(bases) {
-  if (!bases.length) return '<p class="empty">Không có phôi nào đủ lỗ cho runeword này.</p>';
+  if (!bases.length) return `<p class="empty">${tr('m.noBases')}</p>`;
   const groups = ['normal', 'exceptional', 'elite'].map((t) => [t, bases.filter((b) => b.tier === t)]).filter(([, l]) => l.length);
-  return `<h3>Phôi ép được (${bases.length}) – từ kém đến tốt</h3>`
-    + groups.map(([t, list]) => `<h4 class="tier-${t}">${TIER_VI[t]} · ${list.length}</h4>`
-      + '<table class="bases"><thead><tr><th>Phôi</th><th>Lỗ tối đa</th><th>Level</th><th>Str</th><th>Dex</th><th></th></tr></thead><tbody>'
+  return `<h3>${tr('m.bases', { n: bases.length })}</h3>`
+    + groups.map(([t, list]) => `<h4 class="tier-${t}">${TIER_NAME[t]} · ${list.length}</h4>`
+      + `<table class="bases"><thead><tr><th>${tr('m.colBase')}</th><th>${tr('m.colSockets')}</th><th>Level</th><th>Str</th><th>Dex</th><th></th></tr></thead><tbody>`
       + list.map((b) => `<tr><td>${icon(b.code)}${esc(b.name)}</td><td>${b.maxSockets}</td><td>${b.levelReq || '–'}</td><td>${b.reqStr || '–'}</td><td>${b.reqDex || '–'}</td>`
-        + `<td>${CLASS_ONLY[b.type] ? `<span class="chip">Chỉ ${CLASS_ONLY[b.type]}</span>` : ''}</td></tr>`).join('')
+        + `<td>${CLASS_ONLY[b.type] ? `<span class="chip">${tr('m.onlyClass', { cls: CLASS_ONLY[b.type] })}</span>` : ''}</td></tr>`).join('')
       + '</tbody></table>').join('');
 }
-let timer = null;
 
 function switchTab(tab) {
   document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
@@ -33,41 +37,61 @@ function switchTab(tab) {
 async function runSearch() {
   const list = await window.d2r.search($('#q').value, kind || undefined);
   $('#results').innerHTML = list.map((r) => `<li data-kind="${esc(r.kind)}" data-id="${esc(r.id)}">`
-    + `<span class="nm n-${esc(r.kind)}">${icon(r.icon)}${esc(r.name)}</span><span class="k">${KIND_VI[r.kind]}</span></li>`).join('')
-    || '<li class="empty">Không tìm thấy.</li>';
+    + `<span class="nm n-${esc(r.kind)}">${icon(r.icon)}${esc(r.name)}</span><span class="k">${tr(`m.kind.${r.kind}`)}</span></li>`).join('')
+    || `<li class="empty">${tr('m.none')}</li>`;
 }
 
 async function showDetail(k, id) {
+  lastDetail = [k, id];
   const d = await window.d2r.details(k, id);
-  if (!d) { $('#detail').innerHTML = '<p class="empty">Không có dữ liệu.</p>'; return; }
+  if (!d) { $('#detail').innerHTML = `<p class="empty">${tr('m.noData')}</p>`; return; }
   if (k === 'runeword') {
-    const types = d.itemTypes.map((t) => TYPE_VI[t] || t);
+    const types = d.itemTypes.map((t) => tr(`ty.${t}`)).map((s) => (s.startsWith('ty.') ? s.slice(3) : s));
     $('#detail').innerHTML = `<h2 class="n-runeword">${esc(d.name)}</h2>`
-      + `<p class="meta">${d.sockets} lỗ · Yêu cầu level ${d.levelReq}${d.ladderOnly ? ' · chỉ có ở Ladder mùa này (offline vẫn ép được)' : ''}</p>`
+      + `<p class="meta">${tr('m.rwMeta', { n: d.sockets, lvl: d.levelReq })}${d.ladderOnly ? tr('m.rwLadder') : ''}</p>`
       + `<p class="runes">${esc(d.runes.join(' + '))}</p>`
       + `<div class="chips">${types.map((t) => `<span class="chip">${esc(t)}</span>`).join('')}</div>`
-      + `<p class="empty">Đúng thứ tự rune từ trái sang phải, phôi phải có đúng ${d.sockets} lỗ (đục bằng Larzuk hoặc công thức cube nếu chưa có).</p>`
+      + `<p class="empty">${tr('m.rwHow', { n: d.sockets })}</p>`
       + basesTable(d.bases);
   } else if (k === 'rune') {
-    $('#detail').innerHTML = `<div class="detail-head">${icon(d.code, 'big-icon')}<div><h2 class="n-rune">${esc(d.fullName)}</h2><p class="meta">Rune #${d.rank} · Yêu cầu level ${d.levelReq}</p></div></div>`
-      + `<h3>Dùng trong ${d.usedIn.length} runeword</h3><div class="chips">${d.usedIn.map((n) => `<span class="chip">${esc(n)}</span>`).join('')}</div>`;
+    $('#detail').innerHTML = `<div class="detail-head">${icon(d.code, 'big-icon')}<div><h2 class="n-rune">${esc(d.fullName)}</h2><p class="meta">${tr('m.runeMeta', { rank: d.rank, lvl: d.levelReq })}</p></div></div>`
+      + `<h3>${tr('m.usedIn', { n: d.usedIn.length })}</h3><div class="chips">${d.usedIn.map((n) => `<span class="chip">${esc(n)}</span>`).join('')}</div>`;
   } else {
     $('#detail').innerHTML = `<div class="detail-head">${icon(d.baseCode, 'big-icon')}<div><h2 class="n-${k}">${esc(d.name)}</h2>`
-      + `<p class="meta">${esc(d.baseName)}${d.setName ? ` · Bộ ${esc(d.setName)}` : ''} · Yêu cầu level ${d.levelReq}</p></div></div>`
+      + `<p class="meta">${esc(d.baseName)}${d.setName ? ` · ${esc(tr('m.set', { name: d.setName }))}` : ''} · ${tr('m.lvl', { lvl: d.levelReq })}</p></div></div>`
       + `<ul>${d.lines.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>`;
   }
 }
 
 async function loadSettingsForm() {
   const s = await window.d2r.getSettings();
+  lang = s.language || 'vi';
+  applyLanguage();
   $('#hotkey').value = s.hotkey;
   $('#hotkeyHint').textContent = s.hotkey;
   $('#hint').classList.toggle('bad', s.hotkeyActive === false);
-  if (s.hotkeyActive === false) $('#hint').innerHTML = `Phím <kbd>${esc(s.hotkey)}</kbd> đang bị chương trình khác giữ – đổi phím trong Cài đặt`;
+  if (s.hotkeyActive === false) $('#hint').innerHTML = esc(tr('m.hotkeyTaken', { key: s.hotkey }));
+  else $('#hint').innerHTML = `<span data-i18n="m.hint">${esc(tr('m.hint'))}</span> <kbd id="hotkeyHint">${esc(s.hotkey)}</kbd>`;
   $('#corner').value = s.corner;
   $('#opacity').value = s.opacity;
   $('#opacityOut').textContent = `${Math.round(s.opacity * 100)}%`;
   $('#autoHideSec').value = s.autoHideSec;
+  $('#language').value = lang;
+}
+
+async function iconsStatus() {
+  const { count } = await window.d2r.iconsStatus();
+  $('#iconsMsg').className = '';
+  $('#iconsMsg').textContent = count ? tr('m.iconsHave', { n: count }) : tr('m.iconsNone');
+  document.body.classList.toggle('no-icons', !count);
+}
+
+/** Re-render everything that holds translated text. */
+async function refreshAll() {
+  await loadSettingsForm();
+  iconsStatus();
+  await runSearch();
+  if (lastDetail) showDetail(...lastDetail);
 }
 
 document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
@@ -87,36 +111,32 @@ $('#hotkey').addEventListener('keydown', (e) => {
   e.preventDefault();
   const acc = window.acceleratorFrom(e);
   if (acc) $('#hotkey').value = acc;
-  else if (!['Control', 'Shift', 'Alt', 'Meta'].includes(e.key)) $('#saveMsg').textContent = `Không dùng được phím “${e.key}”, chọn phím khác (vd: F8).`;
+  else if (!['Control', 'Shift', 'Alt', 'Meta'].includes(e.key)) $('#saveMsg').textContent = tr('m.badKey', { key: e.key });
 });
 $('#opacity').addEventListener('input', () => { $('#opacityOut').textContent = `${Math.round($('#opacity').value * 100)}%`; });
 $('#settingsForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const r = await window.d2r.saveSettings({
-    hotkey: $('#hotkey').value, corner: $('#corner').value,
+    hotkey: $('#hotkey').value, corner: $('#corner').value, language: $('#language').value,
     opacity: Number($('#opacity').value), autoHideSec: Number($('#autoHideSec').value),
   });
+  await refreshAll();
   $('#saveMsg').className = r.ok ? '' : 'err';
-  $('#saveMsg').textContent = r.ok ? 'Đã lưu.' : 'Phím tắt này đang bị chương trình khác dùng – giữ phím cũ.';
-  loadSettingsForm();
+  $('#saveMsg').textContent = r.ok ? tr('m.saved') : tr('m.keyBusy');
 });
-async function iconsStatus() {
-  const { count } = await window.d2r.iconsStatus();
-  $('#iconsMsg').className = '';
-  $('#iconsMsg').textContent = count ? `Đã có ${count} hình.` : 'Chưa có hình nào.';
-}
 $('#importIcons').addEventListener('click', async () => {
   $('#iconsMsg').className = '';
-  $('#iconsMsg').textContent = 'Đang nạp…';
+  $('#iconsMsg').textContent = tr('m.iconsBusy', { i: 0, n: '…' });
   const r = await window.d2r.importIcons();
   if (r.canceled) return iconsStatus();
   if (r.error) { $('#iconsMsg').className = 'err'; $('#iconsMsg').textContent = r.error; return; }
-  $('#iconsMsg').textContent = `Đã nạp ${r.written} hình (${r.missing} món không có hình trong thư mục). Tổng: ${r.count}.`;
+  $('#iconsMsg').textContent = tr('m.iconsDone', { w: r.written, m: r.missing, n: r.count });
+  document.body.classList.toggle('no-icons', !r.count);
   runSearch();
+  if (lastDetail) showDetail(...lastDetail);
 });
-window.d2r.onIconsProgress((i, n) => { $('#iconsMsg').textContent = `Đang nạp… ${i}/${n}`; });
+window.d2r.onIconsProgress((i, n) => { $('#iconsMsg').textContent = tr('m.iconsBusy', { i, n }); });
 window.d2r.onSearch((q) => { switchTab('library'); $('#q').value = q || ''; runSearch(); $('#q').focus(); });
+window.d2r.onLanguage(() => refreshAll());
 
-loadSettingsForm();
-iconsStatus();
-runSearch();
+refreshAll();

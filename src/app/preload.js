@@ -2,7 +2,8 @@
 const { contextBridge, ipcRenderer } = require('electron');
 
 contextBridge.exposeInMainWorld('d2r', {
-  onResult: (cb) => ipcRenderer.on('lookup-result', (_e, r) => cb(r)),
+  onResult: (cb) => ipcRenderer.on('lookup-result', (_e, r, lang) => cb(r, lang)),
+  onLanguage: (cb) => ipcRenderer.on('language', (_e, lang) => cb(lang)),
   resize: (height) => ipcRenderer.send('overlay-resize', height),
   captureMouse: (on) => ipcRenderer.send('overlay-mouse', on),
   openSearch: (q) => ipcRenderer.send('open-search', q),

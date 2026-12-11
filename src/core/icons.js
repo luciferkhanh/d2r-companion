@@ -31,7 +31,7 @@ function readAssetMap(file) {
 async function importIcons(srcDir, outDir, onProgress = () => {}) {
   const files = walk(srcDir);
   const itemsJson = files.find((f) => path.basename(f).toLowerCase() === 'items.json');
-  if (!itemsJson) throw new Error('Không thấy items.json trong thư mục đã chọn (cần file data/hd/items/items.json)');
+  if (!itemsJson) throw new Error('e.noItemsJson');
   const assets = readAssetMap(itemsJson);
   // "…/items/axe/hand_axe.sprite" → key "axe/hand_axe"; the HD file wins over ".lowend"
   const sprites = new Map();

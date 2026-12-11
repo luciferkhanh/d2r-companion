@@ -2,12 +2,9 @@
 (function (root) {
   'use strict';
 
-  const BADGE = {
-    keep: ['GIỮ', 'v-keep'],
-    consider: ['CÂN NHẮC', 'v-consider'],
-    drop: ['BỎ', 'v-drop'],
-    unsure: ['KHÔNG CHẮC', 'v-unsure'],
-  };
+  const i18n = typeof module !== 'undefined' && module.exports ? require('../i18n') : root.i18n;
+  let L = 'vi';
+  const tr = (k, p) => i18n.t(L, k, p);
   const KIND = { unique: 'Unique', set: 'Set', runeword: 'Runeword', rune: 'Rune', base: 'Base', none: '' };
   const TIER_VI = { normal: 'Normal', exceptional: 'Exceptional', elite: 'Elite' };
 
@@ -28,9 +25,9 @@
       if (r.item.baseLine) parts.push(r.item.baseLine);
     }
     if (r.match.kind === 'base' && r.def && r.def.tier) parts.push(TIER_VI[r.def.tier]);
-    if (r.item.sockets) parts.push(`${r.item.sockets} lỗ`);
+    if (r.item.sockets) parts.push(tr('o.sockets', { n: r.item.sockets }));
     if (r.item.ethereal) parts.push('Ethereal');
-    if (r.item.unidentified) parts.push('Chưa identify');
+    if (r.item.unidentified) parts.push(tr('o.unid'));
     return parts.map(esc).join(' · ');
   }
 
@@ -42,7 +39,7 @@
     const rows = r.ranges.map((g) => {
       const st = (r.stats || []).find((s) => (s.aliases || [s.stat]).includes(g.stat));
       const label = esc(st ? st.raw : g.stat);
-      if (g.pct === null) return `<li><span class="lbl">${label}</span><span class="fixed">cố định</span></li>`;
+      if (g.pct === null) return `<li><span class="lbl">${label}</span><span class="fixed">${tr('o.fixed')}</span></li>`;
       return `<li><span class="lbl">${label}</span><span class="bar"><i style="width:${g.pct}%"></i></span>`
         + `<span class="num">${g.min}–${g.max}</span><span class="pct">${g.pct}%</span></li>`;
     });
@@ -54,21 +51,23 @@
     const items = r.runewords.slice(0, 6).map((w) => `<li><span class="tier t-${esc(w.tier)}">${esc(w.tier)}</span>`
       + `<span class="rw">${esc(w.name)}</span><span class="runes">${esc(w.runes.join(' '))}</span>`
       + `${w.ladderOnly ? '<span class="ladder">ladder</span>' : ''}</li>`);
-    const more = r.runewords.length > 6 ? `<li class="more">+${r.runewords.length - 6} runeword khác</li>` : '';
-    return `<h3>Ép được</h3><ul class="runewords">${items.join('')}${more}</ul>`;
+    const more = r.runewords.length > 6 ? `<li class="more">${tr('o.more', { n: r.runewords.length - 6 })}</li>` : '';
+    return `<h3>${tr('o.canMake')}</h3><ul class="runewords">${items.join('')}${more}</ul>`;
   }
 
-  function renderOverlay(r) {
+  function renderOverlay(r, lang = 'vi') {
+    L = lang;
     if (!r) return '';
-    if (r.error) return `<div class="card state"><p class="title">Có lỗi</p><p class="hint">${esc(r.error)}</p></div>`;
+    if (r.error) return `<div class="card state"><p class="title">${tr('o.error')}</p><p class="hint">${esc(r.error)}</p></div>`;
     if (r.empty) {
-      return '<div class="card state"><p class="title">Không thấy item dưới con trỏ</p>'
-        + '<p class="hint">Trỏ chuột vào món đồ cho hiện bảng thông tin rồi bấm phím tắt.</p></div>';
+      return `<div class="card state"><p class="title">${tr('o.empty')}</p><p class="hint">${tr('o.emptyHint')}</p></div>`;
     }
-    const [label, cls] = BADGE[r.verdict.verdict] || BADGE.unsure;
+    const vk = ['keep', 'consider', 'drop', 'unsure'].includes(r.verdict.verdict) ? r.verdict.verdict : 'unsure';
+    const label = tr(`o.${vk}`);
+    const cls = `v-${vk}`;
     const name = r.match.confident ? r.match.name : r.item.nameLine;
     const search = r.verdict.verdict === 'unsure'
-      ? `<button class="search" data-search="${esc(r.item.nameLine)}">Tìm tay</button>` : '';
+      ? `<button class="search" data-search="${esc(r.item.nameLine)}">${tr('o.search')}</button>` : '';
     return `<div class="card">`
       + `<div class="head"><span class="badge ${cls}">${label}</span>${search}</div>`
       + `<div class="title">${r.iconCode ? `<img class="icon" src="d2r-icon://icon/${esc(r.iconCode)}.png" alt="">` : ''}<div>`

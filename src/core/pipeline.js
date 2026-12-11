@@ -23,7 +23,8 @@ function toMatch(kind, m) {
   return { kind, id: m.id, name: m.name, score: m.score, confident: m.score >= CONF_SCORE && m.score - m.secondScore >= CONF_GAP };
 }
 
-function createPipeline(gd, rules, ocr) {
+function createPipeline(gd, rules, ocr, opts = {}) {
+  let lang = opts.lang || 'vi';
   const cand = {
     // same-named variants (e.g. four Rainbow Facets) must not tie with themselves
     unique: uniqueByName(gd.uniques).map((u) => ({ id: u.id, name: u.name })),
@@ -99,7 +100,7 @@ function createPipeline(gd, rules, ocr) {
     const ranges = (match.kind === 'unique' || match.kind === 'set') && match.confident ? checkRanges(def, stats) : [];
     const runewords = match.kind === 'base' && match.confident && def && !['magic', 'rare', 'crafted'].includes(item.quality) && !item.unidentified
       ? findRunewords(def, item.sockets, gd, rules.runewordTiers) : [];
-    const verdict = evaluate({ item, match, def, ranges, runewords, stats }, rules);
+    const verdict = evaluate({ item, match, def, ranges, runewords, stats }, rules, lang);
     const out = {
       item, match, def: def || null, base: base || null, stats, ranges, runewords, verdict,
       box: { x: box.x + region.x, y: box.y + region.y, width: box.width, height: box.height },
@@ -109,7 +110,7 @@ function createPipeline(gd, rules, ocr) {
     return out;
   }
 
-  return { lookup, identify };
+  return { lookup, identify, setLang: (l) => { lang = l; } };
 }
 
 module.exports = { createPipeline };

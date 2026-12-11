@@ -48,7 +48,7 @@ describe('importIcons', () => {
     expect([...data.subarray(0, 3)]).toEqual([1, 2, 3]); // HD sprite, not the .lowend one
   });
   it('fails clearly when items.json is missing', async () => {
-    await expect(importIcons(fs.mkdtempSync(path.join(os.tmpdir(), 'e-')), fs.mkdtempSync(path.join(os.tmpdir(), 'o-')))).rejects.toThrow(/items\.json/);
+    await expect(importIcons(fs.mkdtempSync(path.join(os.tmpdir(), 'e-')), fs.mkdtempSync(path.join(os.tmpdir(), 'o-')))).rejects.toThrow(/noItemsJson/);
   });
 });
 

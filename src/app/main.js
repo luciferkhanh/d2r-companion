@@ -5,6 +5,8 @@ const fs = require('fs');
 const { app, BrowserWindow, Tray, Menu, globalShortcut, screen, desktopCapturer, ipcMain, nativeImage, dialog, shell, protocol, net } = require('electron');
 const { pathToFileURL } = require('url');
 const { importIcons } = require('../core/icons');
+const { t } = require('../i18n');
+const L = (k, p) => t((settings && settings.language) || 'vi', k, p);
 
 protocol.registerSchemesAsPrivileged([{ scheme: 'd2r-icon', privileges: { standard: true, secure: true, supportFetchAPI: true } }]);
 const { loadGameData } = require('../core/gamedata');
@@ -18,6 +20,7 @@ const res = (p) => (app.isPackaged ? path.join(process.resourcesPath, p) : path.
 const OVERLAY_W = 460;
 const LOOKUP_TIMEOUT_MS = 6000;
 
+const iconsDir = () => path.join(app.getPath('userData'), 'icons');
 const logFile = () => path.join(app.getPath('userData'), 'nhat-ky.log');
 /** Plain-text log next to settings.json, so a silent failure can be diagnosed on the user's PC. */
 function log(...parts) {
@@ -88,9 +91,11 @@ function hideOverlay() {
 
 /** The renderer answers with the card height; the window is placed and shown then (see overlay-resize). */
 function showResult(result) {
+  // no picture imported for this item → no empty frame on the card
+  if (result && result.iconCode && !fs.existsSync(path.join(iconsDir(), `${result.iconCode}.png`))) result.iconCode = null;
   overlay.setIgnoreMouseEvents(true, { forward: true });
   pendingShow = true;
-  overlay.webContents.send('lookup-result', result);
+  overlay.webContents.send('lookup-result', result, settings.language);
   // safety net: show even if the renderer never reports its height
   setTimeout(() => { if (pendingShow) { log('overlay height missing, showing anyway'); onOverlayHeight(lastHeight); } }, 400);
   clearTimeout(hideTimer);
@@ -124,7 +129,7 @@ async function grabScreen(point) {
   return { img: { data: bmp, width, height }, cursor };
 }
 
-const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('Tra quá lâu, thử lại')), ms))]);
+const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error(L('e.slow'))), ms))]);
 
 async function onHotkey() {
   log('hotkey pressed', { busy, ready: !!pipeline });
@@ -164,16 +169,20 @@ function registerHotkey() {
   return false;
 }
 
+function buildTrayMenu() {
+  tray.setToolTip(L('t.tip', { key: settings.hotkey }));
+  tray.setContextMenu(Menu.buildFromTemplate([
+    { label: L('t.open'), click: () => createMainWindow() },
+    { label: L('t.test'), click: () => setTimeout(onHotkey, 1500) },
+    { label: L('t.log'), click: () => shell.openPath(logFile()) },
+    { type: 'separator' },
+    { label: L('t.quit'), click: () => app.quit() },
+  ]));
+}
+
 function createTray() {
   tray = new Tray(nativeImage.createFromPath(res('assets/icon.png')).resize({ width: 16, height: 16 }));
-  tray.setToolTip(`D2R Đồng hành – bấm ${settings.hotkey} khi trỏ vào item`);
-  tray.setContextMenu(Menu.buildFromTemplate([
-    { label: 'Mở thư viện', click: () => createMainWindow() },
-    { label: 'Thử tra ngay (không cần phím tắt)', click: () => setTimeout(onHotkey, 1500) },
-    { label: 'Mở file nhật ký', click: () => shell.openPath(logFile()) },
-    { type: 'separator' },
-    { label: 'Thoát', click: () => app.quit() },
-  ]));
+  buildTrayMenu();
   tray.on('click', () => createMainWindow());
 }
 
@@ -186,7 +195,7 @@ function wireIpc() {
   ipcMain.handle('icons-status', () => ({ count: iconCount() }));
   ipcMain.handle('icons-import', async () => {
     const pick = await dialog.showOpenDialog(mainWin, {
-      title: 'Chọn thư mục đã giải nén bằng CascView (có data/hd/items/items.json)', properties: ['openDirectory'],
+      title: L('d.pickFolder'), properties: ['openDirectory'],
     });
     if (pick.canceled || !pick.filePaths[0]) return { canceled: true };
     try {
@@ -195,7 +204,7 @@ function wireIpc() {
       return { ...r, count: iconCount() };
     } catch (e) {
       log('icons import failed', e && e.stack ? e.stack : String(e));
-      return { error: e.message };
+      return { error: /^e\./.test(e.message) ? L(e.message) : e.message };
     }
   });
   ipcMain.handle('settings-get', () => ({ ...settings, hotkeyActive: currentHotkey === settings.hotkey }));
@@ -206,7 +215,9 @@ function wireIpc() {
     if (!ok) settings = { ...settings, hotkey: prev.hotkey };
     settings = settingsStore.saveSettings(settings, settingsFile());
     overlay.setOpacity(settings.opacity);
-    tray.setToolTip(`D2R Đồng hành – bấm ${settings.hotkey} khi trỏ vào item`);
+    buildTrayMenu();
+    pipeline.setLang(settings.language);
+    mainWin.webContents.send('language', settings.language);
     return { ok, settings };
   });
 }
@@ -237,7 +248,6 @@ async function runSmoke(outDir) {
   app.quit();
 }
 
-const iconsDir = () => path.join(app.getPath('userData'), 'icons');
 // 1x1 transparent PNG for items without a picture
 const BLANK_PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=', 'base64');
 
@@ -265,7 +275,7 @@ if (!app.requestSingleInstanceLock()) {
     gd = loadGameData(res('data/build'));
     const rules = require(res('rules/rules.json'));
     ocr = await createOcr(app.isPackaged ? { langPath: res('tessdata') } : {});
-    pipeline = createPipeline(gd, rules, ocr);
+    pipeline = createPipeline(gd, rules, ocr, { lang: settings.language });
     createOverlay();
     createTray();
     wireIpc();
@@ -274,8 +284,8 @@ if (!app.requestSingleInstanceLock()) {
     if (!hotkeyOk) {
       dialog.showMessageBox(mainWin, {
         type: 'warning', title: 'D2R Đồng hành',
-        message: `Phím ${settings.hotkey} đang bị một chương trình khác giữ.`,
-        detail: 'Vào tab Cài đặt, chọn phím khác (ví dụ Ctrl+Shift+D) rồi bấm Lưu.',
+        message: L('d.keyTaken', { key: settings.hotkey }),
+        detail: L('d.keyTakenDetail'),
       });
     }
     if (process.env.D2R_SMOKE) runSmoke(process.env.D2R_SMOKE);

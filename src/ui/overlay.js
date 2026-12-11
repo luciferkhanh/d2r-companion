@@ -6,8 +6,8 @@ function reportSize() {
   window.d2r.resize(Math.ceil(root.getBoundingClientRect().height));
 }
 
-window.d2r.onResult((result) => {
-  root.innerHTML = renderOverlay(result);
+window.d2r.onResult((result, lang) => {
+  root.innerHTML = renderOverlay(result, lang);
   // not requestAnimationFrame: Chromium pauses it while the window is hidden,
   // and the window stays hidden until this height arrives
   reportSize();

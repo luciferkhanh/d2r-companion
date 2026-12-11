@@ -25,14 +25,14 @@ const rw = {
 const goodBases = [
   ['Monarch', [4], 'Spirit, Exile'], ['Crystal Sword', [4, 5], 'Spirit, Call to Arms'], ['Phase Blade', [5], 'Grief, Breath of the Dying'],
   ['Berserker Axe', [5], 'Grief, Breath of the Dying, Death'], ['Flail', [4, 5], 'Heart of the Oak, Call to Arms'],
-  ['Thresher', [4], 'Insight, Infinity (merc)'], ['Giant Thresher', [4], 'Insight, Infinity (merc)'],
-  ['Cryptic Axe', [4], 'Insight, Infinity (merc)'], ['Great Poleaxe', [4], 'Insight, Infinity (merc)'],
-  ['Colossus Voulge', [4], 'Insight, Infinity (merc)'], ['Archon Plate', [3, 4], 'Enigma, Chains of Honor, Fortitude'],
+  ['Thresher', [4], 'Insight, Infinity'], ['Giant Thresher', [4], 'Insight, Infinity'],
+  ['Cryptic Axe', [4], 'Insight, Infinity'], ['Great Poleaxe', [4], 'Insight, Infinity'],
+  ['Colossus Voulge', [4], 'Insight, Infinity'], ['Archon Plate', [3, 4], 'Enigma, Chains of Honor, Fortitude'],
   ['Dusk Shroud', [3, 4], 'Enigma, Chains of Honor, Fortitude'], ['Wyrmhide', [3, 4], 'Enigma, Chains of Honor'],
   ['Mage Plate', [3], 'Enigma'], ['Sacred Targe', [4], 'Spirit, Dream, Exile'], ['Vortex Shield', [4], 'Spirit, Dream, Exile'],
-  ['Kurast Shield', [4], 'Spirit, Dream'], ['Zakarum Shield', [4], 'Spirit, Dream'], ['Quilted Armor', [2], 'Stealth (đầu game)'],
-  ['Leather Armor', [2], 'Stealth (đầu game)'], ['Broad Sword', [4], 'Spirit (đầu game)'], ['Bone Visage', [3], 'Dream'],
-  ['War Pike', [6], 'Last Wish'], ['Hydra Bow', [5], 'Faith (merc)'],
+  ['Kurast Shield', [4], 'Spirit, Dream'], ['Zakarum Shield', [4], 'Spirit, Dream'], ['Quilted Armor', [2], 'Stealth'],
+  ['Leather Armor', [2], 'Stealth'], ['Broad Sword', [4], 'Spirit'], ['Bone Visage', [3], 'Dream'],
+  ['War Pike', [6], 'Last Wish'], ['Hydra Bow', [5], 'Faith'],
 ];
 
 const gd = loadGameData();

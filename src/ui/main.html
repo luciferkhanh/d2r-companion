@@ -9,19 +9,19 @@
 </head>
 <body>
   <header>
-    <div class="brand">D2R <span>Đồng hành</span></div>
+    <div class="brand">D2R <span data-i18n="m.brand">Đồng hành</span></div>
     <nav>
-      <button class="tab active" data-tab="library">Thư viện</button>
-      <button class="tab" data-tab="settings">Cài đặt</button>
+      <button class="tab active" data-tab="library" data-i18n="m.library">Thư viện</button>
+      <button class="tab" data-tab="settings" data-i18n="m.settings">Cài đặt</button>
     </nav>
-    <div class="hint" id="hint">Trỏ vào item trong game rồi bấm <kbd id="hotkeyHint">F8</kbd></div>
+    <div class="hint" id="hint"><span data-i18n="m.hint">Trỏ vào item trong game rồi bấm</span> <kbd id="hotkeyHint">F8</kbd></div>
   </header>
 
   <main id="library" class="panel active">
     <div class="searchbar">
-      <input id="q" type="search" placeholder="Tìm runeword, unique, set, rune… (vd: spirit, ber, harlequin)" autofocus>
+      <input id="q" type="search" data-i18n-ph="m.searchPh" autofocus>
       <div class="kinds">
-        <button class="kind active" data-kind="">Tất cả</button>
+        <button class="kind active" data-kind="" data-i18n="m.all">Tất cả</button>
         <button class="kind" data-kind="runeword">Runeword</button>
         <button class="kind" data-kind="unique">Unique</button>
         <button class="kind" data-kind="set">Set</button>
@@ -30,41 +30,48 @@
     </div>
     <div class="split">
       <ul id="results"></ul>
-      <section id="detail"><p class="empty">Chọn một mục bên trái để xem chi tiết.</p></section>
+      <section id="detail"><p class="empty" data-i18n="m.pick"></p></section>
     </div>
   </main>
 
   <main id="settings" class="panel">
     <form id="settingsForm">
-      <label>Phím tắt tra item
-        <input id="hotkey" readonly placeholder="Bấm tổ hợp phím…">
-        <small>Bấm vào ô rồi nhấn phím muốn dùng (vd: F8, Ctrl+Shift+D).</small>
-      </label>
-      <label>Vị trí ô kết quả
-        <select id="corner">
-          <option value="top-right">Góc trên phải</option>
-          <option value="top-left">Góc trên trái</option>
-          <option value="bottom-right">Góc dưới phải</option>
-          <option value="bottom-left">Góc dưới trái</option>
+      <label><span data-i18n="m.language"></span>
+        <select id="language">
+          <option value="vi">Tiếng Việt</option>
+          <option value="en">English</option>
         </select>
       </label>
-      <label>Độ đậm ô kết quả <output id="opacityOut"></output>
+      <label><span data-i18n="m.hotkey"></span>
+        <input id="hotkey" readonly data-i18n-ph="m.hotkeyPh">
+        <small data-i18n="m.hotkeyHelp"></small>
+      </label>
+      <label><span data-i18n="m.corner"></span>
+        <select id="corner">
+          <option value="top-right" data-i18n="m.tr"></option>
+          <option value="top-left" data-i18n="m.tl"></option>
+          <option value="bottom-right" data-i18n="m.br"></option>
+          <option value="bottom-left" data-i18n="m.bl"></option>
+        </select>
+      </label>
+      <label><span><span data-i18n="m.opacity"></span> <output id="opacityOut"></output></span>
         <input id="opacity" type="range" min="0.4" max="1" step="0.02">
       </label>
-      <label>Tự ẩn sau (giây)
+      <label><span data-i18n="m.autoHide"></span>
         <input id="autoHideSec" type="number" min="1" max="60">
       </label>
-      <button type="submit" class="primary">Lưu</button>
+      <button type="submit" class="primary" data-i18n="m.save"></button>
       <p id="saveMsg" role="status"></p>
     </form>
     <section class="icons-box">
-      <h3>Hình ảnh item</h3>
-      <p class="empty">Hình lấy từ chính bản game trên máy anh, chỉ lưu trên máy này. Dùng CascView giải nén thư mục <code>data/hd/global/ui/items</code> và file <code>data/hd/items/items.json</code> vào cùng một thư mục, rồi bấm nút dưới và chọn thư mục đó.</p>
-      <button type="button" id="importIcons" class="primary">Nạp hình từ game</button>
+      <h3 data-i18n="m.icons"></h3>
+      <p class="empty" data-i18n="m.iconsHelp"></p>
+      <button type="button" id="importIcons" class="primary" data-i18n="m.iconsBtn"></button>
       <p id="iconsMsg" role="status"></p>
     </section>
   </main>
 
+  <script src="../i18n.js"></script>
   <script src="accelerator.js"></script>
   <script src="main.js"></script>
 </body>

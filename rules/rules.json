@@ -494,35 +494,35 @@
    "sockets": [
     4
    ],
-   "note": "Insight, Infinity (merc)"
+   "note": "Insight, Infinity"
   },
   {
    "name": "Giant Thresher",
    "sockets": [
     4
    ],
-   "note": "Insight, Infinity (merc)"
+   "note": "Insight, Infinity"
   },
   {
    "name": "Cryptic Axe",
    "sockets": [
     4
    ],
-   "note": "Insight, Infinity (merc)"
+   "note": "Insight, Infinity"
   },
   {
    "name": "Great Poleaxe",
    "sockets": [
     4
    ],
-   "note": "Insight, Infinity (merc)"
+   "note": "Insight, Infinity"
   },
   {
    "name": "Colossus Voulge",
    "sockets": [
     4
    ],
-   "note": "Insight, Infinity (merc)"
+   "note": "Insight, Infinity"
   },
   {
    "name": "Archon Plate",
@@ -588,21 +588,21 @@
    "sockets": [
     2
    ],
-   "note": "Stealth (đầu game)"
+   "note": "Stealth"
   },
   {
    "name": "Leather Armor",
    "sockets": [
     2
    ],
-   "note": "Stealth (đầu game)"
+   "note": "Stealth"
   },
   {
    "name": "Broad Sword",
    "sockets": [
     4
    ],
-   "note": "Spirit (đầu game)"
+   "note": "Spirit"
   },
   {
    "name": "Bone Visage",
@@ -623,7 +623,7 @@
    "sockets": [
     5
    ],
-   "note": "Faith (merc)"
+   "note": "Faith"
   }
  ],
  "valuableAffixes": {

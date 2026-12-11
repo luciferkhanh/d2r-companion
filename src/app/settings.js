@@ -3,7 +3,8 @@ const fs = require('fs');
 const path = require('path');
 const { isValidAccelerator } = require('../ui/accelerator');
 
-const DEFAULTS = Object.freeze({ hotkey: 'F8', corner: 'top-right', opacity: 0.92, autoHideSec: 8 });
+const DEFAULTS = Object.freeze({ hotkey: 'F8', corner: 'top-right', opacity: 0.92, autoHideSec: 8, language: 'vi' });
+const LANGUAGES = ['vi', 'en'];
 const CORNERS = ['top-right', 'top-left', 'bottom-right', 'bottom-left'];
 
 function sanitize(s) {
@@ -16,6 +17,7 @@ function sanitize(s) {
     corner: CORNERS.includes(o.corner) ? o.corner : DEFAULTS.corner,
     opacity: Number.isNaN(op) ? DEFAULTS.opacity : Math.min(1, Math.max(0.4, op)),
     autoHideSec: Number.isNaN(hide) || hide <= 0 ? DEFAULTS.autoHideSec : Math.min(60, Math.round(hide)),
+    language: LANGUAGES.includes(o.language) ? o.language : DEFAULTS.language,
   };
 }
 
