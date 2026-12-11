@@ -8,7 +8,9 @@ function reportSize() {
 
 window.d2r.onResult((result) => {
   root.innerHTML = renderOverlay(result);
-  requestAnimationFrame(reportSize);
+  // not requestAnimationFrame: Chromium pauses it while the window is hidden,
+  // and the window stays hidden until this height arrives
+  reportSize();
 });
 
 // the window ignores the mouse so the game keeps it; take it back only over the button

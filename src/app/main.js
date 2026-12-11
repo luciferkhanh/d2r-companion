@@ -46,7 +46,7 @@ function createOverlay() {
   overlay = new BrowserWindow({
     width: OVERLAY_W, height: 200, show: false, frame: false, transparent: true, resizable: false,
     skipTaskbar: true, focusable: false, alwaysOnTop: true, hasShadow: false,
-    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true },
+    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, backgroundThrottling: false },
   });
   overlay.setAlwaysOnTop(true, 'screen-saver');
   overlay.setIgnoreMouseEvents(true, { forward: true });
@@ -87,12 +87,16 @@ function showResult(result) {
   overlay.setIgnoreMouseEvents(true, { forward: true });
   pendingShow = true;
   overlay.webContents.send('lookup-result', result);
+  // safety net: show even if the renderer never reports its height
+  setTimeout(() => { if (pendingShow) { log('overlay height missing, showing anyway'); onOverlayHeight(lastHeight); } }, 400);
   clearTimeout(hideTimer);
   hideTimer = setTimeout(hideOverlay, settings.autoHideSec * 1000);
 }
 
+let lastHeight = 300;
 function onOverlayHeight(h) {
-  placeOverlay(h + 12);
+  if (h > 0) lastHeight = h;
+  placeOverlay(lastHeight + 12);
   if (!pendingShow) return;
   pendingShow = false;
   overlay.showInactive();
@@ -197,6 +201,11 @@ async function runSmoke(outDir) {
   const result = await pipeline.lookup({ data, width: info.width, height: info.height }, { x: Number(cx), y: Number(cy) });
   showResult(result);
   await new Promise((r) => setTimeout(r, 700));
+  hideOverlay(); // hidden window, then a new lookup: must show again (0.1.1 bug)
+  await new Promise((r) => setTimeout(r, 700));
+  showResult(result);
+  await new Promise((r) => setTimeout(r, 700));
+  console.log('SMOKE second show visible:', overlay.isVisible());
   showResult(result); // same card twice: the window must keep its full height
   mainWin.webContents.send('prefill-search', process.env.D2R_SMOKE_QUERY || 'spirit');
   await new Promise((r) => setTimeout(r, 2500));
