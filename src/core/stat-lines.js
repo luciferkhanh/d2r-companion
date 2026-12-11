@@ -21,9 +21,19 @@ function compile(templates) {
   return compiled;
 }
 
+/** Undo the OCR slips the D2R font causes: + read as * or #, 1 read as ] [ | l, "to" as Te/Toe. */
+function fixOcr(line) {
+  return String(line || '').trim().replace(/\s+/g, ' ')
+    .replace(/^[*#✱•¥]\s*/, '+')
+    .replace(/(^|[\s+\-])[\][|l](?=[\s\-%0-9]|$)/g, '$11')
+    .replace(/(?<=[0-9])[\][|](?=[0-9%\s]|$)/g, '1')
+    .replace(/\b(Te|Toe|T0|Tø)\b/gi, 'to')
+    .replace(/damace/gi, 'Damage');
+}
+
 /** Match one tooltip line against the stat templates → StatValue or null. */
 function parseStatLine(line, templates) {
-  const text = String(line || '').trim().replace(/\s+/g, ' ');
+  const text = fixOcr(line);
   if (!text) return null;
   for (const c of compile(templates)) {
     const m = text.match(c.re);
@@ -32,4 +42,4 @@ function parseStatLine(line, templates) {
   return null;
 }
 
-module.exports = { parseStatLine };
+module.exports = { parseStatLine, fixOcr };

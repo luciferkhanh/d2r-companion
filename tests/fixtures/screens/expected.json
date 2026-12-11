@@ -164,5 +164,21 @@
   "name": "Javelin",
   "verdict": "drop",
   "note": "Anh Khanh chụp 11/12/2026, game Windowed, có tooltip so sánh bên trái"
+ },
+ "real-rare-hand-axe.png": {
+  "cursor": [
+   1827,
+   800
+  ],
+  "box": [
+   1496,
+   193,
+   667,
+   517
+  ],
+  "quality": "rare",
+  "name": "Hand Axe",
+  "verdict": "drop",
+  "note": "Anh Khanh chụp 11/12/2026, tooltip trong suốt đè lên túi đồ"
  }
 }

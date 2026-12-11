@@ -18,3 +18,12 @@ describe('parseStatLine', () => {
     expect(parseStatLine('', t)).toBe(null);
   });
 });
+
+describe('parseStatLine on real D2R OCR output', () => {
+  it('reads lines with OCR slips from the D2R font', () => {
+    expect(parseStatLine('*18% ENHANCED DAMAGE', t)).toMatchObject({ value: 18 });
+    expect(parseStatLine('#] To Maximum DAMAGE', t)).toMatchObject({ value: 1 });
+    expect(parseStatLine('#45 Te ATTACK RATING AGAINST UNDEAD', t)).toMatchObject({ value: 45 });
+    expect(parseStatLine('ADDS [-3 LIGHTNING DAMAGE', t)).toMatchObject({ value: 1 });
+  });
+});
