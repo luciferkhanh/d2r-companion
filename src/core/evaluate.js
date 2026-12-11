@@ -44,7 +44,7 @@ function rateBase(input, rules) {
     }
     return v('consider', 'r.baseSockets', { n: item.sockets, need: good.sockets.join('/'), note: good.note });
   }
-  const top = (input.runewords || []).find((r) => r.tier === 'S' || r.tier === 'A');
+  const top = (input.runewords || []).find((r) => !r.blocked && (r.tier === 'S' || r.tier === 'A'));
   if (top) return v('consider', 'r.baseRw', { rw: top.name, runes: top.runes.join(' ') });
   return v('drop', 'r.basePlain');
 }

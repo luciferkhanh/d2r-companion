@@ -18,7 +18,7 @@ function listBuilds(data, cls) {
 function itemInfo(name, gd) {
   const key = normalize(String(name).replace(/\s*\(.*\)$/, ''));
   const rw = gd.runewords.find((r) => normalize(r.name) === key);
-  if (rw) return { name, kind: 'runeword', runes: rw.runes, sockets: rw.sockets };
+  if (rw) return { name, kind: 'runeword', runes: rw.runes, sockets: rw.sockets, ladderOnly: !!rw.ladderOnly };
   const u = gd.uniques.find((x) => normalize(x.name) === key) || gd.sets.find((x) => normalize(x.name) === key);
   if (u) {
     const base = gd.baseByCode(u.baseCode);

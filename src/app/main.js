@@ -220,9 +220,9 @@ function wireIpc() {
   ipcMain.handle('guides-list', (_e, section, query) => ({
     patch: guides.patch,
     sections: guides.sections.map((s) => ({ id: s.id, title: s.title })),
-    list: listGuides(guides, section, query, settings.language),
+    list: listGuides(guides, section, query, settings.language, settings.mode),
   }));
-  ipcMain.handle('guide-details', (_e, id) => guideDetails(guides, id, settings.language));
+  ipcMain.handle('guide-details', (_e, id) => guideDetails(guides, id, settings.language, settings.mode));
   ipcMain.handle('app-info', () => ({ version: app.getVersion(), ...ABOUT }));
   ipcMain.on('open-mail', () => shell.openExternal(`mailto:${ABOUT.email}?subject=${encodeURIComponent('D2R Đồng hành ' + app.getVersion())}`));
   ipcMain.on('open-link', (_e, url) => { if (/^https:\/\/(www\.)?icy-veins\.com\//.test(url)) shell.openExternal(url); });
@@ -256,6 +256,7 @@ function wireIpc() {
     overlay.setOpacity(settings.opacity);
     buildTrayMenu();
     pipeline.setLang(settings.language);
+    if (pipeline.setMode) pipeline.setMode(settings.mode);
     mainWin.webContents.send('language', settings.language);
     return { ok, settings };
   });
@@ -287,6 +288,8 @@ async function runSmoke(outDir) {
   await shot(`document.querySelector('[data-tab=builds]').click(); setTimeout(() => document.querySelector('#buildList li[data-build="${process.env.D2R_SMOKE_BUILD || 'fire-warlock'}"]').click(), 300); 1`, 'builds.png');
   await shot("document.querySelector('#buildDetail').scrollTop = 900; 1", 'builds2.png');
   await shot("document.querySelector('[data-tab=guides]').click(); setTimeout(() => document.querySelector('#guideList li[data-guide=\"uber-trist\"]').click(), 300); 1", 'guides.png');
+  await shot("document.querySelector('#guideList li[data-guide=\"dclone\"]').click(); 1", 'guides-mode.png');
+  await shot("document.querySelector('[data-tab=settings]').click(); 1", 'settings.png');
   await shot("document.querySelector('[data-tab=about]').click(); 1", 'about.png');
   console.log('SMOKE', JSON.stringify({ verdict: result.verdict, match: result.match && result.match.name, ms: result.timingsMs }));
   app.quit();
@@ -319,7 +322,7 @@ if (!app.requestSingleInstanceLock()) {
     gd = loadGameData(res('data/build'));
     const rules = require(res('rules/rules.json'));
     ocr = await createOcr(app.isPackaged ? { langPath: res('tessdata') } : {});
-    pipeline = createPipeline(gd, rules, ocr, { lang: settings.language });
+    pipeline = createPipeline(gd, rules, ocr, { lang: settings.language, mode: settings.mode });
     createOverlay();
     createTray();
     wireIpc();

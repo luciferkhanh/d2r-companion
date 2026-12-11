@@ -34,3 +34,6 @@ ul { list-style: none; margin: 0; padding: 0; }
 
 .title { display: flex; gap: 12px; align-items: center; }
 .icon { width: 48px; height: 48px; object-fit: contain; flex: none; }
+
+.runewords li.blocked { opacity: .45; }
+.runewords li.blocked .ladder { color: #e0a06a; border-color: #6b4a2c; }

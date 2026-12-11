@@ -1,6 +1,8 @@
 /* global i18n */
 'use strict';
 const $ = (s) => document.querySelector(s);
+let mode = 'offline';
+const rwLadderNote = () => tr(mode === 'offline' ? 'm.rwLadderOff' : mode === 'ladder' ? 'm.rwLadderOn' : 'm.rwLadderNo');
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const TIER_NAME = { normal: 'Normal', exceptional: 'Exceptional', elite: 'Elite' };
 const CLASS_ONLY = { ashd: 'Paladin', head: 'Necromancer', phlm: 'Barbarian', pelt: 'Druid', orb: 'Sorceress', abow: 'Amazon', aspe: 'Amazon', ajav: 'Amazon', h2h: 'Assassin', h2h2: 'Assassin' };
@@ -49,7 +51,7 @@ async function showDetail(k, id) {
   if (k === 'runeword') {
     const types = d.itemTypes.map((t) => tr(`ty.${t}`)).map((s) => (s.startsWith('ty.') ? s.slice(3) : s));
     $('#detail').innerHTML = `<h2 class="n-runeword">${esc(d.name)}</h2>`
-      + `<p class="meta">${tr('m.rwMeta', { n: d.sockets, lvl: d.levelReq })}${d.ladderOnly ? tr('m.rwLadder') : ''}</p>`
+      + `<p class="meta">${tr('m.rwMeta', { n: d.sockets, lvl: d.levelReq })}${d.ladderOnly ? esc(rwLadderNote()) : ''}</p>`
       + `<p class="runes">${esc(d.runes.join(' + '))}</p>`
       + `<div class="chips">${types.map((t) => `<span class="chip">${esc(t)}</span>`).join('')}</div>`
       + `<p class="empty">${tr('m.rwHow', { n: d.sockets })}</p>`
@@ -78,6 +80,9 @@ async function loadSettingsForm() {
   $('#opacityOut').textContent = `${Math.round(s.opacity * 100)}%`;
   $('#autoHideSec').value = s.autoHideSec;
   $('#language').value = lang;
+  mode = s.mode || 'offline';
+  $('#mode').value = mode;
+  $('#modeWarn').hidden = mode === 'offline';
 }
 
 async function iconsStatus() {
@@ -96,7 +101,7 @@ const loc = (o) => (o && typeof o === 'object' ? (o[lang] || o.vi) : o);
 
 function itemHtml(i) {
   let extra = '';
-  if (i.kind === 'runeword') extra = ` <span class="runes">${esc(i.runes.join(' '))}</span>`;
+  if (i.kind === 'runeword') extra = ` <span class="runes">${esc(i.runes.join(' '))}</span>${i.ladderOnly && mode === 'nonladder' ? ` <span class="ladder">${esc(tr('b.ladderTag'))}</span>` : ''}`;
   else if ((i.kind === 'unique' || i.kind === 'set') && i.base) extra = ` <span class="muted">${esc(tr('b.base', { b: i.base }))}</span>`;
   return `<span class="gi k-${esc(i.kind)}">${i.icon ? icon(i.icon) : ''}<span class="nm-${esc(i.kind)}">${esc(i.name)}</span>${extra}</span>`;
 }
@@ -179,6 +184,7 @@ async function showGuide(id) {
   const meta = [g.act ? tr('g.act', { n: g.act }) : g.sectionTitle, g.giver ? `${tr('g.giver')}: ${g.giver}` : '', g.where ? `${tr('g.where')}: ${g.where}` : ''].filter(Boolean);
   $('#guideDetail').innerHTML = `<h2 class="n-unique">${esc(g.name)}</h2>`
     + `<p class="meta">${meta.map(esc).join(' · ')}</p>`
+    + (g.online ? `<p class="meta"><span class="ladder">${esc(tr('g.online'))}</span></p>` : '')
     + (g.danger ? `<div class="box warn"><b>${esc(tr('g.danger'))}:</b> ${esc(g.danger)}</div>` : '')
     + `<h3>${esc(tr(g.section === 'bosses' ? 'g.tips' : 'g.how'))}</h3><p>${esc(g.text)}</p>`
     + (g.reward ? `<h3>${esc(tr('g.reward'))}</h3><div class="box">${esc(g.reward)}</div>` : '')
@@ -254,7 +260,7 @@ $('#opacity').addEventListener('input', () => { $('#opacityOut').textContent = `
 $('#settingsForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const r = await window.d2r.saveSettings({
-    hotkey: $('#hotkey').value, corner: $('#corner').value, language: $('#language').value,
+    hotkey: $('#hotkey').value, corner: $('#corner').value, language: $('#language').value, mode: $('#mode').value,
     opacity: Number($('#opacity').value), autoHideSec: Number($('#autoHideSec').value),
   });
   await refreshAll();
@@ -279,3 +285,4 @@ window.d2r.onSearch((q) => { switchTab('library'); $('#q').value = q || ''; runS
 window.d2r.onLanguage(() => refreshAll());
 
 refreshAll();
+$('#mode').addEventListener('change', () => { $('#modeWarn').hidden = $('#mode').value === 'offline'; });

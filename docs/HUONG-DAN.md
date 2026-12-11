@@ -46,6 +46,8 @@ Thanh vàng cạnh mỗi chỉ số cho biết chỉ số đó đạt bao nhiêu
 
 - **Hướng dẫn**: 27 quest của 5 Act (cách làm và phần thưởng, đánh dấu các phần thưởng vĩnh viễn như +skill, +stat, +máu, +kháng), các bí mật và sự kiện (Cow Level, Pandemonium/Uber Tristram, Diablo Clone khi chơi offline, Token of Absolution, Terror Zone, Herald, Worldstone Shard, Colossal Ancients, công thức đục lỗ và nâng rune bằng Cube) và cách đánh 14 boss. Lọc theo nhóm bằng các nút trên cùng hoặc gõ tên vào ô tìm kiếm.
 
+- **Chế độ chơi** (trong Cài đặt): Offline, Online – Ladder hoặc Online – Non-ladder. Ở Non-ladder, runeword đang là ladder-only bị làm mờ, gắn nhãn "chỉ Ladder" và không dùng để chấm điểm đồ. Ở chế độ online, tab Hướng dẫn hiện nội dung riêng cho online (Diablo Clone, Terror Zone, Pandemonium, giá trị trade). Lưu ý: app chỉ chụp màn hình và đọc chữ, nhưng Blizzard không chấp thuận chính thức phần mềm bên thứ ba nào, nên dùng khi chơi online là tự chịu rủi ro về tài khoản.
+
 ## 5. Nạp hình ảnh item (làm một lần)
 
 App không kèm sẵn hình của game (hình thuộc bản quyền Blizzard). App lấy hình từ chính bản game trên máy, và hình chỉ lưu trên máy này.

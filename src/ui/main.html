@@ -81,6 +81,15 @@
           <option value="en">English</option>
         </select>
       </label>
+      <label><span data-i18n="m.mode"></span>
+        <select id="mode">
+          <option value="offline" data-i18n="m.modeOffline"></option>
+          <option value="ladder" data-i18n="m.modeLadder"></option>
+          <option value="nonladder" data-i18n="m.modeNonladder"></option>
+        </select>
+        <small data-i18n="m.modeHelp"></small>
+        <small class="warn" id="modeWarn" data-i18n="m.modeWarn" hidden></small>
+      </label>
       <label><span data-i18n="m.hotkey"></span>
         <input id="hotkey" readonly data-i18n-ph="m.hotkeyPh">
         <small data-i18n="m.hotkeyHelp"></small>

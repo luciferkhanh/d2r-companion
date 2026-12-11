@@ -101,3 +101,6 @@ table.donate td { padding: 4px 12px 4px 0; font-weight: 600; }
 #guideList .act { font: 500 11px 'Oswald', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 10px 14px 4px; cursor: default; border-bottom: 1px solid #1f1913; background: #15110d; }
 #guideDetail .box { border-left: 3px solid var(--gold); background: #1a1510; padding: 10px 14px; border-radius: 4px; margin: 10px 0; }
 #guideDetail .box.warn { border-left-color: #c8553d; }
+
+small.warn { color: #e0a06a; line-height: 1.45; }
+.ladder { font-size: 10.5px; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; }

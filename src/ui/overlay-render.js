@@ -48,9 +48,9 @@
 
   function runewordRows(r) {
     if (!r.runewords || !r.runewords.length) return '';
-    const items = r.runewords.slice(0, 6).map((w) => `<li><span class="tier t-${esc(w.tier)}">${esc(w.tier)}</span>`
+    const items = r.runewords.slice(0, 6).map((w) => `<li${w.blocked ? ' class="blocked"' : ''}><span class="tier t-${esc(w.tier)}">${esc(w.tier)}</span>`
       + `<span class="rw">${esc(w.name)}</span><span class="runes">${esc(w.runes.join(' '))}</span>`
-      + `${w.ladderOnly ? '<span class="ladder">ladder</span>' : ''}</li>`);
+      + `${w.blocked ? `<span class="ladder">${tr('o.ladderOnly')}</span>` : w.ladderOnly ? '<span class="ladder">ladder</span>' : ''}</li>`);
     const more = r.runewords.length > 6 ? `<li class="more">${tr('o.more', { n: r.runewords.length - 6 })}</li>` : '';
     return `<h3>${tr('o.canMake')}</h3><ul class="runewords">${items.join('')}${more}</ul>`;
   }
