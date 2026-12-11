@@ -42,6 +42,14 @@ function ensureModel(langPath, cacheDir) {
   return cacheDir;
 }
 
+/**
+ * The D2R font draws O as a circle with a cross (⊕); Tesseract reads it as ®, ©, Ø or Θ.
+ * Map those back to O, and tidy spacing.
+ */
+function cleanLine(line) {
+  return String(line).replace(/[®©⊕ØøΘθ¤]/g, 'O').replace(/\s+/g, ' ').trim();
+}
+
 async function createOcr({ langPath = path.join(LANG_DIR, '4.0.0'), cacheDir = path.join(os.tmpdir(), 'd2r-dong-hanh-tessdata') } = {}) {
   const cachePath = ensureModel(langPath, cacheDir);
   const worker = await createWorker('eng', 1, { cachePath, cacheMethod: 'readOnly' });
@@ -53,10 +61,10 @@ async function createOcr({ langPath = path.join(LANG_DIR, '4.0.0'), cacheDir = p
     async readLines(img, box) {
       const png = await prepare(img, box);
       const { data } = await worker.recognize(png);
-      return data.text.split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).filter(Boolean);
+      return data.text.split('\n').map(cleanLine).filter(Boolean);
     },
     close: () => worker.terminate(),
   };
 }
 
-module.exports = { createOcr, prepare };
+module.exports = { createOcr, prepare, cleanLine };

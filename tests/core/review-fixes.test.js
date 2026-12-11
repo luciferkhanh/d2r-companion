@@ -67,3 +67,11 @@ describe('review fix 7: hotkey validation', () => {
     expect(sanitize({ hotkey: 'Process' }).hotkey).toBe('F8');
   });
 });
+
+describe('real screenshot fixes', () => {
+  const { cleanLine } = require('../../src/vision/ocr');
+  it('maps the D2R crossed-O glyph back to O', () => {
+    expect(cleanLine('SUPERI®R  JAVELIN')).toBe('SUPERIOR JAVELIN');
+    expect(cleanLine('⊕NE-HAND')).toBe('ONE-HAND');
+  });
+});

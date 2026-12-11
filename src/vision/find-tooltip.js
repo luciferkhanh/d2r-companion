@@ -6,7 +6,9 @@ const REGION_H = 1300;
 // behind the tooltip does not merge with it, looser for tooltips over bright ground
 const DARK_STEPS = [12, 20, 28];
 const BLOCK = 4;          // px per analysis block
-const BLOCK_DARK = 0.55;  // share of dark pixels for a block to count as dark
+const BLOCK_DARK = 0.9;   // share of dark pixels for a block to count as dark (high, so
+                          // thin border/grid lines split the tooltip from inventory cells)
+const MIN_FILL = 0.5;     // dark blocks / bbox: text lines leave holes
 const MAX_DIST = 160;     // tooltip must touch or sit near the cursor (px)
 const MAX_W = 900;        // biggest real tooltip at 1440p is ~650 x 950 px
 const MAX_H = 1150;
@@ -114,17 +116,47 @@ function findTooltip(img, cursor) {
   return best;
 }
 
+/**
+ * D2R draws thin grey separator lines inside a tooltip (stats | "Shift + Left Click…"), which cut
+ * it into stacked dark sections. Stack sections with the same left/right edges back together.
+ */
+function mergeSections(comps) {
+  const tol = 2; // blocks
+  const list = comps.map((c) => ({ ...c }));
+  let merged = true;
+  while (merged) {
+    merged = false;
+    for (let i = 0; i < list.length && !merged; i++) {
+      for (let j = 0; j < list.length && !merged; j++) {
+        if (i === j) continue;
+        const a = list[i]; const b = list[j];
+        const gap = b.y0 - a.y1 - 1;
+        if (gap < 0 || gap > 3) continue;
+        // dense text can cut a section's corner off, so overlap is enough (edges are re-found by refine)
+        const overlap = Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0) + 1;
+        const narrow = Math.min(a.x1 - a.x0, b.x1 - b.x0) + 1;
+        if (overlap < 0.6 * narrow && (Math.abs(a.x0 - b.x0) > tol || Math.abs(a.x1 - b.x1) > tol)) continue;
+        list[i] = { x0: Math.min(a.x0, b.x0), y0: a.y0, x1: Math.max(a.x1, b.x1), y1: b.y1, count: a.count + b.count + gap * (a.x1 - a.x0 + 1) };
+        list.splice(j, 1);
+        merged = true;
+      }
+    }
+  }
+  return list;
+}
+
 function findWith(img, cursor, DARK) {
   const blocks = darkBlocks(img, DARK);
+  const sections = components(blocks).filter((c) => (c.x1 - c.x0 + 1) * BLOCK >= 120 && (c.y1 - c.y0 + 1) * BLOCK >= 12);
   let best = null;
-  for (const c of components(blocks)) {
+  for (const c of mergeSections(sections)) {
     const w = c.x1 - c.x0 + 1;
     const h = c.y1 - c.y0 + 1;
     if (w * BLOCK < 120 || h * BLOCK < 60) continue;
     if (w * BLOCK > MAX_W || h * BLOCK > MAX_H) continue; // a dark scene, not a tooltip
     const edges = (c.x0 === 0) + (c.y0 === 0) + (c.x1 >= blocks.bw - 1) + (c.y1 >= blocks.bh - 1);
     if (edges >= 3) continue;
-    if (c.count / (w * h) < 0.7) continue;
+    if (c.count / (w * h) < MIN_FILL) continue;
     const bx0 = c.x0 * BLOCK; const by0 = c.y0 * BLOCK;
     const bx1 = (c.x1 + 1) * BLOCK - 1; const by1 = (c.y1 + 1) * BLOCK - 1;
     const dx = Math.max(bx0 - cursor.x, 0, cursor.x - bx1);

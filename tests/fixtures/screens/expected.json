@@ -148,5 +148,21 @@
   "name": null,
   "verdict": null,
   "synthetic": true
+ },
+ "real-superior-javelin.png": {
+  "cursor": [
+   1435,
+   740
+  ],
+  "box": [
+   1209,
+   403,
+   460,
+   268
+  ],
+  "quality": "normal",
+  "name": "Javelin",
+  "verdict": "drop",
+  "note": "Anh Khanh chụp 11/12/2026, game Windowed, có tooltip so sánh bên trái"
  }
 }
