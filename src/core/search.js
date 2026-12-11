@@ -39,11 +39,22 @@ function propLines(props, gd) {
   });
 }
 
+const TIER_ORDER = { normal: 0, exceptional: 1, elite: 2 };
+
+/** Bases that can carry a runeword, weakest first (tier, then level requirement, then strength). */
+function basesFor(rw, gd) {
+  return gd.bases
+    .filter((b) => b.kind !== 'misc' && b.maxSockets >= rw.sockets)
+    .filter((b) => rw.itemTypes.some((t) => b.typeChain.includes(t)) && !rw.excludeTypes.some((t) => b.typeChain.includes(t)))
+    .map((b) => ({ code: b.code, name: b.name, tier: b.tier, type: b.type, levelReq: b.levelReq, reqStr: b.reqStr, reqDex: b.reqDex, maxSockets: b.maxSockets }))
+    .sort((a, b) => TIER_ORDER[a.tier] - TIER_ORDER[b.tier] || a.levelReq - b.levelReq || a.reqStr - b.reqStr || a.name.localeCompare(b.name));
+}
+
 /** Everything the library panel shows for one entry, or null. */
 function details(kind, id, gd) {
   if (kind === 'runeword') {
     const r = gd.runewords.find((x) => x.id === id);
-    return r ? { kind, ...r } : null;
+    return r ? { kind, ...r, bases: basesFor(r, gd) } : null;
   }
   if (kind === 'rune') {
     const r = gd.runes.find((x) => x.code === id);
@@ -60,4 +71,4 @@ function details(kind, id, gd) {
   return null;
 }
 
-module.exports = { searchLibrary, details };
+module.exports = { searchLibrary, details, basesFor };

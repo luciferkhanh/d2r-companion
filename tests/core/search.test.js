@@ -38,3 +38,24 @@ describe('details', () => {
     expect(details('unique', 'nope', gd)).toBe(null);
   });
 });
+
+describe('runeword bases', () => {
+  const rw = (name) => details('runeword', gd.runewords.find((r) => r.name === name).id, gd);
+  it('lists the bases that can hold it, weakest first', () => {
+    const b = rw('Spirit').bases.map((x) => x.name);
+    expect(b).toEqual(expect.arrayContaining(['Crystal Sword', 'Monarch', 'Broad Sword']));
+    const tiers = rw('Spirit').bases.map((x) => x.tier);
+    const order = { normal: 0, exceptional: 1, elite: 2 };
+    expect(tiers.every((t, i) => i === 0 || order[tiers[i - 1]] <= order[t])).toBe(true);
+  });
+  it('respects socket count and item type', () => {
+    const insight = rw('Insight').bases.map((x) => x.name);
+    expect(insight).toContain('Thresher');
+    expect(insight).not.toContain('Crystal Sword');
+    expect(rw('Enigma').bases.map((x) => x.name)).toContain('Archon Plate');
+    expect(rw('Spirit').bases.every((x) => x.maxSockets >= 4)).toBe(true);
+  });
+  it('each base carries what the player needs to pick one', () => {
+    expect(rw('Spirit').bases[0]).toEqual(expect.objectContaining({ name: expect.any(String), tier: expect.any(String), levelReq: expect.any(Number), reqStr: expect.any(Number), maxSockets: expect.any(Number) }));
+  });
+});

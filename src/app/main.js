@@ -209,8 +209,7 @@ async function runSmoke(outDir) {
   showResult(result); // same card twice: the window must keep its full height
   mainWin.webContents.send('prefill-search', process.env.D2R_SMOKE_QUERY || 'spirit');
   await new Promise((r) => setTimeout(r, 2500));
-  const sel = await mainWin.webContents.executeJavaScript("document.querySelector('#results li[data-id]') && document.querySelector('#results li[data-id]').click(); 1");
-  void sel;
+  await mainWin.webContents.executeJavaScript("document.querySelector('#results li[data-id]') && document.querySelector('#results li[data-id]').click(); 1");
   await new Promise((r) => setTimeout(r, 800));
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(path.join(outDir, 'overlay.png'), (await overlay.webContents.capturePage()).toPNG());

@@ -8,7 +8,20 @@ const TYPE_VI = {
   pole: 'Polearm', spea: 'Giáo', bow: 'Cung', xbow: 'Nỏ', knif: 'Dao găm', h2h: 'Móng vuốt', orb: 'Orb', jave: 'Lao',
   weap: 'Mọi vũ khí', mele: 'Vũ khí cận chiến', miss: 'Vũ khí tầm xa', blun: 'Vũ khí cùn', abow: 'Cung Amazon', aspe: 'Giáo Amazon',
 };
+const TIER_VI = { normal: 'Normal', exceptional: 'Exceptional', elite: 'Elite' };
+const CLASS_ONLY = { ashd: 'Paladin', head: 'Necromancer', phlm: 'Barbarian', pelt: 'Druid', orb: 'Sorceress', abow: 'Amazon', aspe: 'Amazon', ajav: 'Amazon', h2h: 'Assassin', h2h2: 'Assassin' };
 let kind = '';
+
+function basesTable(bases) {
+  if (!bases.length) return '<p class="empty">Không có phôi nào đủ lỗ cho runeword này.</p>';
+  const groups = ['normal', 'exceptional', 'elite'].map((t) => [t, bases.filter((b) => b.tier === t)]).filter(([, l]) => l.length);
+  return `<h3>Phôi ép được (${bases.length}) – từ kém đến tốt</h3>`
+    + groups.map(([t, list]) => `<h4 class="tier-${t}">${TIER_VI[t]} · ${list.length}</h4>`
+      + '<table class="bases"><thead><tr><th>Phôi</th><th>Lỗ tối đa</th><th>Level</th><th>Str</th><th>Dex</th><th></th></tr></thead><tbody>'
+      + list.map((b) => `<tr><td>${esc(b.name)}</td><td>${b.maxSockets}</td><td>${b.levelReq || '–'}</td><td>${b.reqStr || '–'}</td><td>${b.reqDex || '–'}</td>`
+        + `<td>${CLASS_ONLY[b.type] ? `<span class="chip">Chỉ ${CLASS_ONLY[b.type]}</span>` : ''}</td></tr>`).join('')
+      + '</tbody></table>').join('');
+}
 let timer = null;
 
 function switchTab(tab) {
@@ -32,7 +45,8 @@ async function showDetail(k, id) {
       + `<p class="meta">${d.sockets} lỗ · Yêu cầu level ${d.levelReq}${d.ladderOnly ? ' · chỉ có ở Ladder mùa này (offline vẫn ép được)' : ''}</p>`
       + `<p class="runes">${esc(d.runes.join(' + '))}</p>`
       + `<div class="chips">${types.map((t) => `<span class="chip">${esc(t)}</span>`).join('')}</div>`
-      + '<p class="empty">Đúng thứ tự rune từ trái sang phải, base phải có đúng số lỗ.</p>';
+      + `<p class="empty">Đúng thứ tự rune từ trái sang phải, phôi phải có đúng ${d.sockets} lỗ (đục bằng Larzuk hoặc công thức cube nếu chưa có).</p>`
+      + basesTable(d.bases);
   } else if (k === 'rune') {
     $('#detail').innerHTML = `<h2 class="n-rune">${esc(d.fullName)}</h2><p class="meta">Rune #${d.rank} · Yêu cầu level ${d.levelReq}</p>`
       + `<h3>Dùng trong ${d.usedIn.length} runeword</h3><div class="chips">${d.usedIn.map((n) => `<span class="chip">${esc(n)}</span>`).join('')}</div>`;

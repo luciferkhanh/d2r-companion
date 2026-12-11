@@ -40,3 +40,12 @@ input, select { font: 14px 'Be Vietnam Pro'; padding: 8px 12px; background: var(
 #saveMsg.err { color: var(--drop); }
 
 .hint.bad { color: var(--drop); }
+
+#detail h3 { font: 500 13px 'Oswald', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 18px 0 6px; }
+#detail h4 { font: 500 13px 'Oswald', sans-serif; margin: 12px 0 4px; }
+.tier-normal { color: #d8d8d8; } .tier-exceptional { color: #8fb3ff; } .tier-elite { color: var(--gold); }
+table.bases { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.bases th { text-align: left; font-weight: 600; color: var(--muted); font-size: 11.5px; padding: 4px 8px; border-bottom: 1px solid var(--line); }
+table.bases td { padding: 4px 8px; border-bottom: 1px solid #1f1913; }
+table.bases td:nth-child(n+2):nth-child(-n+5) { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); }
+table.bases tr:hover td { background: #1d1813; }
