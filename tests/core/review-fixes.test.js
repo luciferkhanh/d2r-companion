@@ -75,3 +75,14 @@ describe('real screenshot fixes', () => {
     expect(cleanLine('⊕NE-HAND')).toBe('ONE-HAND');
   });
 });
+
+describe('magic names with OCR slips', () => {
+  it('finds the base inside a misread magic name', () => {
+    const item = parseTooltip(['RUGGED LARGE CHARI OF STRENGTH', 'Keep in Inventory to Gain Bonus', '+3 to Strength'], 'magic');
+    expect(pipe.identify(item).match).toMatchObject({ kind: 'base', name: 'Large Charm', confident: true });
+  });
+  it('still prefers the longest exact base name', () => {
+    const item = parseTooltip(['Jagged Grand Charm of Vita'], 'magic');
+    expect(pipe.identify(item).match.name).toBe('Grand Charm');
+  });
+});

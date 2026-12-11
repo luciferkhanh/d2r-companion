@@ -70,11 +70,21 @@ function createPipeline(gd, rules, ocr, opts = {}) {
         return { match, def, base: baseFor(item.baseLine) };
       }
       case 'magic': {
-        // prefix + base + suffix on one line: the longest base name contained in it
+        // prefix + base + suffix on one line: the longest base name contained in it,
+        // else the best fuzzy match over 1–3 word windows (OCR slips such as "CHARI")
         const line = normalize(item.nameLine);
         const b = basesByLength.find((x) => line.includes(normalize(x.name)));
         if (b) return { match: { kind: 'base', id: b.code, name: b.name, score: 1, confident: true }, def: b };
-        return { match: toMatch('base', { id: null, name: null }), def: null };
+        const words = line.split(' ').filter(Boolean);
+        let best = { id: null, name: null, score: 0, secondScore: 0 };
+        for (let n = 1; n <= 3; n++) {
+          for (let i = 0; i + n <= words.length; i++) {
+            const m = bestMatch(words.slice(i, i + n).join(' '), cand.base);
+            if (m.score > best.score) best = m;
+          }
+        }
+        const match = toMatch('base', best);
+        return { match, def: match.id ? gd.baseByCode(match.id) : null };
       }
       default: {
         const match = toMatch('base', bestMatch(item.baseLine || item.nameLine, cand.base));
@@ -89,10 +99,13 @@ function createPipeline(gd, rules, ocr, opts = {}) {
     const img = crop(screen, region);
     const box = findTooltip(img, { x: cursor.x - region.x, y: cursor.y - region.y });
     if (!box) return { empty: true };
-    const quality = detectQuality(img, box);
     const t1 = Date.now();
-    const lines = await ocr.readLines(img, box);
+    const detailed = ocr.readLinesDetailed ? await ocr.readLinesDetailed(img, box) : (await ocr.readLines(img, box)).map((text) => ({ text, rect: null }));
     const t2 = Date.now();
+    const lines = detailed.map((l) => l.text);
+    // the name's colour is read from the first line OCR trusted; fall back to the box top
+    const nameRect = detailed[0] && detailed[0].rect;
+    const quality = detectQuality(img, nameRect && nameRect.width > 0 ? nameRect : box);
     const item = parseTooltip(lines, quality);
     if (!item.nameLine || !/[a-z]{3}/i.test(item.nameLine)) return { empty: true };
     const stats = item.lines.map((l) => parseStatLine(l, gd.statTemplates)).filter(Boolean);

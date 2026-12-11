@@ -8,6 +8,9 @@ const { createWorker, PSM } = require('tesseract.js');
 
 const LANG_DIR = path.dirname(require.resolve('@tesseract.js-data/eng/package.json'));
 
+const PAD = 20;
+const MIN_LINE_CONF = 30;
+
 /** Black text on white with a margin. At 1440p the tooltip font is already ~25 px tall, so no upscaling. */
 async function prepare(img, box) {
   const w = box.width;
@@ -21,7 +24,7 @@ async function prepare(img, box) {
     }
   }
   return sharp(out, { raw: { width: w, height: h, channels: 1 } })
-    .extend({ top: 20, bottom: 20, left: 20, right: 20, background: { r: 255, g: 255, b: 255 } })
+    .extend({ top: PAD, bottom: PAD, left: PAD, right: PAD, background: { r: 255, g: 255, b: 255 } })
     .png()
     .toBuffer();
 }
@@ -58,10 +61,25 @@ async function createOcr({ langPath = path.join(LANG_DIR, '4.0.0'), cacheDir = p
   const warm = await sharp({ create: { width: 64, height: 32, channels: 3, background: { r: 255, g: 255, b: 255 } } }).png().toBuffer();
   await worker.recognize(warm);
   return {
-    async readLines(img, box) {
+    /**
+     * Lines with their position in the screenshot. Lines Tesseract is not at all sure of
+     * (bits of inventory art caught at the box edge) are dropped.
+     */
+    async readLinesDetailed(img, box) {
       const png = await prepare(img, box);
-      const { data } = await worker.recognize(png);
-      return data.text.split('\n').map(cleanLine).filter(Boolean);
+      const { data } = await worker.recognize(png, {}, { blocks: true, text: true });
+      const raw = (data.blocks || []).flatMap((b) => b.paragraphs.flatMap((p) => p.lines));
+      if (!raw.length) return data.text.split('\n').map(cleanLine).filter(Boolean).map((text) => ({ text, rect: null }));
+      return raw
+        .filter((l) => l.confidence >= MIN_LINE_CONF)
+        .map((l) => ({
+          text: cleanLine(l.text),
+          rect: { x: box.x + l.bbox.x0 - PAD, y: box.y + l.bbox.y0 - PAD, width: l.bbox.x1 - l.bbox.x0, height: l.bbox.y1 - l.bbox.y0 },
+        }))
+        .filter((l) => l.text);
+    },
+    async readLines(img, box) {
+      return (await this.readLinesDetailed(img, box)).map((l) => l.text);
     },
     close: () => worker.terminate(),
   };

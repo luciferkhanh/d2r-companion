@@ -196,5 +196,21 @@
   "name": "Spear",
   "verdict": "drop",
   "note": "Anh Khanh chụp 11/12/2026, cửa hàng Charsi, có dòng Cost, Socketed (2)"
+ },
+ "real-magic-large-charm.png": {
+  "cursor": [
+   2243,
+   879
+  ],
+  "box": [
+   1972,
+   576,
+   582,
+   257
+  ],
+  "quality": "magic",
+  "name": "Large Charm",
+  "verdict": "drop",
+  "note": "Ảnh app tự lưu (Lưu ảnh lần tra vừa rồi) 11/12/2026; tooltip trong suốt, sát mép phải màn hình"
  }
 }

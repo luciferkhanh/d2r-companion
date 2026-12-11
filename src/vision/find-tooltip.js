@@ -8,7 +8,8 @@ const DARK_STEPS = [12, 20, 28];
 const BLOCK = 4;          // px per analysis block
 const BLOCK_DARK = 0.9;   // share of dark pixels for a block to count as dark (high, so
                           // thin border/grid lines split the tooltip from inventory cells)
-const MIN_FILL = 0.5;     // dark blocks / bbox: text lines leave holes
+const MIN_FILL = 0.3;     // dark blocks / bbox: big text lines leave many holes
+const MIN_CLEAN = 0.86;   // share of pixels that are tooltip-black or text-bright (scene/panel art is mid-grey)
 const MAX_DIST = 160;     // tooltip must touch or sit near the cursor (px)
 const MAX_DIST_ABOVE = 340; // …or sit straight above/below it: a 4-cell item puts the cursor far from its tooltip
 const MAX_W = 900;        // biggest real tooltip at 1440p is ~650 x 950 px
@@ -167,7 +168,23 @@ function findWith(img, cursor, DARK) {
     if (dist > (inColumn ? MAX_DIST_ABOVE : MAX_DIST)) continue;
     if (!best || dist < best.dist || (dist === best.dist && c.count > best.c.count)) best = { c, dist, b: { x0: bx0, y0: by0, x1: bx1, y1: by1 } };
   }
-  return best ? refine(img, DARK, best.b) : null;
+  if (!best) return null;
+  const box = refine(img, DARK, best.b);
+  return cleanliness(img, box) >= MIN_CLEAN ? box : null;
+}
+
+/** A real tooltip holds only near-black background and bright text; inventory art or a scene doesn't. */
+function cleanliness(img, b) {
+  let ok = 0;
+  let n = 0;
+  for (let y = b.y; y < b.y + b.height; y += 2) {
+    for (let x = b.x; x < b.x + b.width; x += 2) {
+      const i = (y * img.width + x) * 4;
+      n++;
+      if (luma(img.data, i) < 28 || Math.max(img.data[i], img.data[i + 1], img.data[i + 2]) > 90) ok++;
+    }
+  }
+  return n ? ok / n : 0;
 }
 
 module.exports = { captureRegion, crop, findTooltip, luma };
