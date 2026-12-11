@@ -4,9 +4,9 @@ const { normalize, similarity } = require('./fuzzy');
 function entries(gd, kind) {
   const all = [];
   if (!kind || kind === 'runeword') for (const r of gd.runewords) all.push({ kind: 'runeword', id: r.id, name: r.name, runes: r.runes });
-  if (!kind || kind === 'unique') for (const u of gd.uniques) all.push({ kind: 'unique', id: u.id, name: u.name });
-  if (!kind || kind === 'set') for (const s of gd.sets) all.push({ kind: 'set', id: s.id, name: s.name });
-  if (!kind || kind === 'rune') for (const r of gd.runes) all.push({ kind: 'rune', id: r.code, name: r.fullName });
+  if (!kind || kind === 'unique') for (const u of gd.uniques) all.push({ kind: 'unique', id: u.id, name: u.name, icon: u.baseCode });
+  if (!kind || kind === 'set') for (const s of gd.sets) all.push({ kind: 'set', id: s.id, name: s.name, icon: s.baseCode });
+  if (!kind || kind === 'rune') for (const r of gd.runes) all.push({ kind: 'rune', id: r.code, name: r.fullName, icon: r.code });
   return all;
 }
 
@@ -22,7 +22,7 @@ function searchLibrary(query, gd, kind) {
     if (n.startsWith(q)) score = Math.max(score, 0.97 - n.length / 1000);
     else if (n.includes(q)) score = Math.max(score, 0.9 - n.length / 1000);
     if (rune && e.runes && e.runes.includes(rune.name)) score = Math.max(score, 0.88);
-    return { kind: e.kind, id: e.id, name: e.name, score };
+    return { kind: e.kind, id: e.id, name: e.name, icon: e.icon || null, score };
   });
   return scored.filter((e) => e.score >= 0.6).sort((a, b) => b.score - a.score).slice(0, 60);
 }

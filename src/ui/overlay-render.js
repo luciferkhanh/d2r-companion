@@ -71,8 +71,9 @@
       ? `<button class="search" data-search="${esc(r.item.nameLine)}">Tìm tay</button>` : '';
     return `<div class="card">`
       + `<div class="head"><span class="badge ${cls}">${label}</span>${search}</div>`
+      + `<div class="title">${r.iconCode ? `<img class="icon" src="d2r-icon://icon/${esc(r.iconCode)}.png" alt="">` : ''}<div>`
       + `<p class="name ${qualityClass(r)}">${esc(name)}</p>`
-      + `<p class="sub">${subtitle(r)}</p>`
+      + `<p class="sub">${subtitle(r)}</p></div></div>`
       + `<p class="reason">${esc(r.verdict.reason)}</p>`
       + rangeRows(r)
       + runewordRows(r)

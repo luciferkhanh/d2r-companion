@@ -2,7 +2,11 @@
 // Electron shell: hotkey → screenshot → pipeline → overlay. Never touches the game process.
 const path = require('path');
 const fs = require('fs');
-const { app, BrowserWindow, Tray, Menu, globalShortcut, screen, desktopCapturer, ipcMain, nativeImage, dialog, shell } = require('electron');
+const { app, BrowserWindow, Tray, Menu, globalShortcut, screen, desktopCapturer, ipcMain, nativeImage, dialog, shell, protocol, net } = require('electron');
+const { pathToFileURL } = require('url');
+const { importIcons } = require('../core/icons');
+
+protocol.registerSchemesAsPrivileged([{ scheme: 'd2r-icon', privileges: { standard: true, secure: true, supportFetchAPI: true } }]);
 const { loadGameData } = require('../core/gamedata');
 const { createPipeline } = require('../core/pipeline');
 const { createOcr } = require('../vision/ocr');
@@ -179,6 +183,21 @@ function wireIpc() {
   ipcMain.on('open-search', (_e, q) => { hideOverlay(); createMainWindow(q); });
   ipcMain.handle('library-search', (_e, q, kind) => searchLibrary(q, gd, kind));
   ipcMain.handle('library-details', (_e, kind, id) => details(kind, id, gd));
+  ipcMain.handle('icons-status', () => ({ count: iconCount() }));
+  ipcMain.handle('icons-import', async () => {
+    const pick = await dialog.showOpenDialog(mainWin, {
+      title: 'Chọn thư mục đã giải nén bằng CascView (có data/hd/items/items.json)', properties: ['openDirectory'],
+    });
+    if (pick.canceled || !pick.filePaths[0]) return { canceled: true };
+    try {
+      const r = await importIcons(pick.filePaths[0], iconsDir(), (i, n) => mainWin.webContents.send('icons-progress', i, n));
+      log('icons imported', r);
+      return { ...r, count: iconCount() };
+    } catch (e) {
+      log('icons import failed', e && e.stack ? e.stack : String(e));
+      return { error: e.message };
+    }
+  });
   ipcMain.handle('settings-get', () => ({ ...settings, hotkeyActive: currentHotkey === settings.hotkey }));
   ipcMain.handle('settings-save', (_e, s) => {
     const prev = settings;
@@ -218,6 +237,21 @@ async function runSmoke(outDir) {
   app.quit();
 }
 
+const iconsDir = () => path.join(app.getPath('userData'), 'icons');
+// 1x1 transparent PNG for items without a picture
+const BLANK_PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=', 'base64');
+
+function serveIcons() {
+  protocol.handle('d2r-icon', (req) => {
+    const name = path.basename(new URL(req.url).pathname).replace(/[^a-z0-9.]/gi, '');
+    const file = path.join(iconsDir(), name);
+    if (name.endsWith('.png') && fs.existsSync(file)) return net.fetch(pathToFileURL(file).toString());
+    return new Response(BLANK_PNG, { headers: { 'content-type': 'image/png' } });
+  });
+}
+
+const iconCount = () => { try { return fs.readdirSync(iconsDir()).filter((f) => f.endsWith('.png')).length; } catch { return 0; } };
+
 const settingsFile = () => path.join(app.getPath('userData'), 'settings.json');
 
 if (!app.requestSingleInstanceLock()) {
@@ -227,6 +261,7 @@ if (!app.requestSingleInstanceLock()) {
   app.whenReady().then(async () => {
     log('start', { version: app.getVersion(), displays: screen.getAllDisplays().map((d) => ({ id: d.id, bounds: d.bounds, scale: d.scaleFactor })) });
     settings = settingsStore.loadSettings(settingsFile());
+    serveIcons();
     gd = loadGameData(res('data/build'));
     const rules = require(res('rules/rules.json'));
     ocr = await createOcr(app.isPackaged ? { langPath: res('tessdata') } : {});

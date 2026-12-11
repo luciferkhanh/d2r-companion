@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: d2r-icon:">
   <title>D2R Đồng hành</title>
   <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="main.css">
@@ -57,6 +57,12 @@
       <button type="submit" class="primary">Lưu</button>
       <p id="saveMsg" role="status"></p>
     </form>
+    <section class="icons-box">
+      <h3>Hình ảnh item</h3>
+      <p class="empty">Hình lấy từ chính bản game trên máy anh, chỉ lưu trên máy này. Dùng CascView giải nén thư mục <code>data/hd/global/ui/items</code> và file <code>data/hd/items/items.json</code> vào cùng một thư mục, rồi bấm nút dưới và chọn thư mục đó.</p>
+      <button type="button" id="importIcons" class="primary">Nạp hình từ game</button>
+      <p id="iconsMsg" role="status"></p>
+    </section>
   </main>
 
   <script src="accelerator.js"></script>

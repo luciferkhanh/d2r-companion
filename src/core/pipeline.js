@@ -7,6 +7,7 @@ const { bestMatch, normalize } = require('./fuzzy');
 const { checkRanges } = require('./ranges');
 const { findRunewords } = require('./runewords');
 const { evaluate } = require('./evaluate');
+const { iconCodeFor } = require('./icons');
 
 const CONF_SCORE = 0.85;
 const CONF_GAP = 0.1;
@@ -99,11 +100,13 @@ function createPipeline(gd, rules, ocr) {
     const runewords = match.kind === 'base' && match.confident && def && !['magic', 'rare', 'crafted'].includes(item.quality) && !item.unidentified
       ? findRunewords(def, item.sockets, gd, rules.runewordTiers) : [];
     const verdict = evaluate({ item, match, def, ranges, runewords, stats }, rules);
-    return {
+    const out = {
       item, match, def: def || null, base: base || null, stats, ranges, runewords, verdict,
       box: { x: box.x + region.x, y: box.y + region.y, width: box.width, height: box.height },
       timingsMs: { capture: t1 - t0, ocr: t2 - t1, total: Date.now() - t0 },
     };
+    out.iconCode = match.confident ? iconCodeFor(out) : null;
+    return out;
   }
 
   return { lookup, identify };

@@ -11,5 +11,8 @@ contextBridge.exposeInMainWorld('d2r', {
   details: (kind, id) => ipcRenderer.invoke('library-details', kind, id),
   getSettings: () => ipcRenderer.invoke('settings-get'),
   saveSettings: (s) => ipcRenderer.invoke('settings-save', s),
+  iconsStatus: () => ipcRenderer.invoke('icons-status'),
+  importIcons: () => ipcRenderer.invoke('icons-import'),
+  onIconsProgress: (cb) => ipcRenderer.on('icons-progress', (_e, i, n) => cb(i, n)),
   onSearch: (cb) => ipcRenderer.on('prefill-search', (_e, q) => cb(q)),
 });

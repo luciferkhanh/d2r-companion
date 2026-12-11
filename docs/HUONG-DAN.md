@@ -39,7 +39,18 @@ Thanh vàng cạnh mỗi chỉ số cho biết chỉ số đó đạt bao nhiêu
 - **Thư viện**: gõ tên runeword, unique, set hoặc rune (gõ `ber` sẽ ra các runeword dùng rune Ber). Bấm vào một dòng để xem chi tiết.
 - **Cài đặt**: đổi phím tắt (bấm vào ô rồi nhấn phím muốn dùng), vị trí ô kết quả, độ đậm, thời gian tự ẩn. Bấm **Lưu**. Nếu phím đã bị chương trình khác giữ, app báo lỗi và giữ phím cũ.
 
-## 5. Khi có vấn đề
+## 5. Nạp hình ảnh item (làm một lần)
+
+App không kèm sẵn hình của game (hình thuộc bản quyền Blizzard). App lấy hình từ chính bản game trên máy, và hình chỉ lưu trên máy này.
+
+1. Mở CascView, **Open Storage** → thư mục cài D2R (có file `.build.info`).
+2. Trong cây bên trái mở `data` → `data` → `hd` → `global` → `ui`, chuột phải thư mục **`items`** → **Extract**, chọn một thư mục trống (ví dụ `Desktop\D2R-hinh`).
+3. Mở `data` → `data` → `hd` → `items`, chọn file **`items.json`** → **Extract** vào cùng thư mục đó.
+4. Trong app: tab **Cài đặt** → **Nạp hình từ game** → chọn thư mục `D2R-hinh`. Chờ vài chục giây.
+
+Sau đó hình hiện trong Thư viện (rune, unique, set, các phôi runeword) và trong ô kết quả khi bấm phím tắt.
+
+## 6. Khi có vấn đề
 
 | Hiện tượng | Cách xử lý |
 | --- | --- |
@@ -48,7 +59,7 @@ Thanh vàng cạnh mỗi chỉ số cho biết chỉ số đó đạt bao nhiêu
 | Hay ra “KHÔNG CHẮC” hoặc đọc sai | Chụp màn hình (PrintScreen) lúc bảng đang hiện và gửi lại để chỉnh |
 | SmartScreen chặn | More info → Run anyway |
 
-## 6. Cập nhật dữ liệu game (khi game có patch mới)
+## 7. Cập nhật dữ liệu game (khi game có patch mới)
 
 App đi kèm dữ liệu item dựng từ kho d2data (cập nhật 11/2026, đã có Reign of the Warlock). Khi game có patch, có thể nạp lại dữ liệu từ chính bản game trên máy:
 
@@ -58,7 +69,7 @@ App đi kèm dữ liệu item dựng từ kho d2data (cập nhật 11/2026, đã
 4. Mở `data:data` → `local` → `lng` → `strings`, **Extract**: `item-names.json`, `item-runes.json`, `item-modifiers.json`.
 5. Gửi các file này lại để dựng bản dữ liệu mới (hoặc, nếu có Node.js: chép vào `data/raw/` của mã nguồn rồi chạy `npm run build-data`).
 
-## 7. Cho người phát triển
+## 8. Cho người phát triển
 
 ```bash
 npm install

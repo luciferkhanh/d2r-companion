@@ -11,6 +11,7 @@ const TYPE_VI = {
 const TIER_VI = { normal: 'Normal', exceptional: 'Exceptional', elite: 'Elite' };
 const CLASS_ONLY = { ashd: 'Paladin', head: 'Necromancer', phlm: 'Barbarian', pelt: 'Druid', orb: 'Sorceress', abow: 'Amazon', aspe: 'Amazon', ajav: 'Amazon', h2h: 'Assassin', h2h2: 'Assassin' };
 let kind = '';
+const icon = (code, cls = 'mini') => (code ? `<img class="${cls}" src="d2r-icon://icon/${esc(code)}.png" alt="">` : '');
 
 function basesTable(bases) {
   if (!bases.length) return '<p class="empty">Không có phôi nào đủ lỗ cho runeword này.</p>';
@@ -18,7 +19,7 @@ function basesTable(bases) {
   return `<h3>Phôi ép được (${bases.length}) – từ kém đến tốt</h3>`
     + groups.map(([t, list]) => `<h4 class="tier-${t}">${TIER_VI[t]} · ${list.length}</h4>`
       + '<table class="bases"><thead><tr><th>Phôi</th><th>Lỗ tối đa</th><th>Level</th><th>Str</th><th>Dex</th><th></th></tr></thead><tbody>'
-      + list.map((b) => `<tr><td>${esc(b.name)}</td><td>${b.maxSockets}</td><td>${b.levelReq || '–'}</td><td>${b.reqStr || '–'}</td><td>${b.reqDex || '–'}</td>`
+      + list.map((b) => `<tr><td>${icon(b.code)}${esc(b.name)}</td><td>${b.maxSockets}</td><td>${b.levelReq || '–'}</td><td>${b.reqStr || '–'}</td><td>${b.reqDex || '–'}</td>`
         + `<td>${CLASS_ONLY[b.type] ? `<span class="chip">Chỉ ${CLASS_ONLY[b.type]}</span>` : ''}</td></tr>`).join('')
       + '</tbody></table>').join('');
 }
@@ -32,7 +33,7 @@ function switchTab(tab) {
 async function runSearch() {
   const list = await window.d2r.search($('#q').value, kind || undefined);
   $('#results').innerHTML = list.map((r) => `<li data-kind="${esc(r.kind)}" data-id="${esc(r.id)}">`
-    + `<span class="n-${esc(r.kind)}">${esc(r.name)}</span><span class="k">${KIND_VI[r.kind]}</span></li>`).join('')
+    + `<span class="nm n-${esc(r.kind)}">${icon(r.icon)}${esc(r.name)}</span><span class="k">${KIND_VI[r.kind]}</span></li>`).join('')
     || '<li class="empty">Không tìm thấy.</li>';
 }
 
@@ -48,11 +49,11 @@ async function showDetail(k, id) {
       + `<p class="empty">Đúng thứ tự rune từ trái sang phải, phôi phải có đúng ${d.sockets} lỗ (đục bằng Larzuk hoặc công thức cube nếu chưa có).</p>`
       + basesTable(d.bases);
   } else if (k === 'rune') {
-    $('#detail').innerHTML = `<h2 class="n-rune">${esc(d.fullName)}</h2><p class="meta">Rune #${d.rank} · Yêu cầu level ${d.levelReq}</p>`
+    $('#detail').innerHTML = `<div class="detail-head">${icon(d.code, 'big-icon')}<div><h2 class="n-rune">${esc(d.fullName)}</h2><p class="meta">Rune #${d.rank} · Yêu cầu level ${d.levelReq}</p></div></div>`
       + `<h3>Dùng trong ${d.usedIn.length} runeword</h3><div class="chips">${d.usedIn.map((n) => `<span class="chip">${esc(n)}</span>`).join('')}</div>`;
   } else {
-    $('#detail').innerHTML = `<h2 class="n-${k}">${esc(d.name)}</h2>`
-      + `<p class="meta">${esc(d.baseName)}${d.setName ? ` · Bộ ${esc(d.setName)}` : ''} · Yêu cầu level ${d.levelReq}</p>`
+    $('#detail').innerHTML = `<div class="detail-head">${icon(d.baseCode, 'big-icon')}<div><h2 class="n-${k}">${esc(d.name)}</h2>`
+      + `<p class="meta">${esc(d.baseName)}${d.setName ? ` · Bộ ${esc(d.setName)}` : ''} · Yêu cầu level ${d.levelReq}</p></div></div>`
       + `<ul>${d.lines.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>`;
   }
 }
@@ -99,7 +100,23 @@ $('#settingsForm').addEventListener('submit', async (e) => {
   $('#saveMsg').textContent = r.ok ? 'Đã lưu.' : 'Phím tắt này đang bị chương trình khác dùng – giữ phím cũ.';
   loadSettingsForm();
 });
+async function iconsStatus() {
+  const { count } = await window.d2r.iconsStatus();
+  $('#iconsMsg').className = '';
+  $('#iconsMsg').textContent = count ? `Đã có ${count} hình.` : 'Chưa có hình nào.';
+}
+$('#importIcons').addEventListener('click', async () => {
+  $('#iconsMsg').className = '';
+  $('#iconsMsg').textContent = 'Đang nạp…';
+  const r = await window.d2r.importIcons();
+  if (r.canceled) return iconsStatus();
+  if (r.error) { $('#iconsMsg').className = 'err'; $('#iconsMsg').textContent = r.error; return; }
+  $('#iconsMsg').textContent = `Đã nạp ${r.written} hình (${r.missing} món không có hình trong thư mục). Tổng: ${r.count}.`;
+  runSearch();
+});
+window.d2r.onIconsProgress((i, n) => { $('#iconsMsg').textContent = `Đang nạp… ${i}/${n}`; });
 window.d2r.onSearch((q) => { switchTab('library'); $('#q').value = q || ''; runSearch(); $('#q').focus(); });
 
 loadSettingsForm();
+iconsStatus();
 runSearch();
