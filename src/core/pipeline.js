@@ -96,7 +96,7 @@ function createPipeline(gd, rules, ocr) {
     const stats = item.lines.map((l) => parseStatLine(l, gd.statTemplates)).filter(Boolean);
     const { match, def, base } = identify(item, stats);
     const ranges = (match.kind === 'unique' || match.kind === 'set') && match.confident ? checkRanges(def, stats) : [];
-    const runewords = match.kind === 'base' && def && !['magic', 'rare', 'crafted'].includes(item.quality) && !item.unidentified
+    const runewords = match.kind === 'base' && match.confident && def && !['magic', 'rare', 'crafted'].includes(item.quality) && !item.unidentified
       ? findRunewords(def, item.sockets, gd, rules.runewordTiers) : [];
     const verdict = evaluate({ item, match, def, ranges, runewords, stats }, rules);
     return {

@@ -1,6 +1,6 @@
 {
   "name": "d2r-dong-hanh",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "D2R Đồng hành – tra item khi chơi Diablo II: Resurrected",
   "main": "src/app/main.js",
   "type": "commonjs",

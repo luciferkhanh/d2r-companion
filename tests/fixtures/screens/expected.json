@@ -180,5 +180,21 @@
   "name": "Hand Axe",
   "verdict": "drop",
   "note": "Anh Khanh chụp 11/12/2026, tooltip trong suốt đè lên túi đồ"
+ },
+ "real-vendor-socketed-spear.png": {
+  "cursor": [
+   570,
+   420
+  ],
+  "box": [
+   265,
+   531,
+   620,
+   340
+  ],
+  "quality": "normal",
+  "name": "Spear",
+  "verdict": "drop",
+  "note": "Anh Khanh chụp 11/12/2026, cửa hàng Charsi, có dòng Cost, Socketed (2)"
  }
 }

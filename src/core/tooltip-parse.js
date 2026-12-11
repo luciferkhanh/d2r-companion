@@ -15,13 +15,15 @@ function isRuneLine(line) {
 /** Turn OCR'd tooltip lines into a ParsedItem. `quality` comes from the name colour. */
 function parseTooltip(rawLines, quality) {
   const all = (rawLines || []).map((l) => String(l).trim()).filter(Boolean);
+  // vendor / sell windows put a price line above the name ("Cost: 281", "Sell Value: 1,250")
+  while (all.length && /^(c[oe0@]s[t7]|sell\s*value|repair)\b[^:]*:\s*[\d.,]+/i.test(all[0])) all.shift();
   const item = { quality, nameLine: all[0] || '', baseLine: null, lines: [], ethereal: false, sockets: null, unidentified: false };
   if (!all.length) return item;
 
   for (const l of all) {
     if (/^unidentified$/i.test(l)) item.unidentified = true;
     if (/\bethereal\b/i.test(l)) item.ethereal = true;
-    const s = l.match(/socketed\s*\((\d)\)/i);
+    const s = l.match(/s\w{0,3}ck\w{0,3}ted\s*[(\[{]\s*(\d)\s*[)\]}]/i); // OCR: "SeockeTED (2)"
     if (s) item.sockets = Number(s[1]);
   }
 

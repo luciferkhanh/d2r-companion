@@ -42,3 +42,13 @@ describe('parseTooltip', () => {
     expect(parseTooltip([], 'unknown')).toMatchObject({ nameLine: '', baseLine: null, lines: [] });
   });
 });
+
+describe('parseTooltip on real D2R OCR output', () => {
+  it('skips the vendor price line and reads a misspelled Socketed', () => {
+    const p = parseTooltip(['CesT: 281', 'SPEAR', 'Twe-HAND DamAGe: 3 To 15', 'SeockeTED (2)', 'RiGHT CLICK TO Buy'], 'normal');
+    expect(p).toMatchObject({ nameLine: 'SPEAR', baseLine: 'SPEAR', sockets: 2 });
+  });
+  it('skips the sell value line', () => {
+    expect(parseTooltip(['Sell Value: 1,250', 'Harlequin Crest', 'Shako'], 'unique')).toMatchObject({ nameLine: 'Harlequin Crest', baseLine: 'Shako' });
+  });
+});
