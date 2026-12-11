@@ -211,6 +211,7 @@
   "quality": "magic",
   "name": "Large Charm",
   "verdict": "drop",
-  "note": "Ảnh app tự lưu (Lưu ảnh lần tra vừa rồi) 11/12/2026; tooltip trong suốt, sát mép phải màn hình"
+  "note": "Ảnh app tự lưu (Lưu ảnh lần tra vừa rồi) 11/12/2026; tooltip trong suốt, sát mép phải màn hình",
+  "junkAboveName": true
  }
 }
