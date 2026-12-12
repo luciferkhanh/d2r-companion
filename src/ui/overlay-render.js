@@ -55,6 +55,15 @@
     return `<h3>${tr('o.canMake')}</h3><ul class="runewords">${items.join('')}${more}</ul>`;
   }
 
+  function priceRow(r) {
+    const p = r.price;
+    if (!p) return '';
+    if (p.missing) return `<p class="price muted">${tr('o.price')}: ${tr('o.priceMissing')}</p>`;
+    const meta = [p.mode === 'ladder' ? 'Ladder' : 'Non-ladder', p.updated || ''].filter(Boolean);
+    if (typeof p.roll === 'number') meta.push(tr('o.priceRoll', { n: p.roll }));
+    return `<p class="price">${tr('o.price')}: <b>${esc(r.priceLabel || '')}</b> <span class="pm">${esc(meta.join(' · '))}${p.stale ? ` · <span class="stale">${tr('o.priceStale')}</span>` : ''}</span></p>`;
+  }
+
   function renderOverlay(r, lang = 'vi') {
     L = lang;
     if (!r) return '';
@@ -74,6 +83,7 @@
       + `<p class="name ${qualityClass(r)}">${esc(name)}</p>`
       + `<p class="sub">${subtitle(r)}</p></div></div>`
       + `<p class="reason">${esc(r.verdict.reason)}</p>`
+      + priceRow(r)
       + rangeRows(r)
       + runewordRows(r)
       + (r.timingsMs ? `<p class="foot">${r.timingsMs.total} ms</p>` : '')

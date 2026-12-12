@@ -1,0 +1,29 @@
+{
+  "updated": "2026-12-12",
+  "unit": "Ist",
+  "realm": "PC Softcore",
+  "note": "Bảng khởi điểm, tổng hợp từ tin trade công khai (d2rmarketplace.com theo giao dịch Traderie 4/12/2026; Maxroll; Fextralife). Rune thấp hơn Ist suy ra theo tỉ lệ Maxroll. Chỉ là ước lượng — kiểm tra lại trước khi trade.",
+  "entries": [
+    { "kind": "rune", "name": "Jah",  "nl": { "typ": 9.5 }, "l": { "typ": 40 } },
+    { "kind": "rune", "name": "Ber",  "nl": { "typ": 8.5 }, "l": { "typ": 24 } },
+    { "kind": "rune", "name": "Sur",  "nl": { "typ": 5.5 }, "l": { "typ": 12 } },
+    { "kind": "rune", "name": "Lo",   "nl": { "typ": 5 },   "l": { "typ": 8 } },
+    { "kind": "rune", "name": "Zod",  "nl": { "typ": 3.5 }, "l": { "typ": 16 } },
+    { "kind": "rune", "name": "Ohm",  "nl": { "typ": 3 },   "l": { "typ": 4.5 } },
+    { "kind": "rune", "name": "Cham", "nl": { "typ": 2.5 }, "l": { "typ": 8 } },
+    { "kind": "rune", "name": "Vex",  "nl": { "typ": 2 },   "l": { "typ": 2.5 } },
+    { "kind": "rune", "name": "Gul",  "nl": { "typ": 1.4 }, "l": { "typ": 1.5 } },
+    { "kind": "rune", "name": "Ist",  "nl": { "typ": 1 },   "l": { "typ": 1 } },
+    { "kind": "rune", "name": "Mal",  "nl": { "typ": 0.5 }, "l": { "typ": 0.5 } },
+    { "kind": "rune", "name": "Um",   "nl": { "typ": 0.3 }, "l": { "typ": 0.3 } },
+    { "kind": "rune", "name": "Pul",  "nl": { "typ": 0.17 }, "l": { "typ": 0.17 } },
+    { "kind": "rune", "name": "Lem",  "nl": { "typ": 0.08 }, "l": { "typ": 0.08 } },
+    { "kind": "unique", "name": "Griffon's Eye", "nl": { "typ": 12, "top": 80 }, "l": { "typ": 7, "top": 12 } },
+    { "kind": "unique", "name": "Crown of Ages", "nl": { "typ": 12 } },
+    { "kind": "unique", "name": "Death's Fathom", "nl": { "typ": 4.5, "top": 24 } },
+    { "kind": "unique", "name": "Mara's Kaleidoscope", "nl": { "typ": 2.5 }, "l": { "typ": 3.5 } },
+    { "kind": "unique", "name": "Arachnid Mesh", "nl": { "typ": 1, "top": 3.5 }, "l": { "typ": 2.3, "top": 3 } },
+    { "kind": "unique", "name": "Annihilus", "nl": { "typ": 4.5, "top": 27 }, "l": { "typ": 1 } },
+    { "kind": "unique", "name": "Hellfire Torch", "l": { "typ": 4, "top": 10.5 } }
+  ]
+}

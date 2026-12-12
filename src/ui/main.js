@@ -58,13 +58,90 @@ async function showDetail(k, id) {
       + basesTable(d.bases);
   } else if (k === 'rune') {
     $('#detail').innerHTML = `<div class="detail-head">${icon(d.code, 'big-icon')}<div><h2 class="n-rune">${esc(d.fullName)}</h2><p class="meta">${tr('m.runeMeta', { rank: d.rank, lvl: d.levelReq })}</p></div></div>`
+      + priceLine(d)
       + `<h3>${tr('m.usedIn', { n: d.usedIn.length })}</h3><div class="chips">${d.usedIn.map((n) => `<span class="chip">${esc(n)}</span>`).join('')}</div>`;
   } else {
     $('#detail').innerHTML = `<div class="detail-head">${icon(d.baseCode, 'big-icon')}<div><h2 class="n-${k}">${esc(d.name)}</h2>`
       + `<p class="meta">${esc(d.baseName)}${d.setName ? ` · ${esc(tr('m.set', { name: d.setName }))}` : ''} · ${tr('m.lvl', { lvl: d.levelReq })}</p></div></div>`
+      + priceLine(d)
       + `<ul>${d.lines.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>`;
   }
 }
+
+function priceLine(d) {
+  if (!d.price) return '';
+  if (d.price.missing) return `<p class="meta">${esc(tr('o.price'))}: ${esc(tr('o.priceMissing'))}</p>`;
+  return `<p class="price-line">${esc(tr('o.price'))}: <b>${esc(d.priceLabel)}</b> <span class="meta">${d.price.mode === 'ladder' ? 'Ladder' : 'Non-ladder'} · ${esc(d.price.updated || '')}</span></p>`;
+}
+
+// ---- Trade price editor ----
+let priceData = null;
+const KINDS = ['rune', 'unique', 'set', 'base'];
+const numOrEmpty = (v) => (v === undefined || v === null ? '' : String(v));
+
+function priceRowHtml(e, i) {
+  const v = (m, f) => numOrEmpty(e[m] && e[m][f]);
+  const n = (m, f) => `<input class="pn" type="number" min="0" step="0.01" data-i="${i}" data-f="${m}.${f}" value="${esc(v(m, f))}">`;
+  return `<tr data-i="${i}">`
+    + `<td><select data-i="${i}" data-f="kind">${KINDS.map((k) => `<option value="${k}"${e.kind === k ? ' selected' : ''}>${k}</option>`).join('')}</select></td>`
+    + `<td><input class="pname" data-i="${i}" data-f="name" value="${esc(e.name)}"></td>`
+    + `<td><input type="checkbox" data-i="${i}" data-f="eth"${e.eth ? ' checked' : ''}></td>`
+    + `<td><input class="pn" type="number" min="0" max="6" step="1" data-i="${i}" data-f="sockets" value="${esc(numOrEmpty(e.sockets))}"></td>`
+    + `<td>${n('nl', 'typ')}</td><td>${n('nl', 'top')}</td><td>${n('l', 'typ')}</td><td>${n('l', 'top')}</td>`
+    + `<td><button class="del" data-del="${i}" title="${esc(tr('p.del'))}">×</button></td></tr>`;
+}
+
+function renderPrices(r) {
+  priceData = r.data;
+  $('#pOffline').hidden = r.mode !== 'offline';
+  $('#pMeta').textContent = `${tr('p.updated')}: ${r.data.updated || '—'} · ${r.data.realm} · ${tr(r.source === 'user' ? 'p.srcUser' : 'p.srcBundled')}`;
+  $('#pNote').textContent = r.data.note || '';
+  drawPriceRows();
+}
+
+function drawPriceRows() {
+  const q = $('#pq').value.trim().toLowerCase();
+  $('#priceRows').innerHTML = priceData.entries.map((e, i) => (!q || e.name.toLowerCase().includes(q) ? priceRowHtml(e, i) : '')).join('');
+}
+
+$('#priceRows').addEventListener('input', (e) => {
+  const el = e.target; const i = Number(el.dataset.i); const f = el.dataset.f;
+  if (!f || Number.isNaN(i)) return;
+  const row = priceData.entries[i];
+  if (f === 'kind' || f === 'name') row[f] = el.value;
+  else if (f === 'eth') row.eth = el.checked;
+  else if (f === 'sockets') row.sockets = el.value === '' ? undefined : Number(el.value);
+  else {
+    const [m, k] = f.split('.');
+    row[m] = row[m] || {};
+    row[m][k] = el.value === '' ? undefined : Number(el.value);
+  }
+});
+$('#priceRows').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-del]');
+  if (!b) return;
+  priceData.entries.splice(Number(b.dataset.del), 1);
+  drawPriceRows();
+});
+$('#pq').addEventListener('input', drawPriceRows);
+$('#pAdd').addEventListener('click', () => {
+  $('#pq').value = '';
+  priceData.entries.unshift({ kind: 'unique', name: '' });
+  drawPriceRows();
+  const first = document.querySelector('#priceRows input.pname');
+  if (first) first.focus();
+});
+$('#pSave').addEventListener('click', async () => {
+  const r = await window.d2r.pricesSave(priceData);
+  renderPrices(r);
+  $('#pMsg').textContent = tr('p.saved', { n: r.data.entries.length });
+});
+$('#pReset').addEventListener('click', async () => {
+  if (!confirm(tr('p.resetAsk'))) return;
+  renderPrices(await window.d2r.pricesReset());
+  $('#pMsg').textContent = tr('p.resetDone');
+});
+async function loadPrices() { renderPrices(await window.d2r.pricesGet()); }
 
 async function loadSettingsForm() {
   const s = await window.d2r.getSettings();
@@ -233,6 +310,7 @@ async function refreshAll() {
   await loadBuildList();
   if (lastBuild) showBuild(lastBuild);
   await loadGuideList();
+  await loadPrices();
   if (lastGuide) showGuide(lastGuide);
   loadAbout();
 }

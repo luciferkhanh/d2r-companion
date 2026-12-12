@@ -48,6 +48,9 @@ Thanh vàng cạnh mỗi chỉ số cho biết chỉ số đó đạt bao nhiêu
 
 - **Chế độ chơi** (trong Cài đặt): Offline, Online – Ladder hoặc Online – Non-ladder. Ở Non-ladder, runeword đang là ladder-only bị làm mờ, gắn nhãn "chỉ Ladder" và không dùng để chấm điểm đồ. Ở chế độ online, tab Hướng dẫn hiện nội dung riêng cho online (Diablo Clone, Terror Zone, Pandemonium, giá trị trade). Lưu ý: app chỉ chụp màn hình và đọc chữ, nhưng Blizzard không chấp thuận chính thức phần mềm bên thứ ba nào, nên dùng khi chơi online là tự chịu rủi ro về tài khoản.
 
+- **Giá trade** (chỉ dùng ở chế độ online): ô kết quả hiện thêm dòng "Giá trade", ví dụ "7–12 Ist · Ladder · 2026-12-12". Với unique/set, khoảng giá thu hẹp theo % roll của món đồ. Nếu món đó có giá từ 1 Ist trở lên mà app đang chấm "Bỏ", app đổi thành "Cân nhắc" để bạn giữ lại trade. Khi bảng giá cũ hơn 45 ngày, app ghi thêm "giá đã cũ".
+- **Cập nhật bảng giá**: mở tab **Giá trade**, sửa số trong cột Non-ladder/Ladder (đơn vị Ist; "thường" là giá hay gặp, "đẹp" là giá món roll cao, có thể bỏ trống), bấm **+ Thêm dòng** để thêm món mới (tên gõ đúng như trong game; base thì điền số lỗ và tick Eth nếu cần), rồi bấm **Lưu bảng giá**. Ngày cập nhật tự đổi thành hôm nay. Bảng đã sửa nằm ở `%APPDATA%\D2R Dong hanh\prices.json`, cập nhật app không làm mất. Bấm **Khôi phục bảng gốc** để quay về bảng có sẵn.
+
 ## 5. Nạp hình ảnh item (làm một lần)
 
 App không kèm sẵn hình của game (hình thuộc bản quyền Blizzard). App lấy hình từ chính bản game trên máy, và hình chỉ lưu trên máy này.

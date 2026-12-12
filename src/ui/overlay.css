@@ -37,3 +37,9 @@ ul { list-style: none; margin: 0; padding: 0; }
 
 .runewords li.blocked { opacity: .45; }
 .runewords li.blocked .ladder { color: #e0a06a; border-color: #6b4a2c; }
+
+.price { margin: 6px 0 4px; font-size: 13px; }
+.price b { font-family: 'JetBrains Mono', monospace; color: var(--gold, #c7b377); font-weight: 600; }
+.price .pm { color: var(--muted); font-size: 11.5px; }
+.price.muted { color: var(--muted); }
+.price .stale { color: #e0a06a; }

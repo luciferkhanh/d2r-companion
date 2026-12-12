@@ -40,6 +40,22 @@ let pipeline = null;
 let gd = null;
 let ocr = null;
 let settings = null;
+let prices = null;
+const { sanitizePrices, applyPrice, formatPrice, priceFor } = require('../core/prices');
+const BUNDLED_PRICES = path.join(__dirname, '../data/prices.json');
+const userPricesFile = () => path.join(app.getPath('userData'), 'prices.json');
+function loadPrices() {
+  const fs = require('fs');
+  try {
+    if (fs.existsSync(userPricesFile())) return { data: sanitizePrices(JSON.parse(fs.readFileSync(userPricesFile(), 'utf8'))), source: 'user' };
+  } catch (e) { log('user prices unreadable, using built-in', String(e)); }
+  return { data: sanitizePrices(JSON.parse(fs.readFileSync(BUNDLED_PRICES, 'utf8'))), source: 'bundled' };
+}
+function withPrice(r) {
+  applyPrice(r, prices && prices.data, settings.mode, settings.language);
+  if (r && r.price) r.priceLabel = formatPrice(r.price);
+  return r;
+}
 let busy = false;
 let hideTimer = null;
 
@@ -162,7 +178,7 @@ async function onHotkey() {
     const grabMs = Date.now() - t0;
     log('screen grabbed', { w: img.width, h: img.height, cursor, grabMs });
     lastGrab = { img, cursor };
-    const result = await withTimeout(pipeline.lookup(img, cursor), LOOKUP_TIMEOUT_MS);
+    const result = withPrice(await withTimeout(pipeline.lookup(img, cursor), LOOKUP_TIMEOUT_MS));
     if (result.timingsMs) result.timingsMs.total += grabMs;
     log('lookup', result.empty ? 'empty' : { name: result.match && result.match.name, verdict: result.verdict && result.verdict.verdict, lines: result.item && [result.item.nameLine, result.item.baseLine], ms: result.timingsMs });
     showResult(result);
@@ -212,7 +228,29 @@ function wireIpc() {
   ipcMain.on('overlay-mouse', (_e, on) => overlay.setIgnoreMouseEvents(!on, { forward: true }));
   ipcMain.on('open-search', (_e, q) => { hideOverlay(); createMainWindow(q); });
   ipcMain.handle('library-search', (_e, q, kind) => searchLibrary(q, gd, kind));
-  ipcMain.handle('library-details', (_e, kind, id) => details(kind, id, gd));
+  ipcMain.handle('library-details', (_e, kind, id) => {
+    const d = details(kind, id, gd);
+    if (d && ['rune', 'unique', 'set'].includes(kind)) {
+      const p = priceFor({ match: { kind, name: d.name, confident: true }, item: {}, ranges: [] }, prices && prices.data, settings.mode);
+      if (p) { d.price = p; d.priceLabel = formatPrice(p); }
+    }
+    return d;
+  });
+  ipcMain.handle('prices-get', () => ({ ...prices, mode: settings.mode }));
+  ipcMain.handle('prices-save', (_e, data) => {
+    const fs = require('fs');
+    const clean = sanitizePrices({ ...data, updated: new Date().toISOString().slice(0, 10) });
+    fs.writeFileSync(userPricesFile(), JSON.stringify(clean, null, 2));
+    prices = { data: clean, source: 'user' };
+    log('prices saved', { rows: clean.entries.length });
+    return { ...prices, mode: settings.mode };
+  });
+  ipcMain.handle('prices-reset', () => {
+    const fs = require('fs');
+    try { fs.unlinkSync(userPricesFile()); } catch { /* none */ }
+    prices = loadPrices();
+    return { ...prices, mode: settings.mode };
+  });
   const builds = loadBuilds();
   ipcMain.handle('builds-list', (_e, cls) => ({ classes: builds.classes, patch: builds.patch, list: listBuilds(builds, cls) }));
   ipcMain.handle('build-details', (_e, id) => buildDetails(builds, id, gd));
@@ -268,7 +306,7 @@ async function runSmoke(outDir) {
   const sharp = require('sharp');
   const [file, cx, cy] = (process.env.D2R_SMOKE_SCREEN || '').split(',');
   const { data, info } = await sharp(file).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-  const result = await pipeline.lookup({ data, width: info.width, height: info.height }, { x: Number(cx), y: Number(cy) });
+  const result = withPrice(await pipeline.lookup({ data, width: info.width, height: info.height }, { x: Number(cx), y: Number(cy) }));
   showResult(result);
   await new Promise((r) => setTimeout(r, 700));
   hideOverlay(); // hidden window, then a new lookup: must show again (0.1.1 bug)
@@ -289,6 +327,7 @@ async function runSmoke(outDir) {
   await shot("document.querySelector('#buildDetail').scrollTop = 900; 1", 'builds2.png');
   await shot("document.querySelector('[data-tab=guides]').click(); setTimeout(() => document.querySelector('#guideList li[data-guide=\"uber-trist\"]').click(), 300); 1", 'guides.png');
   await shot("document.querySelector('#guideList li[data-guide=\"dclone\"]').click(); 1", 'guides-mode.png');
+  await shot("document.querySelector('[data-tab=prices]').click(); 1", 'prices.png');
   await shot("document.querySelector('[data-tab=settings]').click(); 1", 'settings.png');
   await shot("document.querySelector('[data-tab=about]').click(); 1", 'about.png');
   console.log('SMOKE', JSON.stringify({ verdict: result.verdict, match: result.match && result.match.name, ms: result.timingsMs }));
@@ -318,6 +357,7 @@ if (!app.requestSingleInstanceLock()) {
   app.whenReady().then(async () => {
     log('start', { version: app.getVersion(), displays: screen.getAllDisplays().map((d) => ({ id: d.id, bounds: d.bounds, scale: d.scaleFactor })) });
     settings = settingsStore.loadSettings(settingsFile());
+    prices = loadPrices();
     serveIcons();
     gd = loadGameData(res('data/build'));
     const rules = require(res('rules/rules.json'));

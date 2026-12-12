@@ -53,3 +53,16 @@ describe('renderOverlay', () => {
     expect(html).not.toContain('<img src=x');
   });
 });
+
+describe('renderOverlay price line', () => {
+  it('shows the price with mode, date and roll', () => {
+    const html = renderOverlay({ ...base, price: { lo: 7, hi: 12, mode: 'ladder', updated: '2026-12-12', roll: 80, stale: false }, priceLabel: '7–12 Ist' }, 'vi');
+    expect(html).toMatch(/Giá trade: <b>7–12 Ist<\/b>/);
+    expect(html).toMatch(/Ladder · 2026-12-12 · roll 80%/);
+  });
+  it('shows missing and stale states, nothing without a price', () => {
+    expect(renderOverlay({ ...base, price: { missing: true } }, 'en')).toMatch(/No price in the table yet/);
+    expect(renderOverlay({ ...base, price: { lo: 1, hi: 1, mode: 'nonladder', updated: '2026-01-01', stale: true }, priceLabel: '≈ 1 Ist' }, 'vi')).toMatch(/giá đã cũ/);
+    expect(renderOverlay(base, 'vi')).not.toMatch(/Giá trade/);
+  });
+});

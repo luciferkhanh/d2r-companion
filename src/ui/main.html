@@ -14,6 +14,7 @@
       <button class="tab active" data-tab="library" data-i18n="m.library">Thư viện</button>
       <button class="tab" data-tab="builds" data-i18n="m.builds">Build</button>
       <button class="tab" data-tab="guides" data-i18n="m.guides">Hướng dẫn</button>
+      <button class="tab" data-tab="prices" data-i18n="p.tab">Giá trade</button>
       <button class="tab" data-tab="settings" data-i18n="m.settings">Cài đặt</button>
       <button class="tab" data-tab="about" data-i18n="m.about">Giới thiệu</button>
     </nav>
@@ -71,6 +72,31 @@
       </table>
       <p class="legal" data-i18n="a.legal"></p>
     </section>
+  </main>
+
+  <main id="prices" class="panel">
+    <p class="intro" data-i18n="p.intro"></p>
+    <p class="warnbox" id="pOffline" data-i18n="p.offline" hidden></p>
+    <p class="meta" id="pMeta"></p>
+    <p class="legal" id="pNote"></p>
+    <div class="ptools">
+      <input id="pq" type="search" data-i18n-ph="p.filter">
+      <button class="ghost" id="pAdd" data-i18n="p.add"></button>
+      <span class="grow"></span>
+      <span class="pmsg" id="pMsg"></span>
+      <button class="ghost" id="pReset" data-i18n="p.reset"></button>
+      <button class="primary" id="pSave" data-i18n="p.save"></button>
+    </div>
+    <div class="ptable-wrap">
+      <table class="ptable">
+        <thead>
+          <tr><th rowspan="2" data-i18n="p.kind"></th><th rowspan="2" data-i18n="p.name"></th><th rowspan="2" data-i18n="p.eth"></th><th rowspan="2" data-i18n="p.sockets"></th>
+              <th colspan="2" data-i18n="p.nl"></th><th colspan="2" data-i18n="p.l"></th><th rowspan="2"></th></tr>
+          <tr><th data-i18n="p.typ"></th><th data-i18n="p.top"></th><th data-i18n="p.typ"></th><th data-i18n="p.top"></th></tr>
+        </thead>
+        <tbody id="priceRows"></tbody>
+      </table>
+    </div>
   </main>
 
   <main id="settings" class="panel">
