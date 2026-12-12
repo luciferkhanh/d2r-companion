@@ -1,29 +1,638 @@
 {
+  "rev": 2,
   "updated": "2026-12-12",
   "unit": "Ist",
   "realm": "PC Softcore",
-  "note": "Bảng khởi điểm, tổng hợp từ tin trade công khai (d2rmarketplace.com theo giao dịch Traderie 4/12/2026; Maxroll; Fextralife). Rune thấp hơn Ist suy ra theo tỉ lệ Maxroll. Chỉ là ước lượng — kiểm tra lại trước khi trade.",
+  "note": "Bảng khởi điểm 12/12/2026. Rune, Griffon's, Crown of Ages, Death's Fathom, Mara's, Arachnid, Annihilus, Torch và các charm/jewel đắt: d2rmarketplace.com (giao dịch Traderie, PC Softcore, 4/12/2026; charm tính theo Jah, đổi sang Ist với 1 Jah ≈ 9.5 Ist). Các unique khác, Tal Rasha, jewel và charm rẻ: Fextralife (không ghi ngày và chế độ, coi là Non-ladder). Base eth: diablo2.io. Rune dưới Ist suy theo tỉ lệ Maxroll. Chỉ là ước lượng — kiểm tra lại trước khi trade.",
   "entries": [
-    { "kind": "rune", "name": "Jah",  "nl": { "typ": 9.5 }, "l": { "typ": 40 } },
-    { "kind": "rune", "name": "Ber",  "nl": { "typ": 8.5 }, "l": { "typ": 24 } },
-    { "kind": "rune", "name": "Sur",  "nl": { "typ": 5.5 }, "l": { "typ": 12 } },
-    { "kind": "rune", "name": "Lo",   "nl": { "typ": 5 },   "l": { "typ": 8 } },
-    { "kind": "rune", "name": "Zod",  "nl": { "typ": 3.5 }, "l": { "typ": 16 } },
-    { "kind": "rune", "name": "Ohm",  "nl": { "typ": 3 },   "l": { "typ": 4.5 } },
-    { "kind": "rune", "name": "Cham", "nl": { "typ": 2.5 }, "l": { "typ": 8 } },
-    { "kind": "rune", "name": "Vex",  "nl": { "typ": 2 },   "l": { "typ": 2.5 } },
-    { "kind": "rune", "name": "Gul",  "nl": { "typ": 1.4 }, "l": { "typ": 1.5 } },
-    { "kind": "rune", "name": "Ist",  "nl": { "typ": 1 },   "l": { "typ": 1 } },
-    { "kind": "rune", "name": "Mal",  "nl": { "typ": 0.5 }, "l": { "typ": 0.5 } },
-    { "kind": "rune", "name": "Um",   "nl": { "typ": 0.3 }, "l": { "typ": 0.3 } },
-    { "kind": "rune", "name": "Pul",  "nl": { "typ": 0.17 }, "l": { "typ": 0.17 } },
-    { "kind": "rune", "name": "Lem",  "nl": { "typ": 0.08 }, "l": { "typ": 0.08 } },
-    { "kind": "unique", "name": "Griffon's Eye", "nl": { "typ": 12, "top": 80 }, "l": { "typ": 7, "top": 12 } },
-    { "kind": "unique", "name": "Crown of Ages", "nl": { "typ": 12 } },
-    { "kind": "unique", "name": "Death's Fathom", "nl": { "typ": 4.5, "top": 24 } },
-    { "kind": "unique", "name": "Mara's Kaleidoscope", "nl": { "typ": 2.5 }, "l": { "typ": 3.5 } },
-    { "kind": "unique", "name": "Arachnid Mesh", "nl": { "typ": 1, "top": 3.5 }, "l": { "typ": 2.3, "top": 3 } },
-    { "kind": "unique", "name": "Annihilus", "nl": { "typ": 4.5, "top": 27 }, "l": { "typ": 1 } },
-    { "kind": "unique", "name": "Hellfire Torch", "l": { "typ": 4, "top": 10.5 } }
+    {
+      "kind": "rune",
+      "name": "Jah",
+      "nl": {
+        "typ": 9.5
+      },
+      "l": {
+        "typ": 40
+      }
+    },
+    {
+      "kind": "rune",
+      "name": "Ber",
+      "nl": {
+        "typ": 8.5
+      },
+      "l": {
+        "typ": 24
+      }
+    },
+    {
+      "kind": "rune",
+      "name": "Sur",
+      "nl": {
+        "typ": 5.5
+      },
+      "l": {
+        "typ": 12
+      }
+    },
+    {
+      "kind": "rune",
+      "name": "Lo",
+      "nl": {
+        "typ": 5
+      },
+      "l": {
+        "typ": 8
+      }
+    },
+    {
+      "kind": "rune",
+      "name": "Zod",
+      "nl": {
+        "typ": 3.5
+      },
+      "l": {
+        "typ": 16
+      }
+    },
+    {
+      "kind": "rune",
+      "name": "Ohm",
+      "nl": {
+        "typ": 3
+      },
+      "l": {
+        "typ": 4.5
+      }
+    },
+    {
+      "kind": "rune",
+      "name": "Cham",
+      "nl": {
+        "typ": 2.5
+      },
+      "l": {
+        "typ": 8
+      }
+    },
+    {
+      "kind": "rune",
+      "name": "Vex",
+      "nl": {
+        "typ": 2
+      },
+      "l": {
+        "typ": 2.5
+      }
+    },
+    {
+      "kind": "rune",
+      "name": "Gul",
+      "nl": {
+        "typ": 1.4
+      },
+      "l": {
+        "typ": 1.5
+      }
+    },
+    {
+      "kind": "rune",
+      "name": "Ist",
+      "nl": {
+        "typ": 1
+      },
+      "l": {
+        "typ": 1
+      }
+    },
+    {
+      "kind": "rune",
+      "name": "Mal",
+      "nl": {
+        "typ": 0.5
+      },
+      "l": {
+        "typ": 0.5
+      }
+    },
+    {
+      "kind": "rune",
+      "name": "Um",
+      "nl": {
+        "typ": 0.3
+      },
+      "l": {
+        "typ": 0.3
+      }
+    },
+    {
+      "kind": "rune",
+      "name": "Pul",
+      "nl": {
+        "typ": 0.17
+      },
+      "l": {
+        "typ": 0.17
+      }
+    },
+    {
+      "kind": "rune",
+      "name": "Lem",
+      "nl": {
+        "typ": 0.08
+      },
+      "l": {
+        "typ": 0.08
+      }
+    },
+    {
+      "kind": "unique",
+      "name": "Griffon's Eye",
+      "nl": {
+        "typ": 12,
+        "top": 80
+      },
+      "l": {
+        "typ": 7,
+        "top": 12
+      }
+    },
+    {
+      "kind": "unique",
+      "name": "Crown of Ages",
+      "nl": {
+        "typ": 12
+      }
+    },
+    {
+      "kind": "unique",
+      "name": "Death's Fathom",
+      "nl": {
+        "typ": 4.5,
+        "top": 24
+      }
+    },
+    {
+      "kind": "unique",
+      "name": "Mara's Kaleidoscope",
+      "nl": {
+        "typ": 2.5,
+        "top": 30
+      },
+      "l": {
+        "typ": 3.5
+      }
+    },
+    {
+      "kind": "unique",
+      "name": "Arachnid Mesh",
+      "nl": {
+        "typ": 1,
+        "top": 3.5
+      },
+      "l": {
+        "typ": 2.3,
+        "top": 3
+      }
+    },
+    {
+      "kind": "unique",
+      "name": "Annihilus",
+      "nl": {
+        "typ": 4.5,
+        "top": 27
+      },
+      "l": {
+        "typ": 1
+      }
+    },
+    {
+      "kind": "unique",
+      "name": "Hellfire Torch",
+      "l": {
+        "typ": 4,
+        "top": 10.5
+      }
+    },
+    {
+      "kind": "unique",
+      "name": "Harlequin Crest",
+      "nl": {
+        "typ": 0.6,
+        "top": 3.5
+      }
+    },
+    {
+      "kind": "unique",
+      "name": "The Stone of Jordan",
+      "nl": {
+        "typ": 12
+      }
+    },
+    {
+      "kind": "unique",
+      "name": "Highlord's Wrath",
+      "nl": {
+        "typ": 0.6
+      }
+    },
+    {
+      "kind": "unique",
+      "name": "The Oculus",
+      "nl": {
+        "typ": 0.25
+      }
+    },
+    {
+      "kind": "unique",
+      "name": "War Traveler",
+      "nl": {
+        "typ": 1,
+        "top": 20
+      }
+    },
+    {
+      "kind": "unique",
+      "name": "Herald of Zakarum",
+      "nl": {
+        "typ": 1.5,
+        "top": 15
+      }
+    },
+    {
+      "kind": "unique",
+      "name": "Vampire Gaze",
+      "nl": {
+        "typ": 0.6
+      }
+    },
+    {
+      "kind": "unique",
+      "name": "Andariel's Visage",
+      "nl": {
+        "typ": 1,
+        "top": 5.5
+      }
+    },
+    {
+      "kind": "unique",
+      "name": "Verdungo's Hearty Cord",
+      "nl": {
+        "typ": 1,
+        "top": 15
+      }
+    },
+    {
+      "kind": "unique",
+      "name": "Nosferatu's Coil",
+      "nl": {
+        "typ": 0.25
+      }
+    },
+    {
+      "kind": "unique",
+      "name": "Dracul's Grasp",
+      "nl": {
+        "typ": 0.6,
+        "top": 20
+      }
+    },
+    {
+      "kind": "unique",
+      "name": "Raven Frost",
+      "nl": {
+        "typ": 0.5,
+        "top": 100
+      }
+    },
+    {
+      "kind": "unique",
+      "name": "Bul-Kathos' Wedding Band",
+      "nl": {
+        "typ": 2.5,
+        "top": 4.5
+      }
+    },
+    {
+      "kind": "unique",
+      "name": "Wisp Projector",
+      "nl": {
+        "typ": 1,
+        "top": 30
+      }
+    },
+    {
+      "kind": "unique",
+      "name": "Windforce",
+      "nl": {
+        "typ": 4.5
+      }
+    },
+    {
+      "kind": "unique",
+      "name": "The Grandfather",
+      "nl": {
+        "typ": 1,
+        "top": 2.5
+      }
+    },
+    {
+      "kind": "unique",
+      "name": "Stormshield",
+      "nl": {
+        "typ": 0.25,
+        "top": 0.75
+      }
+    },
+    {
+      "kind": "unique",
+      "name": "Homunculus",
+      "nl": {
+        "typ": 0.25,
+        "top": 1
+      }
+    },
+    {
+      "kind": "unique",
+      "name": "Shadow Dancer",
+      "nl": {
+        "typ": 3,
+        "top": 10
+      }
+    },
+    {
+      "kind": "unique",
+      "name": "Sandstorm Trek",
+      "nl": {
+        "typ": 1,
+        "top": 3
+      }
+    },
+    {
+      "kind": "unique",
+      "name": "Steelrend",
+      "nl": {
+        "typ": 2,
+        "top": 6
+      }
+    },
+    {
+      "kind": "unique",
+      "name": "Gore Rider",
+      "nl": {
+        "typ": 0.5,
+        "top": 3.5
+      }
+    },
+    {
+      "kind": "unique",
+      "name": "Death's Web",
+      "nl": {
+        "typ": 6
+      }
+    },
+    {
+      "kind": "unique",
+      "name": "Tyrael's Might",
+      "nl": {
+        "typ": 50
+      }
+    },
+    {
+      "kind": "unique",
+      "name": "Templar's Might",
+      "nl": {
+        "typ": 1
+      }
+    },
+    {
+      "kind": "unique",
+      "name": "Titan's Revenge",
+      "eth": true,
+      "nl": {
+        "typ": 10,
+        "top": 60
+      }
+    },
+    {
+      "kind": "set",
+      "name": "Tal Rasha's Guardianship",
+      "nl": {
+        "typ": 0.7
+      }
+    },
+    {
+      "kind": "set",
+      "name": "Tal Rasha's Adjudication",
+      "nl": {
+        "typ": 0.4
+      }
+    },
+    {
+      "kind": "base",
+      "name": "Giant Thresher",
+      "eth": true,
+      "sockets": 4,
+      "nl": {
+        "typ": 1
+      }
+    },
+    {
+      "kind": "base",
+      "name": "Thresher",
+      "eth": true,
+      "sockets": 4,
+      "nl": {
+        "typ": 1
+      }
+    },
+    {
+      "kind": "pattern",
+      "name": "Small Charm 3/20/20",
+      "base": [
+        "Small Charm"
+      ],
+      "conds": [
+        {
+          "text": "maximum damage",
+          "min": 3
+        },
+        {
+          "text": "attack rating",
+          "min": 20
+        },
+        {
+          "text": "to life",
+          "min": 20
+        }
+      ],
+      "nl": {
+        "typ": 380
+      }
+    },
+    {
+      "kind": "pattern",
+      "name": "Small Charm 5 res / 20 life",
+      "base": [
+        "Small Charm"
+      ],
+      "conds": [
+        {
+          "text": "all resistances",
+          "min": 5
+        },
+        {
+          "text": "to life",
+          "min": 20
+        }
+      ],
+      "nl": {
+        "typ": 140
+      }
+    },
+    {
+      "kind": "pattern",
+      "name": "Grand Charm 10/76/45",
+      "base": [
+        "Grand Charm"
+      ],
+      "conds": [
+        {
+          "text": "maximum damage",
+          "min": 10
+        },
+        {
+          "text": "attack rating",
+          "min": 76
+        },
+        {
+          "text": "to life",
+          "min": 45
+        }
+      ],
+      "nl": {
+        "typ": 85
+      }
+    },
+    {
+      "kind": "pattern",
+      "name": "Grand Charm 15 res / 45 life",
+      "base": [
+        "Grand Charm"
+      ],
+      "conds": [
+        {
+          "text": "all resistances",
+          "min": 15
+        },
+        {
+          "text": "to life",
+          "min": 45
+        }
+      ],
+      "nl": {
+        "typ": 15
+      }
+    },
+    {
+      "kind": "pattern",
+      "name": "Grand Charm 15 all res",
+      "base": [
+        "Grand Charm"
+      ],
+      "conds": [
+        {
+          "text": "all resistances",
+          "min": 15
+        }
+      ],
+      "nl": {
+        "typ": 0.3
+      }
+    },
+    {
+      "kind": "pattern",
+      "name": "Grand Charm skiller",
+      "base": [
+        "Grand Charm"
+      ],
+      "conds": [
+        {
+          "re": "to [a-z ,'-]+ skills",
+          "min": 1
+        }
+      ],
+      "nl": {
+        "typ": 0.15
+      }
+    },
+    {
+      "kind": "pattern",
+      "name": "Jewel 40% ED / 15 IAS",
+      "base": [
+        "Jewel"
+      ],
+      "conds": [
+        {
+          "text": "enhanced damage",
+          "min": 40
+        },
+        {
+          "text": "increased attack speed",
+          "min": 15
+        }
+      ],
+      "nl": {
+        "typ": 75
+      }
+    },
+    {
+      "kind": "pattern",
+      "name": "Jewel 30 max damage",
+      "base": [
+        "Jewel"
+      ],
+      "conds": [
+        {
+          "text": "maximum damage",
+          "min": 30
+        }
+      ],
+      "nl": {
+        "typ": 27.5
+      }
+    },
+    {
+      "kind": "pattern",
+      "name": "Jewel 15 all res",
+      "base": [
+        "Jewel"
+      ],
+      "conds": [
+        {
+          "text": "all resistances",
+          "min": 15
+        }
+      ],
+      "nl": {
+        "typ": 0.5
+      }
+    },
+    {
+      "kind": "pattern",
+      "name": "Jewel 40% ED",
+      "base": [
+        "Jewel"
+      ],
+      "conds": [
+        {
+          "text": "enhanced damage",
+          "min": 40
+        }
+      ],
+      "nl": {
+        "typ": 0.4
+      }
+    }
   ]
 }

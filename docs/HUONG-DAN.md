@@ -50,6 +50,8 @@ Thanh vàng cạnh mỗi chỉ số cho biết chỉ số đó đạt bao nhiêu
 
 - **Giá trade** (chỉ dùng ở chế độ online): ô kết quả hiện thêm dòng "Giá trade", ví dụ "7–12 Ist · Ladder · 2026-12-12". Với unique/set, khoảng giá thu hẹp theo % roll của món đồ. Nếu món đó có giá từ 1 Ist trở lên mà app đang chấm "Bỏ", app đổi thành "Cân nhắc" để bạn giữ lại trade. Khi bảng giá cũ hơn 45 ngày, app ghi thêm "giá đã cũ".
 - **Cập nhật bảng giá**: mở tab **Giá trade**, sửa số trong cột Non-ladder/Ladder (đơn vị Ist; "thường" là giá hay gặp, "đẹp" là giá món roll cao, có thể bỏ trống), bấm **+ Thêm dòng** để thêm món mới (tên gõ đúng như trong game; base thì điền số lỗ và tick Eth nếu cần), rồi bấm **Lưu bảng giá**. Ngày cập nhật tự đổi thành hôm nay. Bảng đã sửa nằm ở `%APPDATA%\D2R Dong hanh\prices.json`, cập nhật app không làm mất. Bấm **Khôi phục bảng gốc** để quay về bảng có sẵn.
+- **Charm và jewel** được định giá theo luật (dòng có nhãn CHARM/JEWEL trong tab Giá trade): món magic/rare cùng loại có đủ các dòng chỉ số ở mức ghi thì nhận giá của luật đó, ví dụ Small Charm có +3 Maximum Damage, +20 Attack Rating, +20 Life. Bạn sửa được tên và giá của luật; muốn đổi điều kiện thì nhờ Claude sửa file bảng giá. Charm/jewel không khớp luật nào và các món rare khác thì chưa có giá.
+- Khi cập nhật app mà bảng giá gốc có dòng mới, app tự thêm các dòng đó vào bảng bạn đã sửa và giữ nguyên các dòng bạn đã chỉnh.
 
 ## 5. Nạp hình ảnh item (làm một lần)
 

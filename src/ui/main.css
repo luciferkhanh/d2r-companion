@@ -128,3 +128,6 @@ header { gap: 18px; }
 header > :first-child, .tab, .hint { white-space: nowrap; }
 .tab { padding: 6px 10px; }
 @media (max-width: 1100px) { .hint { display: none; } }
+
+.ptable tr.pattern td.conds { text-align: left; color: var(--muted); font-size: 12px; max-width: 260px; }
+.ptag { font: 500 10.5px 'Oswald', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #8fb3ff; border: 1px solid #34466b; border-radius: 4px; padding: 1px 6px; }

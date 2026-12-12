@@ -41,15 +41,20 @@ let gd = null;
 let ocr = null;
 let settings = null;
 let prices = null;
-const { sanitizePrices, applyPrice, formatPrice, priceFor } = require('../core/prices');
+const { sanitizePrices, mergePrices, applyPrice, formatPrice, priceFor } = require('../core/prices');
 const BUNDLED_PRICES = path.join(__dirname, '../data/prices.json');
 const userPricesFile = () => path.join(app.getPath('userData'), 'prices.json');
 function loadPrices() {
   const fs = require('fs');
+  const bundled = sanitizePrices(JSON.parse(fs.readFileSync(BUNDLED_PRICES, 'utf8')));
   try {
-    if (fs.existsSync(userPricesFile())) return { data: sanitizePrices(JSON.parse(fs.readFileSync(userPricesFile(), 'utf8'))), source: 'user' };
+    if (fs.existsSync(userPricesFile())) {
+      const data = mergePrices(bundled, sanitizePrices(JSON.parse(fs.readFileSync(userPricesFile(), 'utf8'))));
+      if (data.mergedRows) log('prices: added new built-in rows to the user table', { rows: data.mergedRows });
+      return { data, source: 'user' };
+    }
   } catch (e) { log('user prices unreadable, using built-in', String(e)); }
-  return { data: sanitizePrices(JSON.parse(fs.readFileSync(BUNDLED_PRICES, 'utf8'))), source: 'bundled' };
+  return { data: bundled, source: 'bundled' };
 }
 function withPrice(r) {
   applyPrice(r, prices && prices.data, settings.mode, settings.language);
@@ -239,7 +244,8 @@ function wireIpc() {
   ipcMain.handle('prices-get', () => ({ ...prices, mode: settings.mode }));
   ipcMain.handle('prices-save', (_e, data) => {
     const fs = require('fs');
-    const clean = sanitizePrices({ ...data, updated: new Date().toISOString().slice(0, 10) });
+    const bundledRev = sanitizePrices(JSON.parse(fs.readFileSync(BUNDLED_PRICES, 'utf8'))).rev;
+    const clean = sanitizePrices({ ...data, updated: new Date().toISOString().slice(0, 10), basedOnRev: bundledRev });
     fs.writeFileSync(userPricesFile(), JSON.stringify(clean, null, 2));
     prices = { data: clean, source: 'user' };
     log('prices saved', { rows: clean.entries.length });
@@ -328,6 +334,8 @@ async function runSmoke(outDir) {
   await shot("document.querySelector('[data-tab=guides]').click(); setTimeout(() => document.querySelector('#guideList li[data-guide=\"uber-trist\"]').click(), 300); 1", 'guides.png');
   await shot("document.querySelector('#guideList li[data-guide=\"dclone\"]').click(); 1", 'guides-mode.png');
   await shot("document.querySelector('[data-tab=prices]').click(); 1", 'prices.png');
+  await shot("const q = document.querySelector('#pq'); q.value = 'charm'; q.dispatchEvent(new Event('input')); 1", 'prices-charm.png');
+  await shot("const q2 = document.querySelector('#pq'); q2.value = ''; q2.dispatchEvent(new Event('input')); 1", 'prices-clear.png');
   await shot("document.querySelector('[data-tab=settings]').click(); 1", 'settings.png');
   await shot("document.querySelector('[data-tab=about]').click(); 1", 'about.png');
   console.log('SMOKE', JSON.stringify({ verdict: result.verdict, match: result.match && result.match.name, ms: result.timingsMs }));

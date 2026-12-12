@@ -82,6 +82,15 @@ const numOrEmpty = (v) => (v === undefined || v === null ? '' : String(v));
 function priceRowHtml(e, i) {
   const v = (m, f) => numOrEmpty(e[m] && e[m][f]);
   const n = (m, f) => `<input class="pn" type="number" min="0" step="0.01" data-i="${i}" data-f="${m}.${f}" value="${esc(v(m, f))}">`;
+  if (e.kind === 'pattern') {
+    const conds = (e.conds || []).map((c) => `${c.text || c.re} ≥ ${c.min}`).join(' · ');
+    return `<tr data-i="${i}" class="pattern">`
+      + `<td><span class="ptag">${esc(tr('p.pattern'))}</span></td>`
+      + `<td><input class="pname" data-i="${i}" data-f="name" value="${esc(e.name)}"></td>`
+      + `<td colspan="2" class="conds" title="${esc(tr('p.condsHelp'))}">${esc((e.base || []).join(', '))}: ${esc(conds)}</td>`
+      + `<td>${n('nl', 'typ')}</td><td>${n('nl', 'top')}</td><td>${n('l', 'typ')}</td><td>${n('l', 'top')}</td>`
+      + `<td><button class="del" data-del="${i}" title="${esc(tr('p.del'))}">×</button></td></tr>`;
+  }
   return `<tr data-i="${i}">`
     + `<td><select data-i="${i}" data-f="kind">${KINDS.map((k) => `<option value="${k}"${e.kind === k ? ' selected' : ''}>${k}</option>`).join('')}</select></td>`
     + `<td><input class="pname" data-i="${i}" data-f="name" value="${esc(e.name)}"></td>`
@@ -101,7 +110,7 @@ function renderPrices(r) {
 
 function drawPriceRows() {
   const q = $('#pq').value.trim().toLowerCase();
-  $('#priceRows').innerHTML = priceData.entries.map((e, i) => (!q || e.name.toLowerCase().includes(q) ? priceRowHtml(e, i) : '')).join('');
+  $('#priceRows').innerHTML = priceData.entries.map((e, i) => (!q || `${e.name} ${(e.base || []).join(' ')}`.toLowerCase().includes(q) ? priceRowHtml(e, i) : '')).join('');
 }
 
 $('#priceRows').addEventListener('input', (e) => {

@@ -59,7 +59,7 @@
     const p = r.price;
     if (!p) return '';
     if (p.missing) return `<p class="price muted">${tr('o.price')}: ${tr('o.priceMissing')}</p>`;
-    const meta = [p.mode === 'ladder' ? 'Ladder' : 'Non-ladder', p.updated || ''].filter(Boolean);
+    const meta = [p.pattern || '', p.mode === 'ladder' ? 'Ladder' : 'Non-ladder', p.updated || ''].filter(Boolean);
     if (typeof p.roll === 'number') meta.push(tr('o.priceRoll', { n: p.roll }));
     return `<p class="price">${tr('o.price')}: <b>${esc(r.priceLabel || '')}</b> <span class="pm">${esc(meta.join(' · '))}${p.stale ? ` · <span class="stale">${tr('o.priceStale')}</span>` : ''}</span></p>`;
   }
