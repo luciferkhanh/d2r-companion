@@ -1,7 +1,7 @@
 {
   "name": "d2r-dong-hanh",
   "version": "0.6.0",
-  "description": "D2R Đồng hành – tra item khi chơi Diablo II: Resurrected",
+  "description": "D2R Đồng hành – tra item Diablo II: Resurrected không cần Alt-Tab (chỉ chụp màn hình và đọc chữ)",
   "main": "src/app/main.js",
   "type": "commonjs",
   "scripts": {
@@ -11,7 +11,7 @@
     "dist": "electron-builder --win zip --x64",
     "dist:installer": "electron-builder --win nsis --x64 --config.win.target=nsis --config.win.signAndEditExecutable=true"
   },
-  "license": "UNLICENSED",
+  "license": "GPL-3.0-only",
   "devDependencies": {
     "@fontsource/be-vietnam-pro": "^5.3.1",
     "@fontsource/jetbrains-mono": "^5.3.1",
@@ -26,7 +26,7 @@
     "tesseract.js": "^5.1.1"
   },
   "productName": "D2R Dong hanh",
-  "author": "Khanh",
+  "author": "Khanh <Luciferkhanh@gmail.com>",
   "build": {
     "appId": "vn.khanh.d2r-dong-hanh",
     "productName": "D2R Dong hanh",
@@ -38,7 +38,8 @@
       "package.json",
       "!**/*.test.js",
       "!node_modules/@img/*linux*/**",
-      "!node_modules/@img/*darwin*/**"
+      "!node_modules/@img/*darwin*/**",
+      "LICENSE"
     ],
     "extraResources": [
       {
