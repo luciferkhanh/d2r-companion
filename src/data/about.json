@@ -1,4 +1,9 @@
 {
   "email": "Luciferkhanh@gmail.com",
-  "donate": { "bank": "Vietcombank", "account": "0141000746086", "holder": "Nguyễn Ngọc Khánh" }
+  "kofi": "https://ko-fi.com/luciferkhanh",
+  "donate": {
+    "bank": "Vietcombank",
+    "account": "0141000746086",
+    "holder": "Nguyễn Ngọc Khánh"
+  }
 }

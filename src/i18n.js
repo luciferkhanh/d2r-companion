@@ -85,7 +85,7 @@
       'a.supports': 'Hỗ trợ', 'a.sup1': 'Diablo II: Resurrected – Reign of the Warlock, patch 3.4 (Ladder Season 16)', 'a.sup2': 'Offline (single player), Online Ladder và Online Non-ladder – chọn trong Cài đặt', 'a.sup3': 'Windows 10/11, 64-bit',
       'a.sup4': 'Game để ngôn ngữ English, chế độ Windowed hoặc Borderless', 'a.sup5': 'Tối ưu cho màn hình 2560 × 1440', 'a.sup6': 'Giao diện tiếng Việt và English',
       'a.contact': 'Liên hệ & báo lỗi', 'a.contactText': 'Gặp lỗi hoặc có góp ý, gửi email kèm file nhật ký và ảnh "Lưu ảnh lần tra vừa rồi" (menu ở khay hệ thống).',
-      'a.donate': 'Ủng hộ tác giả', 'a.donateText': 'Nếu app có ích, anh/chị có thể ủng hộ để tác giả duy trì và cập nhật:', 'a.bank': 'Ngân hàng', 'a.account': 'Số tài khoản', 'a.holder': 'Chủ tài khoản',
+      'a.donate': 'Ủng hộ tác giả', 'a.donateText': 'Nếu app có ích, anh/chị có thể ủng hộ để tác giả duy trì và cập nhật:', 'a.bank': 'Ngân hàng', 'a.kofi': 'Ủng hộ qua Ko-fi', 'a.kofiNote': 'Thẻ hoặc PayPal, từ mọi quốc gia', 'a.bankVN': 'Chuyển khoản trong nước:', 'a.account': 'Số tài khoản', 'a.holder': 'Chủ tài khoản',
       'a.copy': 'Chép', 'a.copied': 'Đã chép',
       'a.legal': 'App không liên kết với Blizzard Entertainment. Diablo® là thương hiệu của Blizzard Entertainment, Inc. Dữ liệu và hình ảnh item lấy từ bản game trên máy người dùng.',
       // types
@@ -182,7 +182,7 @@
       'a.supports': 'Supports', 'a.sup1': 'Diablo II: Resurrected – Reign of the Warlock, patch 3.4 (Ladder Season 16)', 'a.sup2': 'Offline (single player), Online Ladder and Online Non-ladder – pick in Settings', 'a.sup3': 'Windows 10/11, 64-bit',
       'a.sup4': 'Game language English, Windowed or Borderless mode', 'a.sup5': 'Tuned for 2560 × 1440 screens', 'a.sup6': 'Vietnamese and English interface',
       'a.contact': 'Contact & bug reports', 'a.contactText': 'Found a bug or have feedback? Email the log file and a "Save last lookup image" picture (tray menu).',
-      'a.donate': 'Support the author', 'a.donateText': 'If the app helps you, you can support its upkeep and updates:', 'a.bank': 'Bank', 'a.account': 'Account number', 'a.holder': 'Account holder',
+      'a.donate': 'Support the author', 'a.donateText': 'If the app helps you, you can support its upkeep and updates:', 'a.bank': 'Bank', 'a.kofi': 'Support on Ko-fi', 'a.kofiNote': 'Card or PayPal, from any country', 'a.bankVN': 'Bank transfer (Vietnam):', 'a.account': 'Account number', 'a.holder': 'Account holder',
       'a.copy': 'Copy', 'a.copied': 'Copied',
       'a.legal': 'Not affiliated with Blizzard Entertainment. Diablo® is a trademark of Blizzard Entertainment, Inc. Item data and pictures come from the game installed on the user\'s PC.',
       'ty.tors': 'Body armor', 'ty.helm': 'Helm', 'ty.shld': 'Shield', 'ty.shie': 'Shield', 'ty.pala': 'Paladin shield', 'ty.head': 'Necro head',

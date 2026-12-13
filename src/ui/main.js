@@ -302,6 +302,7 @@ async function loadAbout() {
   $('#dHolder').textContent = appInfo.donate.holder;
 }
 $('#mailLink').addEventListener('click', (e) => { e.preventDefault(); window.d2r.openMail(); });
+$('#kofiLink').addEventListener('click', (e) => { e.preventDefault(); if (appInfo && appInfo.kofi) window.d2r.openLink(appInfo.kofi); });
 document.querySelector('.donate').addEventListener('click', (e) => {
   const b = e.target.closest('[data-copy]');
   if (!b) return;

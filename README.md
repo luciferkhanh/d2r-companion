@@ -42,6 +42,10 @@ Full guide: [docs/USER-GUIDE.md](docs/USER-GUIDE.md).
 - When the app misreads an item: right-click the tray icon → **Save last lookup image**, and send that image with your screen resolution and app version.
 - Price updates: send the item, Ladder/Non-ladder, the price and your source. The table lives in [src/data/prices.json](src/data/prices.json).
 
+## Support the project
+
+D2R Companion is free. If it saves you some Alt-Tabs and you'd like to support updates, you can buy me a coffee on **[Ko-fi](https://ko-fi.com/luciferkhanh)** (card or PayPal, from any country). Thank you!
+
 ## For developers
 
 Requires Node.js 20+.
@@ -78,6 +82,8 @@ Pull requests are welcome. One fixed rule: the app only captures the screen and 
 **Cài đặt:** tải `D2R-Companion-<phiên bản>-win-x64.zip` ở mục **[Releases](../../releases)**, giải nén rồi mở `D2R Companion.exe` (nếu SmartScreen cảnh báo: More info → Run anyway). Trong game chỉnh **Window Mode: Windowed (Borderless)** và ngôn ngữ **English**; khuyên dùng 2560 × 1440. Trong app vào **Settings**, chọn chế độ chơi và ngôn ngữ rồi **Save**. Hướng dẫn đầy đủ: [docs/HUONG-DAN.md](docs/HUONG-DAN.md).
 
 **Lưu ý:** Blizzard không chấp thuận chính thức phần mềm bên thứ ba nào, nên chơi online là tự chịu rủi ro. Đánh giá đồ, build, hướng dẫn và giá trade chỉ để tham khảo. App không kèm hình ảnh của game; muốn có hình item thì tự nạp từ bản game trên máy.
+
+**Ủng hộ:** app miễn phí. Nếu thấy có ích, bạn có thể ủng hộ qua **[Ko-fi](https://ko-fi.com/luciferkhanh)** hoặc chuyển khoản trong nước (thông tin trong tab About của app).
 
 **Báo lỗi, góp ý:** mở [Issue](../../issues) hoặc gửi email Luciferkhanh@gmail.com, kèm ảnh lưu bằng **Save last lookup image** (chuột phải biểu tượng ở khay), độ phân giải màn hình và phiên bản app.
 

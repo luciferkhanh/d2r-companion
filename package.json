@@ -1,6 +1,6 @@
 {
   "name": "d2r-companion",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "D2R Companion – look up Diablo II: Resurrected items without Alt-Tab (screen capture + OCR only)",
   "main": "src/app/main.js",
   "type": "commonjs",

@@ -31,6 +31,7 @@ function log(...parts) {
   try { fs.appendFileSync(logFile(), line); } catch { /* logging must never break the app */ }
 }
 const { migrateUserData } = require('./migrate');
+const { isAllowedLink } = require('./links');
 process.on('uncaughtException', (e) => log('uncaughtException', e && e.stack ? e.stack : String(e)));
 process.on('unhandledRejection', (e) => log('unhandledRejection', e && e.stack ? e.stack : String(e)));
 
@@ -270,7 +271,7 @@ function wireIpc() {
   ipcMain.handle('guide-details', (_e, id) => guideDetails(guides, id, settings.language, settings.mode));
   ipcMain.handle('app-info', () => ({ version: app.getVersion(), ...ABOUT }));
   ipcMain.on('open-mail', () => shell.openExternal(`mailto:${ABOUT.email}?subject=${encodeURIComponent('D2R Companion ' + app.getVersion())}`));
-  ipcMain.on('open-link', (_e, url) => { if (/^https:\/\/(www\.)?icy-veins\.com\//.test(url)) shell.openExternal(url); });
+  ipcMain.on('open-link', (_e, url) => { if (isAllowedLink(url)) shell.openExternal(url); });
   ipcMain.on('copy-text', (_e, text) => clipboard.writeText(String(text).slice(0, 200)));
   ipcMain.handle('icons-status', () => {
     let codes = [];

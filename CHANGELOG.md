@@ -2,6 +2,10 @@
 
 *Tiếng Việt: [xem bên dưới](#nhật-ký-thay-đổi).*
 
+## 0.7.1 – 2026-12-13
+
+- Support the project on Ko-fi: button in the About tab, README section and GitHub "Sponsor" button.
+
 ## 0.7.0 – 2026-12-13
 
 - Renamed to **D2R Companion** (`D2R Companion.exe`, `D2R-Companion-<version>-win-x64.zip`).
@@ -47,6 +51,7 @@
 
 ## Nhật ký thay đổi
 
+- **0.7.1 (13/12/2026):** thêm ủng hộ qua Ko-fi (nút trong tab About, README, nút Sponsor trên GitHub).
 - **0.7.0 (13/12/2026):** đổi tên thành **D2R Companion**; giao diện mặc định tiếng Anh (vẫn chọn được Tiếng Việt); tự chép cài đặt, bảng giá đã sửa và hình item từ bản cũ; README, hướng dẫn và nhật ký bằng tiếng Anh.
 - **0.6.0 (12/12/2026):** bảng giá 61 dòng (thêm khoảng 25 unique, 2 món set Tal Rasha, 2 base eth 4 lỗ); định giá charm/jewel theo tổ hợp chỉ số; bảng giá đã sửa tự nhận dòng mới khi cập nhật.
 - **0.5.0 (12/12/2026):** giá trade ước lượng ở chế độ online; tab Giá trade để tự sửa giá; cảnh báo khi giá cũ hơn 45 ngày.

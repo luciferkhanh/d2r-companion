@@ -131,3 +131,6 @@ header > :first-child, .tab, .hint { white-space: nowrap; }
 
 .ptable tr.pattern td.conds { text-align: left; color: var(--muted); font-size: 12px; max-width: 260px; }
 .ptag { font: 500 10.5px 'Oswald', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #8fb3ff; border: 1px solid #34466b; border-radius: 4px; padding: 1px 6px; }
+
+a.kofi { display: inline-block; background: #72a4f2; color: #0e0c0a; font: 600 14px 'Oswald', sans-serif; letter-spacing: .05em; padding: 8px 16px; border-radius: 6px; text-decoration: none; margin-right: 8px; }
+a.kofi:hover { background: #8db6f5; }
