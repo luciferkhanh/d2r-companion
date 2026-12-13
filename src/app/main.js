@@ -24,12 +24,13 @@ const OVERLAY_W = 460;
 const LOOKUP_TIMEOUT_MS = 6000;
 
 const iconsDir = () => path.join(app.getPath('userData'), 'icons');
-const logFile = () => path.join(app.getPath('userData'), 'nhat-ky.log');
+const logFile = () => path.join(app.getPath('userData'), 'd2r-companion.log');
 /** Plain-text log next to settings.json, so a silent failure can be diagnosed on the user's PC. */
 function log(...parts) {
   const line = `${new Date().toISOString()} ${parts.map((p) => (typeof p === 'string' ? p : JSON.stringify(p))).join(' ')}\n`;
   try { fs.appendFileSync(logFile(), line); } catch { /* logging must never break the app */ }
 }
+const { migrateUserData } = require('./migrate');
 process.on('uncaughtException', (e) => log('uncaughtException', e && e.stack ? e.stack : String(e)));
 process.on('unhandledRejection', (e) => log('unhandledRejection', e && e.stack ? e.stack : String(e)));
 
@@ -93,7 +94,7 @@ function createMainWindow(prefill) {
     return;
   }
   mainWin = new BrowserWindow({
-    width: 980, height: 720, minWidth: 760, minHeight: 520, backgroundColor: '#0e0c0a', title: 'D2R Đồng hành',
+    width: 980, height: 720, minWidth: 760, minHeight: 520, backgroundColor: '#0e0c0a', title: 'D2R Companion',
     icon: res('assets/icon.png'), autoHideMenuBar: true,
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true },
   });
@@ -109,7 +110,7 @@ async function saveLastGrab() {
   if (!lastGrab) return;
   const sharp = require('sharp');
   const { img, cursor } = lastGrab;
-  const dir = path.join(app.getPath('userData'), 'bao-loi');
+  const dir = path.join(app.getPath('userData'), 'bug-reports');
   fs.mkdirSync(dir, { recursive: true });
   const stamp = new Date().toISOString().replace(/[:.]/g, '-');
   const mark = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${img.width}" height="${img.height}"><circle cx="${cursor.x}" cy="${cursor.y}" r="14" fill="none" stroke="#ff00ff" stroke-width="3"/></svg>`);
@@ -268,7 +269,7 @@ function wireIpc() {
   }));
   ipcMain.handle('guide-details', (_e, id) => guideDetails(guides, id, settings.language, settings.mode));
   ipcMain.handle('app-info', () => ({ version: app.getVersion(), ...ABOUT }));
-  ipcMain.on('open-mail', () => shell.openExternal(`mailto:${ABOUT.email}?subject=${encodeURIComponent('D2R Đồng hành ' + app.getVersion())}`));
+  ipcMain.on('open-mail', () => shell.openExternal(`mailto:${ABOUT.email}?subject=${encodeURIComponent('D2R Companion ' + app.getVersion())}`));
   ipcMain.on('open-link', (_e, url) => { if (/^https:\/\/(www\.)?icy-veins\.com\//.test(url)) shell.openExternal(url); });
   ipcMain.on('copy-text', (_e, text) => clipboard.writeText(String(text).slice(0, 200)));
   ipcMain.handle('icons-status', () => {
@@ -363,6 +364,8 @@ if (!app.requestSingleInstanceLock()) {
 } else {
   app.on('second-instance', () => createMainWindow());
   app.whenReady().then(async () => {
+    const moved = migrateUserData(path.join(app.getPath('appData'), 'D2R Dong hanh'), app.getPath('userData'));
+    if (moved.length) log('migrated from D2R Dong hanh', moved);
     log('start', { version: app.getVersion(), displays: screen.getAllDisplays().map((d) => ({ id: d.id, bounds: d.bounds, scale: d.scaleFactor })) });
     settings = settingsStore.loadSettings(settingsFile());
     prices = loadPrices();
@@ -378,7 +381,7 @@ if (!app.requestSingleInstanceLock()) {
     createMainWindow();
     if (!hotkeyOk) {
       dialog.showMessageBox(mainWin, {
-        type: 'warning', title: 'D2R Đồng hành',
+        type: 'warning', title: 'D2R Companion',
         message: L('d.keyTaken', { key: settings.hotkey }),
         detail: L('d.keyTakenDetail'),
       });

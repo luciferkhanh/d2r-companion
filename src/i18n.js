@@ -35,7 +35,7 @@
       'o.sockets': '{n} lỗ', 'o.unid': 'Chưa identify', 'o.fixed': 'cố định',
       'o.canMake': 'Ép được', 'o.more': '+{n} runeword khác',
       // main window
-      'm.brand': 'Đồng hành', 'm.library': 'Thư viện', 'm.settings': 'Cài đặt',
+      'm.brand': 'Companion', 'm.library': 'Thư viện', 'm.settings': 'Cài đặt',
       'm.hint': 'Trỏ vào item trong game rồi bấm',
       'm.hotkeyTaken': 'Phím {key} đang bị chương trình khác giữ – đổi phím trong Cài đặt',
       'm.searchPh': 'Tìm runeword, unique, set, rune… (vd: spirit, ber, harlequin)',
@@ -80,7 +80,7 @@
       'b.slot.weapon': 'Vũ khí', 'b.slot.offhand': 'Tay trái / khiên', 'b.slot.helm': 'Mũ', 'b.slot.armor': 'Giáp', 'b.slot.gloves': 'Găng',
       'b.slot.belt': 'Đai', 'b.slot.boots': 'Giày', 'b.slot.amulet': 'Dây chuyền', 'b.slot.rings': 'Nhẫn', 'b.slot.charms': 'Charm', 'b.slot.swap': 'Vũ khí phụ (swap)',
       'b.base': 'base {b}', 'b.act': 'Act {n}',
-      'a.title': 'D2R Đồng hành', 'a.version': 'Phiên bản {v}',
+      'a.title': 'D2R Companion', 'a.version': 'Phiên bản {v}',
       'a.what': 'App chạy nền, bấm phím tắt khi trỏ vào một món đồ trong Diablo II: Resurrected để biết ngay món đó là gì, chỉ số tốt hay xấu, nên giữ hay bỏ và ép được runeword nào. App chỉ chụp màn hình và đọc chữ, không đọc bộ nhớ game, không chèn gì vào game, không sửa file game.',
       'a.supports': 'Hỗ trợ', 'a.sup1': 'Diablo II: Resurrected – Reign of the Warlock, patch 3.4 (Ladder Season 16)', 'a.sup2': 'Offline (single player), Online Ladder và Online Non-ladder – chọn trong Cài đặt', 'a.sup3': 'Windows 10/11, 64-bit',
       'a.sup4': 'Game để ngôn ngữ English, chế độ Windowed hoặc Borderless', 'a.sup5': 'Tối ưu cho màn hình 2560 × 1440', 'a.sup6': 'Giao diện tiếng Việt và English',
@@ -96,7 +96,7 @@
       'ty.mele': 'Vũ khí cận chiến', 'ty.miss': 'Vũ khí tầm xa', 'ty.blun': 'Vũ khí cùn', 'ty.abow': 'Cung Amazon', 'ty.aspe': 'Giáo Amazon',
       // tray / dialogs
       't.open': 'Mở thư viện', 't.test': 'Thử tra ngay (không cần phím tắt)', 't.log': 'Mở file nhật ký', 't.snap': 'Lưu ảnh lần tra vừa rồi (để gửi báo lỗi)', 't.quit': 'Thoát',
-      't.tip': 'D2R Đồng hành – bấm {key} khi trỏ vào item',
+      't.tip': 'D2R Companion – bấm {key} khi trỏ vào item',
       'd.keyTaken': 'Phím {key} đang bị một chương trình khác giữ.',
       'd.keyTakenDetail': 'Vào tab Cài đặt, chọn phím khác (ví dụ Ctrl+Shift+D) rồi bấm Lưu.',
       'd.pickFolder': 'Chọn thư mục đã giải nén bằng CascView (có data/hd/items/items.json)',

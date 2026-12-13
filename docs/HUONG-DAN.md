@@ -1,4 +1,6 @@
-# D2R Đồng hành – Hướng dẫn
+# D2R Companion – Hướng dẫn sử dụng
+
+*English: [USER-GUIDE.md](USER-GUIDE.md).*
 
 App chạy nền trên Windows. Trong game, trỏ chuột vào một món đồ cho hiện bảng thông tin, rồi bấm **F8**: một ô nhỏ hiện ở góc màn hình cho biết món đó là gì, chỉ số so với mức tối đa, nên **GIỮ / CÂN NHẮC / BỎ**, và ép được runeword nào.
 
@@ -6,10 +8,14 @@ App chỉ chụp màn hình và đọc chữ. Nó không đọc bộ nhớ game,
 
 ## 1. Cài đặt
 
-1. Giải nén file `D2R-Dong-hanh-<phiên bản>-win-x64.zip` vào một thư mục cố định, ví dụ `D:\Apps\D2R Dong hanh\`.
-2. Mở `D2R Dong hanh.exe`. Lần đầu Windows có thể hiện cảnh báo SmartScreen (vì app chưa được ký số): bấm **More info → Run anyway**.
+1. Giải nén file `D2R-Companion-<phiên bản>-win-x64.zip` vào một thư mục cố định, ví dụ `D:\Apps\D2R Companion\`.
+2. Mở `D2R Companion.exe`. Lần đầu Windows có thể hiện cảnh báo SmartScreen (vì app chưa được ký số): bấm **More info → Run anyway**.
 3. Cửa sổ Thư viện hiện ra, và một biểu tượng nhỏ xuất hiện ở khay hệ thống (góc phải thanh taskbar). Đóng cửa sổ thì app vẫn chạy ở khay; muốn tắt hẳn thì chuột phải biểu tượng → **Thoát**.
 4. (Tùy chọn) Tạo shortcut ra Desktop: chuột phải file `.exe` → **Send to → Desktop**.
+
+5. Giao diện mặc định là tiếng Anh. Muốn dùng tiếng Việt: tab **Settings** → **Language** → **Tiếng Việt** → **Save**. Các tên nút trong hướng dẫn này là tên ở giao diện tiếng Việt.
+
+Từ bản 0.7.0 app đổi tên từ "D2R Đồng hành" thành **D2R Companion**. Lần đầu mở bản mới, app tự chép cài đặt, bảng giá đã sửa và hình item từ bản cũ sang.
 
 ## 2. Chỉnh game cho đúng
 
@@ -49,7 +55,7 @@ Thanh vàng cạnh mỗi chỉ số cho biết chỉ số đó đạt bao nhiêu
 - **Chế độ chơi** (trong Cài đặt): Offline, Online – Ladder hoặc Online – Non-ladder. Ở Non-ladder, runeword đang là ladder-only bị làm mờ, gắn nhãn "chỉ Ladder" và không dùng để chấm điểm đồ. Ở chế độ online, tab Hướng dẫn hiện nội dung riêng cho online (Diablo Clone, Terror Zone, Pandemonium, giá trị trade). Lưu ý: app chỉ chụp màn hình và đọc chữ, nhưng Blizzard không chấp thuận chính thức phần mềm bên thứ ba nào, nên dùng khi chơi online là tự chịu rủi ro về tài khoản.
 
 - **Giá trade** (chỉ dùng ở chế độ online): ô kết quả hiện thêm dòng "Giá trade", ví dụ "7–12 Ist · Ladder · 2026-12-12". Với unique/set, khoảng giá thu hẹp theo % roll của món đồ. Nếu món đó có giá từ 1 Ist trở lên mà app đang chấm "Bỏ", app đổi thành "Cân nhắc" để bạn giữ lại trade. Khi bảng giá cũ hơn 45 ngày, app ghi thêm "giá đã cũ".
-- **Cập nhật bảng giá**: mở tab **Giá trade**, sửa số trong cột Non-ladder/Ladder (đơn vị Ist; "thường" là giá hay gặp, "đẹp" là giá món roll cao, có thể bỏ trống), bấm **+ Thêm dòng** để thêm món mới (tên gõ đúng như trong game; base thì điền số lỗ và tick Eth nếu cần), rồi bấm **Lưu bảng giá**. Ngày cập nhật tự đổi thành hôm nay. Bảng đã sửa nằm ở `%APPDATA%\D2R Dong hanh\prices.json`, cập nhật app không làm mất. Bấm **Khôi phục bảng gốc** để quay về bảng có sẵn.
+- **Cập nhật bảng giá**: mở tab **Giá trade**, sửa số trong cột Non-ladder/Ladder (đơn vị Ist; "thường" là giá hay gặp, "đẹp" là giá món roll cao, có thể bỏ trống), bấm **+ Thêm dòng** để thêm món mới (tên gõ đúng như trong game; base thì điền số lỗ và tick Eth nếu cần), rồi bấm **Lưu bảng giá**. Ngày cập nhật tự đổi thành hôm nay. Bảng đã sửa nằm ở `%APPDATA%\D2R Companion\prices.json`, cập nhật app không làm mất. Bấm **Khôi phục bảng gốc** để quay về bảng có sẵn.
 - **Charm và jewel** được định giá theo luật (dòng có nhãn CHARM/JEWEL trong tab Giá trade): món magic/rare cùng loại có đủ các dòng chỉ số ở mức ghi thì nhận giá của luật đó, ví dụ Small Charm có +3 Maximum Damage, +20 Attack Rating, +20 Life. Bạn sửa được tên và giá của luật; muốn đổi điều kiện thì nhờ Claude sửa file bảng giá. Charm/jewel không khớp luật nào và các món rare khác thì chưa có giá.
 - Khi cập nhật app mà bảng giá gốc có dòng mới, app tự thêm các dòng đó vào bảng bạn đã sửa và giữ nguyên các dòng bạn đã chỉnh.
 

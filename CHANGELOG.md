@@ -1,35 +1,56 @@
-# Nhật ký thay đổi
+# Changelog
 
-## 0.6.0 – 12/12/2026
+*Tiếng Việt: [xem bên dưới](#nhật-ký-thay-đổi).*
 
-- Bảng giá trade lên 61 dòng: thêm khoảng 25 unique (Shako, SoJ, War Traveler, Herald of Zakarum, Titan's Revenge eth, Andariel's Visage, Raven Frost, BK Ring, Windforce, Tyrael's Might…), 2 món set Tal Rasha, 2 base eth 4 lỗ.
-- Định giá charm và jewel theo tổ hợp chỉ số (Small Charm 3/20/20, Grand Charm 10/76/45, Jewel 40/15…).
-- Bảng giá bạn đã sửa tự nhận thêm các dòng mới khi cập nhật app.
+## 0.7.0 – 2026-12-13
 
-## 0.5.0 – 12/12/2026
+- Renamed to **D2R Companion** (`D2R Companion.exe`, `D2R-Companion-<version>-win-x64.zip`).
+- English is now the default language; Vietnamese stays available in Settings.
+- Settings, your edited price table and imported pictures are copied over from the old "D2R Dong hanh" folder on first start.
+- English README, user guide and changelog.
 
-- Giá trade ước lượng (chế độ online) trong ô kết quả và Thư viện; unique/set thu hẹp theo % roll.
-- Tab Giá trade để sửa, thêm, xoá giá; cảnh báo khi bảng giá cũ hơn 45 ngày.
+## 0.6.0 – 2026-12-12
 
-## 0.4.0 – 11/12/2026
+- Trade price table grows to 61 rows: about 25 more uniques (Shako, SoJ, War Traveler, Herald of Zakarum, Titan's Revenge eth, Andariel's Visage, Raven Frost, BK Ring, Windforce, Tyrael's Might…), two Tal Rasha set items, two 4-socket ethereal bases.
+- Charms and jewels priced by affix rules (Small Charm 3/20/20, Grand Charm 10/76/45, Jewel 40/15…).
+- Your edited price table receives new built-in rows when you update the app.
 
-- Cài đặt chế độ chơi: Offline, Online – Ladder, Online – Non-ladder.
-- Non-ladder: runeword ladder-only bị làm mờ và không tính điểm.
-- Hướng dẫn có nội dung riêng cho online.
+## 0.5.0 – 2026-12-12
 
-## 0.3.0 – 11/12/2026
+- Estimated trade value (online modes) on the result card and in the Library; uniques/sets narrow by roll %.
+- Trade prices tab to edit, add and delete prices; warning when the table is older than 45 days.
 
-- Tab Hướng dẫn: 27 quest, bí mật và sự kiện, cách đánh 14 boss.
-- Hỗ trợ patch 3.4 (Ladder Season 16).
+## 0.4.0 – 2026-12-11
 
-## 0.2.0 – 11/12/2026
+- Game mode setting: Offline, Online – Ladder, Online – Non-ladder.
+- Non-ladder: ladder-only runewords are dimmed and not used for verdicts.
+- Online-specific guide content.
 
-- Tab Build: 18 build cho 8 class, kể cả Warlock.
-- Tab Giới thiệu: bản hỗ trợ, liên hệ, ủng hộ.
+## 0.3.0 – 2026-12-11
 
-## 0.1.x – 10–11/12/2026
+- Guides tab: 27 quests, secrets and events, tactics for 14 bosses.
+- Patch 3.4 (Ladder Season 16) support.
 
-- Bản đầu: bấm F8 để tra item, ô kết quả GIỮ / CÂN NHẮC / BỎ, chỉ số so với min–max, runeword cho base có lỗ.
-- Thư viện runeword/unique/set/rune kèm bảng phôi cho từng runeword.
-- Hình item nạp từ chính bản game; giao diện tiếng Việt và English.
-- Nhiều bản sửa lỗi đọc tooltip thật: đồ trắng, rare, đồ cửa hàng có lỗ, charm, món cao.
+## 0.2.0 – 2026-12-11
+
+- Builds tab: 18 builds for 8 classes, including Warlock.
+- About tab: supported version, contact, support the project.
+
+## 0.1.x – 2026-12-10/11
+
+- First release: press F8 to look up an item; KEEP / CONSIDER / DROP card, stats vs min–max, runewords for socketed bases.
+- Runeword/unique/set/rune library with the bases each runeword fits.
+- Item pictures imported from your own game install; Vietnamese and English UI.
+- Many fixes for real tooltips: normal, rare, socketed vendor items, charms, tall items.
+
+---
+
+## Nhật ký thay đổi
+
+- **0.7.0 (13/12/2026):** đổi tên thành **D2R Companion**; giao diện mặc định tiếng Anh (vẫn chọn được Tiếng Việt); tự chép cài đặt, bảng giá đã sửa và hình item từ bản cũ; README, hướng dẫn và nhật ký bằng tiếng Anh.
+- **0.6.0 (12/12/2026):** bảng giá 61 dòng (thêm khoảng 25 unique, 2 món set Tal Rasha, 2 base eth 4 lỗ); định giá charm/jewel theo tổ hợp chỉ số; bảng giá đã sửa tự nhận dòng mới khi cập nhật.
+- **0.5.0 (12/12/2026):** giá trade ước lượng ở chế độ online; tab Giá trade để tự sửa giá; cảnh báo khi giá cũ hơn 45 ngày.
+- **0.4.0 (11/12/2026):** cài đặt chế độ chơi Offline / Ladder / Non-ladder; hướng dẫn riêng cho online.
+- **0.3.0 (11/12/2026):** tab Hướng dẫn (quest, bí mật, boss); hỗ trợ patch 3.4.
+- **0.2.0 (11/12/2026):** tab Build (18 build, 8 class) và tab Giới thiệu.
+- **0.1.x (10–11/12/2026):** bản đầu tra item bằng F8, thư viện, hình item, giao diện Việt/English và nhiều bản sửa lỗi đọc tooltip thật.

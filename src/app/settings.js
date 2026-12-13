@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const { isValidAccelerator } = require('../ui/accelerator');
 
-const DEFAULTS = Object.freeze({ hotkey: 'F8', corner: 'top-right', opacity: 0.92, autoHideSec: 8, language: 'vi', mode: 'offline' });
+const DEFAULTS = Object.freeze({ hotkey: 'F8', corner: 'top-right', opacity: 0.92, autoHideSec: 8, language: 'en', mode: 'offline' });
 const MODES = ['offline', 'ladder', 'nonladder'];
 const LANGUAGES = ['vi', 'en'];
 const CORNERS = ['top-right', 'top-left', 'bottom-right', 'bottom-left'];

@@ -8,7 +8,7 @@ const tmp = () => path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'set-')), 'set
 describe('settings', () => {
   it('missing file → defaults', () => {
     expect(loadSettings(tmp())).toEqual(DEFAULTS);
-    expect(DEFAULTS).toEqual({ hotkey: 'F8', corner: 'top-right', opacity: 0.92, autoHideSec: 8, language: 'vi', mode: 'offline' });
+    expect(DEFAULTS).toEqual({ hotkey: 'F8', corner: 'top-right', opacity: 0.92, autoHideSec: 8, language: 'en', mode: 'offline' });
   });
   it('broken file → defaults', () => {
     const f = tmp(); fs.writeFileSync(f, '{oops');
@@ -22,6 +22,6 @@ describe('settings', () => {
   it('invalid values fall back per field', () => {
     const f = tmp();
     const s = saveSettings({ hotkey: '', corner: 'middle', opacity: 7, autoHideSec: -1 }, f);
-    expect(s).toEqual({ hotkey: 'F8', corner: 'top-right', opacity: 1, autoHideSec: 8, language: 'vi', mode: 'offline' });
+    expect(s).toEqual({ hotkey: 'F8', corner: 'top-right', opacity: 1, autoHideSec: 8, language: 'en', mode: 'offline' });
   });
 });

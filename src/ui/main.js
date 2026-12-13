@@ -6,7 +6,7 @@ const rwLadderNote = () => tr(mode === 'offline' ? 'm.rwLadderOff' : mode === 'l
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const TIER_NAME = { normal: 'Normal', exceptional: 'Exceptional', elite: 'Elite' };
 const CLASS_ONLY = { ashd: 'Paladin', head: 'Necromancer', phlm: 'Barbarian', pelt: 'Druid', orb: 'Sorceress', abow: 'Amazon', aspe: 'Amazon', ajav: 'Amazon', h2h: 'Assassin', h2h2: 'Assassin' };
-let lang = 'vi';
+let lang = 'en';
 let kind = '';
 let timer = null;
 let lastDetail = null;

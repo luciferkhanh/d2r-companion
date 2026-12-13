@@ -24,9 +24,9 @@ describe('i18n', () => {
     expect(html).toContain('KEEP');
     expect(html).toContain('4 sockets');
   });
-  it('settings keep a valid language, default Vietnamese', () => {
-    expect(sanitize({}).language).toBe('vi');
-    expect(sanitize({ language: 'en' }).language).toBe('en');
-    expect(sanitize({ language: 'fr' }).language).toBe('vi');
+  it('settings keep a valid language, default English', () => {
+    expect(sanitize({}).language).toBe('en');
+    expect(sanitize({ language: 'vi' }).language).toBe('vi');
+    expect(sanitize({ language: 'fr' }).language).toBe('en');
   });
 });

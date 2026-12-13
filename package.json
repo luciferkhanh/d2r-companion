@@ -1,7 +1,7 @@
 {
-  "name": "d2r-dong-hanh",
-  "version": "0.6.0",
-  "description": "D2R Đồng hành – tra item Diablo II: Resurrected không cần Alt-Tab (chỉ chụp màn hình và đọc chữ)",
+  "name": "d2r-companion",
+  "version": "0.7.0",
+  "description": "D2R Companion – look up Diablo II: Resurrected items without Alt-Tab (screen capture + OCR only)",
   "main": "src/app/main.js",
   "type": "commonjs",
   "scripts": {
@@ -25,11 +25,11 @@
     "sharp": "^0.33.5",
     "tesseract.js": "^5.1.1"
   },
-  "productName": "D2R Dong hanh",
+  "productName": "D2R Companion",
   "author": "Khanh <Luciferkhanh@gmail.com>",
   "build": {
-    "appId": "vn.khanh.d2r-dong-hanh",
-    "productName": "D2R Dong hanh",
+    "appId": "vn.khanh.d2r-companion",
+    "productName": "D2R Companion",
     "directories": {
       "output": "dist"
     },
@@ -77,14 +77,14 @@
       ],
       "icon": "assets/icon.png",
       "signAndEditExecutable": false,
-      "artifactName": "D2R-Dong-hanh-${version}-win-x64.${ext}"
+      "artifactName": "D2R-Companion-${version}-win-x64.${ext}"
     },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
-      "shortcutName": "D2R Đồng hành",
-      "artifactName": "D2R-Dong-hanh-Setup-${version}.${ext}"
+      "shortcutName": "D2R Companion",
+      "artifactName": "D2R-Companion-Setup-${version}.${ext}"
     },
     "extraFiles": [
       {

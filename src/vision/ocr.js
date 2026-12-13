@@ -53,7 +53,7 @@ function cleanLine(line) {
   return String(line).replace(/[®©⊕ØøΘθ¤]/g, 'O').replace(/\s+/g, ' ').trim();
 }
 
-async function createOcr({ langPath = path.join(LANG_DIR, '4.0.0'), cacheDir = path.join(os.tmpdir(), 'd2r-dong-hanh-tessdata') } = {}) {
+async function createOcr({ langPath = path.join(LANG_DIR, '4.0.0'), cacheDir = path.join(os.tmpdir(), 'd2r-companion-tessdata') } = {}) {
   const cachePath = ensureModel(langPath, cacheDir);
   const worker = await createWorker('eng', 1, { cachePath, cacheMethod: 'readOnly' });
   await worker.setParameters({ tessedit_pageseg_mode: PSM.SINGLE_BLOCK, preserve_interword_spaces: '1', user_defined_dpi: '96' });
