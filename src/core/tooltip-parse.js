@@ -17,14 +17,18 @@ function parseTooltip(rawLines, quality) {
   const all = (rawLines || []).map((l) => String(l).trim()).filter(Boolean);
   // vendor / sell windows put a price line above the name ("Cost: 281", "Sell Value: 1,250")
   while (all.length && /^(c[oe0@]s[t7]|sell\s*value|repair)\b[^:]*:\s*[\d.,]+/i.test(all[0])) all.shift();
+  // runes, gems and jewels: the name sits right above "Can be inserted into socketed items"
+  const ins = all.findIndex((l) => /inserted\s+into\s+socketed/i.test(l));
+  if (ins > 1) all.splice(0, ins - 1);
   const item = { quality, nameLine: all[0] || '', baseLine: null, lines: [], ethereal: false, sockets: null, unidentified: false };
   if (!all.length) return item;
 
   for (const l of all) {
     if (/^unidentified$/i.test(l)) item.unidentified = true;
     if (/\bethereal\b/i.test(l)) item.ethereal = true;
-    const s = l.match(/s\w{0,3}ck\w{0,3}ted\s*[(\[{]\s*(\d)\s*[)\]}]/i); // OCR: "SeockeTED (2)"
-    if (s) item.sockets = Number(s[1]);
+    // OCR: "SeockeTED (2)", "ockeTED (I)" — the game font draws 1 like a capital I
+    const s = l.match(/\w{0,4}ck\w{0,3}ted\s*[(\[{]\s*([1-6Il|!])\s*[)\]}]/i);
+    if (s && !/inserted/i.test(l)) item.sockets = /\d/.test(s[1]) ? Number(s[1]) : 1;
   }
 
   let header = 1;

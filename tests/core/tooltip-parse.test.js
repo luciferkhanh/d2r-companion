@@ -52,3 +52,20 @@ describe('parseTooltip on real D2R OCR output', () => {
     expect(parseTooltip(['Sell Value: 1,250', 'Harlequin Crest', 'Shako'], 'unique')).toMatchObject({ nameLine: 'Harlequin Crest', baseLine: 'Shako' });
   });
 });
+
+describe('sockets and name lines from real tooltips', () => {
+  it('reads "Socketed (I)" as one socket, with a clipped first letter too', () => {
+    expect(parseTooltip(['Circlet', 'Defense: 26', 'Socketed (I)'], 'normal').sockets).toBe(1);
+    expect(parseTooltip(['Circlet', 'Defense: 26', 'ockeTED (I)'], 'normal').sockets).toBe(1);
+    expect(parseTooltip(['Scale Mail', 'BCKETED (2)'], 'normal').sockets).toBe(2);
+    expect(parseTooltip(['Crystal Sword', 'Socketed (3)'], 'normal').sockets).toBe(3);
+  });
+  it('a rune or jewel line "Can be inserted into socketed items" is not a socket count', () => {
+    expect(parseTooltip(['Ith Rune', 'Can be inserted into Socketed Items', 'Required Level: 15'], 'normal').sockets).toBeNull();
+  });
+  it('drops junk lines above a rune name', () => {
+    const it = parseTooltip(['rt S| iY Foo', '* co EES TTT Ze', 'ITH RUNE', 'CAN BE INSERTED INTO SOCKETED ITEMS', 'WEAPONS: #9 To Maximum DAMAGE'], 'normal');
+    expect(it.nameLine).toBe('ITH RUNE');
+    expect(it.quality).toBe('rune');
+  });
+});

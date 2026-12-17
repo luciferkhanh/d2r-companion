@@ -50,7 +50,9 @@ function ensureModel(langPath, cacheDir) {
  * Map those back to O, and tidy spacing.
  */
 function cleanLine(line) {
-  return String(line).replace(/[®©⊕ØøΘθ¤]/g, 'O').replace(/\s+/g, ' ').trim();
+  return String(line).replace(/[®©⊕ØøΘθ¤]/g, 'O')
+    .replace(/\[(?=[A-Za-z]{2})/g, 'J') // the game font's J reads as "[": "[EWEL" → "JEWEL"
+    .replace(/\s+/g, ' ').trim();
 }
 
 async function createOcr({ langPath = path.join(LANG_DIR, '4.0.0'), cacheDir = path.join(os.tmpdir(), 'd2r-companion-tessdata') } = {}) {

@@ -46,13 +46,25 @@
     return `<ul class="ranges">${rows.join('')}</ul>`;
   }
 
+  function socketRows(r) {
+    const s = r.sockets;
+    if (!s) return '';
+    const fill = s.filler ? `<p class="sock-note">${tr(`o.fill.${s.filler}`)}</p>` : '';
+    if (s.state === 'fixed') {
+      const none = r.match.kind === 'base' && !(r.runewords || []).length ? `<p class="sock-note">${tr('o.sockNone', { n: s.n })}</p>` : '';
+      return `<h3>${tr('o.sockFixed', { n: s.n })}</h3><p class="sock-note muted">${tr('o.sockFixedNote')}</p>${none}${fill}`;
+    }
+    return `<h3>${tr('o.sockOpen', { max: s.max })}</h3><p class="sock-note muted">${tr('o.sockOpenNote')}</p>`;
+  }
+
   function runewordRows(r) {
     if (!r.runewords || !r.runewords.length) return '';
     const items = r.runewords.slice(0, 6).map((w) => `<li${w.blocked ? ' class="blocked"' : ''}><span class="tier t-${esc(w.tier)}">${esc(w.tier)}</span>`
       + `<span class="rw">${esc(w.name)}</span><span class="runes">${esc(w.runes.join(' '))}</span>`
       + `${w.blocked ? `<span class="ladder">${tr('o.ladderOnly')}</span>` : w.ladderOnly ? '<span class="ladder">ladder</span>' : ''}</li>`);
     const more = r.runewords.length > 6 ? `<li class="more">${tr('o.more', { n: r.runewords.length - 6 })}</li>` : '';
-    return `<h3>${tr('o.canMake')}</h3><ul class="runewords">${items.join('')}${more}</ul>`;
+    const head = r.sockets && r.sockets.state === 'fixed' ? tr('o.sockRw', { n: r.sockets.n }) : tr('o.canMake');
+    return `<h3>${esc(head)}</h3><ul class="runewords">${items.join('')}${more}</ul>`;
   }
 
   function priceRow(r) {
@@ -85,6 +97,7 @@
       + `<p class="reason">${esc(r.verdict.reason)}</p>`
       + priceRow(r)
       + rangeRows(r)
+      + socketRows(r)
       + runewordRows(r)
       + (r.timingsMs ? `<p class="foot">${r.timingsMs.total} ms</p>` : '')
       + `</div>`;

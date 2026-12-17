@@ -1,217 +1,329 @@
 {
- "synthetic-unique-harlequin-crest.png": {
-  "cursor": [
-   1900,
-   900
-  ],
-  "box": [
-   1580,
-   360,
-   640,
-   500
-  ],
-  "quality": "unique",
-  "name": "Harlequin Crest",
-  "verdict": "keep",
-  "synthetic": true
- },
- "synthetic-unique-arachnid-mesh.png": {
-  "cursor": [
-   1700,
-   1200
-  ],
-  "box": [
-   1515,
-   932,
-   370,
-   228
-  ],
-  "quality": "unique",
-  "name": "Arachnid Mesh",
-  "verdict": "keep",
-  "synthetic": true
- },
- "synthetic-set-tal-helm.png": {
-  "cursor": [
-   2450,
-   700
-  ],
-  "box": [
-   2130,
-   500,
-   430,
-   160
-  ],
-  "quality": "set",
-  "name": "Tal Rasha's Horadric Crest",
-  "verdict": "consider",
-  "synthetic": true
- },
- "synthetic-rune-ber.png": {
-  "cursor": [
-   1800,
-   300
-  ],
-  "box": [
-   1518,
-   340,
-   565,
-   126
-  ],
-  "quality": "crafted",
-  "name": "Ber Rune",
-  "verdict": "keep",
-  "synthetic": true
- },
- "synthetic-base-monarch.png": {
-  "cursor": [
-   1650,
-   1000
-  ],
-  "box": [
-   1480,
-   800,
-   340,
-   160
-  ],
-  "quality": "normal",
-  "name": "Monarch",
-  "verdict": "keep",
-  "synthetic": true
- },
- "synthetic-runeword-spirit.png": {
-  "cursor": [
-   2000,
-   1100
-  ],
-  "box": [
-   1860,
-   900,
-   280,
-   160
-  ],
-  "quality": "unique",
-  "name": "Spirit",
-  "verdict": "keep",
-  "synthetic": true
- },
- "synthetic-rare-crown.png": {
-  "cursor": [
-   1600,
-   800
-  ],
-  "box": [
-   1423,
-   566,
-   355,
-   194
-  ],
-  "quality": "rare",
-  "name": "Grand Crown",
-  "verdict": "consider",
-  "synthetic": true
- },
- "synthetic-unid-shako.png": {
-  "cursor": [
-   1750,
-   950
-  ],
-  "box": [
-   1640,
-   784,
-   220,
-   126
-  ],
-  "quality": "unique",
-  "name": "Shako",
-  "verdict": "consider",
-  "synthetic": true
- },
- "synthetic-empty.png": {
-  "cursor": [
-   1280,
-   720
-  ],
-  "box": null,
-  "quality": null,
-  "name": null,
-  "verdict": null,
-  "synthetic": true
- },
- "synthetic-empty-dark.png": {
-  "cursor": [
-   1280,
-   900
-  ],
-  "box": null,
-  "quality": null,
-  "name": null,
-  "verdict": null,
-  "synthetic": true
- },
- "real-superior-javelin.png": {
-  "cursor": [
-   1435,
-   740
-  ],
-  "box": [
-   1209,
-   403,
-   460,
-   268
-  ],
-  "quality": "normal",
-  "name": "Javelin",
-  "verdict": "drop",
-  "note": "Anh Khanh chụp 11/12/2026, game Windowed, có tooltip so sánh bên trái"
- },
- "real-rare-hand-axe.png": {
-  "cursor": [
-   1827,
-   800
-  ],
-  "box": [
-   1496,
-   193,
-   667,
-   517
-  ],
-  "quality": "rare",
-  "name": "Hand Axe",
-  "verdict": "drop",
-  "note": "Anh Khanh chụp 11/12/2026, tooltip trong suốt đè lên túi đồ"
- },
- "real-vendor-socketed-spear.png": {
-  "cursor": [
-   570,
-   420
-  ],
-  "box": [
-   265,
-   531,
-   620,
-   340
-  ],
-  "quality": "normal",
-  "name": "Spear",
-  "verdict": "drop",
-  "note": "Anh Khanh chụp 11/12/2026, cửa hàng Charsi, có dòng Cost, Socketed (2)"
- },
- "real-magic-large-charm.png": {
-  "cursor": [
-   2243,
-   879
-  ],
-  "box": [
-   1972,
-   576,
-   582,
-   257
-  ],
-  "quality": "magic",
-  "name": "Large Charm",
-  "verdict": "drop",
-  "note": "Ảnh app tự lưu (Lưu ảnh lần tra vừa rồi) 11/12/2026; tooltip trong suốt, sát mép phải màn hình",
-  "junkAboveName": true
- }
+  "synthetic-unique-harlequin-crest.png": {
+    "cursor": [
+      1900,
+      900
+    ],
+    "box": [
+      1580,
+      360,
+      640,
+      500
+    ],
+    "quality": "unique",
+    "name": "Harlequin Crest",
+    "verdict": "keep",
+    "synthetic": true
+  },
+  "synthetic-unique-arachnid-mesh.png": {
+    "cursor": [
+      1700,
+      1200
+    ],
+    "box": [
+      1515,
+      932,
+      370,
+      228
+    ],
+    "quality": "unique",
+    "name": "Arachnid Mesh",
+    "verdict": "keep",
+    "synthetic": true
+  },
+  "synthetic-set-tal-helm.png": {
+    "cursor": [
+      2450,
+      700
+    ],
+    "box": [
+      2130,
+      500,
+      430,
+      160
+    ],
+    "quality": "set",
+    "name": "Tal Rasha's Horadric Crest",
+    "verdict": "consider",
+    "synthetic": true
+  },
+  "synthetic-rune-ber.png": {
+    "cursor": [
+      1800,
+      300
+    ],
+    "box": [
+      1518,
+      340,
+      565,
+      126
+    ],
+    "quality": "crafted",
+    "name": "Ber Rune",
+    "verdict": "keep",
+    "synthetic": true
+  },
+  "synthetic-base-monarch.png": {
+    "cursor": [
+      1650,
+      1000
+    ],
+    "box": [
+      1480,
+      800,
+      340,
+      160
+    ],
+    "quality": "normal",
+    "name": "Monarch",
+    "verdict": "keep",
+    "synthetic": true
+  },
+  "synthetic-runeword-spirit.png": {
+    "cursor": [
+      2000,
+      1100
+    ],
+    "box": [
+      1860,
+      900,
+      280,
+      160
+    ],
+    "quality": "unique",
+    "name": "Spirit",
+    "verdict": "keep",
+    "synthetic": true
+  },
+  "synthetic-rare-crown.png": {
+    "cursor": [
+      1600,
+      800
+    ],
+    "box": [
+      1423,
+      566,
+      355,
+      194
+    ],
+    "quality": "rare",
+    "name": "Grand Crown",
+    "verdict": "consider",
+    "synthetic": true
+  },
+  "synthetic-unid-shako.png": {
+    "cursor": [
+      1750,
+      950
+    ],
+    "box": [
+      1640,
+      784,
+      220,
+      126
+    ],
+    "quality": "unique",
+    "name": "Shako",
+    "verdict": "consider",
+    "synthetic": true
+  },
+  "synthetic-empty.png": {
+    "cursor": [
+      1280,
+      720
+    ],
+    "box": null,
+    "quality": null,
+    "name": null,
+    "verdict": null,
+    "synthetic": true
+  },
+  "synthetic-empty-dark.png": {
+    "cursor": [
+      1280,
+      900
+    ],
+    "box": null,
+    "quality": null,
+    "name": null,
+    "verdict": null,
+    "synthetic": true
+  },
+  "real-superior-javelin.png": {
+    "cursor": [
+      1435,
+      740
+    ],
+    "box": [
+      1209,
+      403,
+      460,
+      268
+    ],
+    "quality": "normal",
+    "name": "Javelin",
+    "verdict": "drop",
+    "note": "Anh Khanh chụp 11/12/2026, game Windowed, có tooltip so sánh bên trái"
+  },
+  "real-rare-hand-axe.png": {
+    "cursor": [
+      1827,
+      800
+    ],
+    "box": [
+      1496,
+      193,
+      667,
+      517
+    ],
+    "quality": "rare",
+    "name": "Hand Axe",
+    "verdict": "drop",
+    "note": "Anh Khanh chụp 11/12/2026, tooltip trong suốt đè lên túi đồ"
+  },
+  "real-vendor-socketed-spear.png": {
+    "cursor": [
+      570,
+      420
+    ],
+    "box": [
+      265,
+      531,
+      620,
+      340
+    ],
+    "quality": "normal",
+    "name": "Spear",
+    "verdict": "drop",
+    "note": "Anh Khanh chụp 11/12/2026, cửa hàng Charsi, có dòng Cost, Socketed (2)"
+  },
+  "real-magic-large-charm.png": {
+    "cursor": [
+      2243,
+      879
+    ],
+    "box": [
+      1972,
+      597,
+      582,
+      237
+    ],
+    "quality": "magic",
+    "name": "Large Charm",
+    "verdict": "drop",
+    "note": "Ảnh app tự lưu (Lưu ảnh lần tra vừa rồi) 11/12/2026; tooltip trong suốt, sát mép phải màn hình; khung đo lại theo viền xám (68,68,68) của tooltip 17/12/2026",
+    "junkAboveName": true
+  },
+  "real-ith-rune-junk-above.png": {
+    "cursor": [
+      550,
+      858
+    ],
+    "box": [
+      177,
+      457,
+      755,
+      377
+    ],
+    "name": "Ith Rune",
+    "verdict": "consider",
+    "note": "Ảnh app tự lưu do Khanh gửi 17/12/2026, cắt quanh con trỏ; vòng tròn tím là chỗ con trỏ",
+    "quality": "crafted"
+  },
+  "real-magic-jewel.png": {
+    "cursor": [
+      550,
+      910
+    ],
+    "box": [
+      234,
+      643,
+      643,
+      237
+    ],
+    "quality": "magic",
+    "name": "Jewel",
+    "verdict": "drop",
+    "note": "Ảnh app tự lưu do Khanh gửi 17/12/2026, cắt quanh con trỏ; vòng tròn tím là chỗ con trỏ"
+  },
+  "real-crystal-sword-3os.png": {
+    "cursor": [
+      550,
+      824
+    ],
+    "box": [
+      262,
+      403,
+      576,
+      307
+    ],
+    "quality": "normal",
+    "name": "Crystal Sword",
+    "verdict": "consider",
+    "note": "Ảnh app tự lưu do Khanh gửi 17/12/2026, cắt quanh con trỏ; vòng tròn tím là chỗ con trỏ"
+  },
+  "real-double-axe-2os.png": {
+    "cursor": [
+      550,
+      835
+    ],
+    "box": [
+      235,
+      396,
+      609,
+      315
+    ],
+    "quality": "normal",
+    "name": "Double Axe",
+    "verdict": "drop",
+    "note": "Ảnh app tự lưu do Khanh gửi 17/12/2026, cắt quanh con trỏ; vòng tròn tím là chỗ con trỏ"
+  },
+  "real-scale-mail-2os-over-scene.png": {
+    "cursor": [
+      550,
+      900
+    ],
+    "box": [
+      318,
+      496,
+      476,
+      279
+    ],
+    "quality": "normal",
+    "name": "Scale Mail",
+    "verdict": "consider",
+    "note": "Ảnh app tự lưu do Khanh gửi 17/12/2026, cắt quanh con trỏ; vòng tròn tím là chỗ con trỏ"
+  },
+  "real-circlet-1os.png": {
+    "cursor": [
+      550,
+      891
+    ],
+    "box": [
+      338,
+      524,
+      498,
+      315
+    ],
+    "quality": "normal",
+    "name": "Circlet",
+    "verdict": "drop",
+    "note": "Ảnh app tự lưu do Khanh gửi 17/12/2026, cắt quanh con trỏ; vòng tròn tím là chỗ con trỏ"
+  },
+  "real-damaged-war-scythe-stash.png": {
+    "cursor": [
+      484,
+      592
+    ],
+    "box": [
+      187,
+      158,
+      630,
+      315
+    ],
+    "quality": "normal",
+    "name": "War Scythe",
+    "verdict": "consider",
+    "note": "Ảnh app tự lưu do Khanh gửi 17/12/2026, cắt quanh con trỏ; vòng tròn tím là chỗ con trỏ"
+  }
 }

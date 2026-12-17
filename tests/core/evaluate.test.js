@@ -57,8 +57,23 @@ describe('evaluate – bases', () => {
     expect(v.verdict).toBe('keep');
     expect(v.reason.toLowerCase()).toMatch(/ethereal/);
   });
-  it('good base with wrong socket count → consider', () => {
-    expect(check(evaluate({ item: item({ quality: 'normal', sockets: 2 }), match: sure('base', 'Monarch'), def: monarch, runewords: [] }, rules)).verdict).toBe('consider');
+  it('good base with a fixed wrong socket count and nothing else to make → drop, saying why', () => {
+    const r = check(evaluate({ item: item({ quality: 'normal', sockets: 2 }), match: sure('base', 'Monarch'), def: monarch, runewords: [] }, rules));
+    expect(r.verdict).toBe('drop');
+    expect(r.reason).toMatch(/2 lỗ cố định/);
+  });
+  it('good base with a fixed wrong socket count that still fits a strong runeword → consider', () => {
+    const rw = [{ name: 'Rhyme', runes: ['Shael', 'Eth'], sockets: 2, tier: 'A' }];
+    const r = check(evaluate({ item: item({ quality: 'normal', sockets: 2 }), match: sure('base', 'Monarch'), def: monarch, runewords: rw }, rules));
+    expect(r.verdict).toBe('consider');
+    expect(r.reason).toMatch(/Rhyme/);
+  });
+  it('socketed plain base names its weak runewords or says none fit', () => {
+    const b = gd.baseByName('Double Axe');
+    const weak = [{ name: 'Steel', runes: ['Tir', 'El'], sockets: 2, tier: 'C' }];
+    expect(check(evaluate({ item: item({ quality: 'normal', sockets: 2 }), match: sure('base', 'Double Axe'), def: b, runewords: weak }, rules)).reason).toMatch(/Steel/);
+    const c = gd.baseByName('Circlet');
+    expect(check(evaluate({ item: item({ quality: 'normal', sockets: 1 }), match: sure('base', 'Circlet'), def: c, runewords: [] }, rules)).reason).toMatch(/đúng 1 lỗ/);
   });
   it('plain base → drop', () => {
     const b = gd.baseByName('Buckler');

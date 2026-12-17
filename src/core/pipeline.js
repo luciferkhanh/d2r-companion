@@ -5,6 +5,7 @@ const { parseTooltip } = require('./tooltip-parse');
 const { parseStatLine } = require('./stat-lines');
 const { bestMatch, normalize } = require('./fuzzy');
 const { checkRanges } = require('./ranges');
+const { socketInfo } = require('./sockets');
 const { findRunewords } = require('./runewords');
 const { evaluate } = require('./evaluate');
 const { iconCodeFor } = require('./icons');
@@ -74,6 +75,11 @@ function createPipeline(gd, rules, ocr, opts = {}) {
         // prefix + base + suffix on one line: the longest base name contained in it,
         // else the best fuzzy match over 1–3 word windows (OCR slips such as "CHARI")
         const line = normalize(item.nameLine);
+        // the only magic item that "can be inserted into socketed items" is a jewel
+        if ((item.lines || []).some((l) => /inserted\s+into\s+socketed/i.test(l))) {
+          const jw = basesByLength.find((x) => normalize(x.name) === 'jewel');
+          if (jw) return { match: { kind: 'base', id: jw.code, name: jw.name, score: 1, confident: true }, def: jw };
+        }
         const b = basesByLength.find((x) => line.includes(normalize(x.name)));
         if (b) return { match: { kind: 'base', id: b.code, name: b.name, score: 1, confident: true }, def: b };
         const words = line.split(' ').filter(Boolean);
@@ -117,6 +123,7 @@ function createPipeline(gd, rules, ocr, opts = {}) {
     const verdict = evaluate({ item, match, def, ranges, runewords, stats }, rules, lang);
     const out = {
       item, match, def: def || null, base: base || null, stats, ranges, runewords, verdict,
+      sockets: socketInfo(item, def, match),
       box: { x: box.x + region.x, y: box.y + region.y, width: box.width, height: box.height },
       timingsMs: { capture: t1 - t0, ocr: t2 - t1, total: Date.now() - t0 },
     };

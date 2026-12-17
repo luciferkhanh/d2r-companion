@@ -38,14 +38,20 @@ function rateBase(input, rules) {
   const name = (def && def.name) || input.match.name;
   const good = (rules.goodBases || []).find((b) => normalize(b.name) === normalize(name));
   const eth = item.ethereal ? t(LANG, 'r.eth') : '';
-  if (good) {
-    if (!item.sockets || good.sockets.includes(item.sockets)) {
-      return v('keep', 'r.baseGood', { eth, note: good.note });
-    }
-    return v('consider', 'r.baseSockets', { n: item.sockets, need: good.sockets.join('/'), note: good.note });
+  if (good && (!item.sockets || good.sockets.includes(item.sockets))) {
+    return v('keep', 'r.baseGood', { eth, note: good.note });
   }
-  const top = (input.runewords || []).find((r) => !r.blocked && (r.tier === 'S' || r.tier === 'A'));
+  const usable = (input.runewords || []).filter((r) => !r.blocked);
+  const top = usable.find((r) => r.tier === 'S' || r.tier === 'A');
+  if (good) {
+    // sockets are fixed: say plainly that the wanted runewords are out, and what still fits
+    return top
+      ? v('consider', 'r.baseFixedRw', { n: item.sockets, note: good.note, rw: top.name, runes: top.runes.join(' ') })
+      : v('drop', 'r.baseFixed', { n: item.sockets, need: good.sockets.join('/'), note: good.note });
+  }
   if (top) return v('consider', 'r.baseRw', { rw: top.name, runes: top.runes.join(' ') });
+  if (item.sockets && usable.length) return v('drop', 'r.baseLowRw', { n: item.sockets, list: usable.slice(0, 3).map((r) => r.name).join(', ') });
+  if (item.sockets) return v('drop', 'r.baseNoRw', { n: item.sockets });
   return v('drop', 'r.basePlain');
 }
 

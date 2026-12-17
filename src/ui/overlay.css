@@ -43,3 +43,5 @@ ul { list-style: none; margin: 0; padding: 0; }
 .price .pm { color: var(--muted); font-size: 11.5px; }
 .price.muted { color: var(--muted); }
 .price .stale { color: #e0a06a; }
+.sock-note { margin: 2px 0 4px; font-size: 12px; line-height: 1.4; }
+.sock-note.muted { color: var(--muted); }

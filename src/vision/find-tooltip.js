@@ -106,8 +106,68 @@ function refine(img, DARK, b) {
   return { x: x0, y: y0, width: x1 - x0 + 1, height: y1 - y0 + 1 };
 }
 
+// D2R draws every tooltip inside a 1-px frame of flat grey (68,68,68), the same grey as its
+// separator lines. It stays exact over bright scenes and inventory art, where the dark-background
+// test fails because the tooltip background is slightly see-through.
+const FRAME_MIN = 64;
+const FRAME_MAX = 72;
+const MIN_RUN = 100;      // px: shortest frame edge we trust (narrowest tooltips are ~200 px)
+const isFrame = (d, i) => d[i] >= FRAME_MIN && d[i] <= FRAME_MAX && Math.abs(d[i] - d[i + 1]) <= 3 && Math.abs(d[i + 1] - d[i + 2]) <= 3;
+
+function frameRatioCol(img, x, y0, y1) {
+  let n = 0;
+  for (let y = y0; y <= y1; y++) if (isFrame(img.data, (y * img.width + x) * 4)) n++;
+  return n / Math.max(1, y1 - y0 + 1);
+}
+
+/** Rectangles drawn with the tooltip frame grey; returns their insides, nearest the cursor first. */
+function findFramed(img, cursor) {
+  const runs = new Map(); // "x0:x1" -> [y...]
+  for (let y = 0; y < img.height; y++) {
+    let start = -1;
+    for (let x = 0; x <= img.width; x++) {
+      const on = x < img.width && isFrame(img.data, (y * img.width + x) * 4);
+      if (on && start < 0) start = x;
+      if (!on && start >= 0) {
+        if (x - start >= MIN_RUN) {
+          const key = `${start}:${x - 1}`;
+          if (!runs.has(key)) runs.set(key, []);
+          runs.get(key).push(y);
+        }
+        start = -1;
+      }
+    }
+  }
+  // the bottom edge and separators can start or end a pixel off the top edge: group runs within 2 px
+  const groups = [];
+  for (const [key, ys] of runs) {
+    const [a, b] = key.split(':').map(Number);
+    const g = groups.find((q) => Math.abs(q.x0 - a) <= 2 && Math.abs(q.x1 - b) <= 2);
+    if (g) { g.ys.push(...ys); g.x0 = Math.min(g.x0, a); g.x1 = Math.max(g.x1, b); } else groups.push({ x0: a, x1: b, ys: [...ys] });
+  }
+  const cands = [];
+  for (const g of groups) {
+    const ys = g.ys.sort((p, q) => p - q);
+    if (ys.length < 2) continue;
+    const { x0, x1 } = g;
+    const y0 = ys[0]; const y1 = ys[ys.length - 1];
+    if (y1 - y0 < 40 || x1 - x0 > MAX_W || y1 - y0 > MAX_H) continue;
+    // the left and right edges must be frame grey along most of the height
+    if (frameRatioCol(img, x0, y0, y1) < 0.8 || frameRatioCol(img, x1, y0, y1) < 0.8) continue;
+    const dx = Math.max(x0 - cursor.x, 0, cursor.x - x1);
+    const dy = Math.max(y0 - cursor.y, 0, cursor.y - y1);
+    const dist = Math.hypot(dx, dy);
+    if (dist > (dx === 0 ? MAX_DIST_ABOVE : MAX_DIST)) continue;
+    cands.push({ dist, area: (x1 - x0) * (y1 - y0), box: { x: x0 + 1, y: y0 + 1, width: x1 - x0 - 1, height: y1 - y0 - 1 } });
+  }
+  cands.sort((a, b) => a.dist - b.dist || b.area - a.area);
+  return cands.length ? cands[0].box : null;
+}
+
 /** Find the tooltip rectangle near the cursor in an RGBA image, or null. */
 function findTooltip(img, cursor) {
+  const framed = findFramed(img, cursor);
+  if (framed) return framed;
   // a too-strict threshold finds only part of a tooltip over bright ground, a too-loose one
   // merges it with a dark scene (rejected by the fill test) — so take the biggest clean box
   let best = null;
@@ -187,4 +247,4 @@ function cleanliness(img, b) {
   return n ? ok / n : 0;
 }
 
-module.exports = { captureRegion, crop, findTooltip, luma };
+module.exports = { captureRegion, crop, findTooltip, findFramed, luma };

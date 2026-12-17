@@ -2,6 +2,13 @@
 
 *Tiếng Việt: [xem bên dưới](#nhật-ký-thay-đổi).*
 
+## 0.8.0 – 2026-12-17
+
+- Much better tooltip detection: the app now finds the tooltip by its thin grey frame, so it works over bright scenes, over inventory and stash art, and in vendor/stash panels. All 7 real screenshots from bug reports are now read correctly and kept as tests.
+- Socketed items: the card shows the socket count as **fixed**, lists only runewords that use exactly that many sockets, says so when none fit, and suggests what to put in (weapon, helm, armor, shield). Unsocketed bases show how many sockets they can get.
+- Verdicts for socketed bases explain the fixed count, e.g. "3 fixed sockets – no Spirit, but can make Crescent Moon".
+- Fixes: "Socketed (I)" is read as 1 socket; junk above a rune name is ignored; magic jewels are recognised even when "J" is read as "[".
+
 ## 0.7.1 – 2026-12-13
 
 - Support the project on Ko-fi: button in the About tab, README section and GitHub "Sponsor" button.
@@ -51,6 +58,7 @@
 
 ## Nhật ký thay đổi
 
+- **0.8.0 (17/12/2026):** nhận diện tooltip theo viền xám nên đọc đúng cả khi tooltip đè lên cảnh sáng, túi đồ, rương; đồ có lỗ hiện rõ số lỗ cố định, chỉ liệt kê runeword đúng số lỗ, gợi ý nên gắn gì; sửa lỗi đọc "Socketed (I)", dòng rác trên tên rune, chữ J của jewel.
 - **0.7.1 (13/12/2026):** thêm ủng hộ qua Ko-fi (nút trong tab About, README, nút Sponsor trên GitHub).
 - **0.7.0 (13/12/2026):** đổi tên thành **D2R Companion**; giao diện mặc định tiếng Anh (vẫn chọn được Tiếng Việt); tự chép cài đặt, bảng giá đã sửa và hình item từ bản cũ; README, hướng dẫn và nhật ký bằng tiếng Anh.
 - **0.6.0 (12/12/2026):** bảng giá 61 dòng (thêm khoảng 25 unique, 2 món set Tal Rasha, 2 base eth 4 lỗ); định giá charm/jewel theo tổ hợp chỉ số; bảng giá đã sửa tự nhận dòng mới khi cập nhật.
