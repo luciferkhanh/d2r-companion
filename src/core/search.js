@@ -1,5 +1,6 @@
 'use strict';
 const { normalize, similarity } = require('./fuzzy');
+const { formatProp, sumProps } = require('./prop-text');
 
 function entries(gd, kind) {
   const all = [];
@@ -28,15 +29,23 @@ function searchLibrary(query, gd, kind) {
 }
 
 function propLines(props, gd) {
-  return props.map((p) => {
-    const t = gd.statTemplates.find((x) => x.stat === p.stat);
-    const val = p.min === p.max ? String(p.min) : `${p.min}–${p.max}`;
-    if (!t) return `${p.stat}${p.param ? ` (${p.param})` : ''}: ${val}`;
-    let first = true;
-    return t.template
-      .replace(/\[[^\]]*\]/g, p.param || '…')
-      .replace(/#/g, () => { if (first) { first = false; return val; } return '?'; });
-  });
+  return props.map((p) => formatProp(p, gd.statTemplates));
+}
+
+const slotOf = (b) => (b.typeChain.includes('weap') ? 'weapon' : b.typeChain.includes('shld') ? 'shield' : 'armor');
+
+/** Rune bonuses of a runeword for each item slot it can go in (weapon / helm & armor / shield). */
+function runeBonus(rw, gd) {
+  const slots = new Set(gd.bases.filter((b) => b.kind !== 'misc' && b.maxSockets >= rw.sockets)
+    .filter((b) => rw.itemTypes.some((t) => b.typeChain.includes(t)) && !rw.excludeTypes.some((t) => b.typeChain.includes(t)))
+    .map(slotOf));
+  return ['weapon', 'armor', 'shield'].filter((s) => slots.has(s)).map((slot) => ({
+    slot,
+    lines: propLines(sumProps(rw.runes.flatMap((n) => {
+      const r = gd.runes.find((x) => x.name === n);
+      return (r && r.mods && r.mods[slot]) || [];
+    })), gd),
+  }));
 }
 
 const TIER_ORDER = { normal: 0, exceptional: 1, elite: 2 };
@@ -54,7 +63,7 @@ function basesFor(rw, gd) {
 function details(kind, id, gd) {
   if (kind === 'runeword') {
     const r = gd.runewords.find((x) => x.id === id);
-    return r ? { kind, ...r, bases: basesFor(r, gd) } : null;
+    return r ? { kind, ...r, bases: basesFor(r, gd), lines: propLines(r.props || [], gd), runeBonus: runeBonus(r, gd) } : null;
   }
   if (kind === 'rune') {
     const r = gd.runes.find((x) => x.code === id);

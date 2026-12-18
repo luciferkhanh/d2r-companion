@@ -97,15 +97,34 @@ function buildData(rawDir, outDir) {
   write('bases.json', bases);
 
   // runes
+  // rune bonuses by item slot (Gems.txt), e.g. Ort: weapon lightning damage, helm/armor or shield lightning resist
+  const gemMods = {};
+  for (const g of src.table('gems')) {
+    if (!has(g.code)) continue;
+    const slot = (pre) => [1, 2, 3].filter((i) => has(g[`${pre}Mod${i}Code`])).map((i) => ({
+      stat: String(g[`${pre}Mod${i}Code`]), param: has(g[`${pre}Mod${i}Param`]) ? String(g[`${pre}Mod${i}Param`]) : '',
+      min: num(g[`${pre}Mod${i}Min`]), max: num(g[`${pre}Mod${i}Max`]),
+    }));
+    gemMods[g.code] = { weapon: slot('weapon'), armor: slot('helm'), shield: slot('shield') };
+  }
   const runes = src.table('misc')
     .filter((r) => r.type === 'rune' && /^r\d\d$/.test(r.code))
     .map((r) => {
       const fullName = clean(src.str(r.code) || r.name);
-      return { code: r.code, name: fullName.replace(/ Rune$/, ''), fullName, rank: Number(r.code.slice(1)), levelReq: num(r.levelreq) };
+      return {
+        code: r.code, name: fullName.replace(/ Rune$/, ''), fullName, rank: Number(r.code.slice(1)), levelReq: num(r.levelreq),
+        mods: gemMods[r.code] || { weapon: [], armor: [], shield: [] },
+      };
     })
     .sort((a, b) => a.rank - b.rank);
   write('runes.json', runes);
   const runeByCode = Object.fromEntries(runes.map((r) => [r.code, r]));
+
+  // skill ids used as property params (e.g. Fury "skill 147" = Frenzy)
+  const skillById = {};
+  for (const k of src.table('skills')) if (has(k['*Id']) && has(k.skill)) skillById[String(k['*Id'])] = String(k.skill);
+  const skillParam = (p) => (/^\d+$/.test(p.param) && /skill|charged|aura/.test(p.stat) && skillById[p.param] ? { ...p, param: skillById[p.param] } : p);
+  const RW_PROP = { prop: (i) => `T1Code${i}`, par: (i) => `T1Param${i}`, min: (i) => `T1Min${i}`, max: (i) => `T1Max${i}` };
 
   // runewords
   const runewords = src.table('runes')
@@ -123,6 +142,7 @@ function buildData(rawDir, outDir) {
         ladderOnly: has(r.firstLadderSeason) && num(r.firstLadderSeason) <= CURRENT_LADDER_SEASON
           && (!has(r.lastLadderSeason) || num(r.lastLadderSeason) >= CURRENT_LADDER_SEASON),
         levelReq: Math.max(0, ...rs.map((c) => (runeByCode[c] ? runeByCode[c].levelReq : 0))),
+        props: props(r, 7, RW_PROP).filter((p) => p.stat !== 'eternity-update').map(skillParam),
       };
     });
   write('runewords.json', runewords);

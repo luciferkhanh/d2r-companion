@@ -46,3 +46,14 @@ describe('loadGameData', () => {
     expect(gd.statTemplates.length).toBeGreaterThan(100);
   });
 });
+
+describe('⊕-shaped O misreads (0.8.2)', () => {
+  const { similarity, bestMatch } = require('../../src/core/fuzzy');
+  it('an O read as e costs less than a real typo', () => {
+    expect(similarity('LeRE', 'Lore')).toBeGreaterThan(similarity('LiRE', 'Lore'));
+    expect(similarity('Th®mas', 'Thomas')).toBeGreaterThan(0.8);
+  });
+  it('picks the O name over a near neighbour', () => {
+    expect(bestMatch('Hemunculus', [{ id: 'a', name: 'Homunculus' }, { id: 'b', name: 'Humongous' }]).name).toBe('Homunculus');
+  });
+});

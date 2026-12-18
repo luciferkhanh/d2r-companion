@@ -8,6 +8,10 @@ function normalize(s) {
   return t;
 }
 
+// the game font draws O as ⊕, which the OCR returns as one of these
+const O_LIKE = new Set(['e', 'c', 'q', 'd', '8', '@', '0']);
+const subCost = (x, y) => (x === y ? 0 : (x === 'o' && O_LIKE.has(y)) || (y === 'o' && O_LIKE.has(x)) ? 0.35 : 1);
+
 function levenshtein(a, b) {
   if (a === b) return 0;
   if (!a.length) return b.length;
@@ -16,7 +20,7 @@ function levenshtein(a, b) {
   for (let i = 1; i <= a.length; i++) {
     const cur = [i];
     for (let j = 1; j <= b.length; j++) {
-      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + subCost(a[i - 1], b[j - 1]));
     }
     prev = cur;
   }

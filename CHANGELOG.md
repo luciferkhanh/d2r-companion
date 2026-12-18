@@ -2,6 +2,12 @@
 
 *Tiếng Việt: [xem bên dưới](#nhật-ký-thay-đổi).*
 
+## 0.8.2 – 2026-12-18
+
+- Library: each runeword now shows its stats and the bonuses its runes add for each item type it fits (weapon, helm/armor, shield), from the game's Runes.txt and Gems.txt. Unique and set lines read better too (chance-to-cast, charges, per-level stats, skill tabs).
+- Name matching treats letters the OCR often reads in place of the game's ⊕-shaped O (e, c, d, @, 0…) as near misses.
+- "Save last lookup image" no longer draws a circle on the tooltip (it changed what the OCR read when replaying a bug report); the cursor position is in the file name.
+
 ## 0.8.1 – 2026-12-18
 
 - Fix: runewords whose rune line contains an O (Lore 'OrtSol', Insight, Spirit and any other using Ort, Sol, Ko, Io, Lo, Ohm, Dol, Thul…) could be read as an unknown unique. The game's ⊕-shaped O made the OCR drop that line. The rune line is now kept, and a gold name that matches a runeword is treated as a runeword.
@@ -63,6 +69,7 @@
 
 ## Nhật ký thay đổi
 
+- **0.8.2 (18/12/2026):** Thư viện hiện chỉ số từng runeword và phần rune cộng thêm theo loại đồ (vũ khí, mũ/giáp, khiên); dòng chỉ số unique/set dễ đọc hơn; so tên chịu được chữ O bị đọc nhầm (e, c, @, 0…); ảnh báo lỗi không còn vẽ vòng tròn đè lên tooltip.
 - **0.8.1 (18/12/2026):** sửa lỗi runeword có rune chứa chữ O (Lore 'OrtSol', Insight, Spirit…) bị đọc nhầm thành unique không rõ, do chữ O hình ⊕ của game làm OCR bỏ mất dòng rune; con trỏ chuột đè mép trên tooltip không còn thành dòng tên rác.
 - **0.8.0 (17/12/2026):** nhận diện tooltip theo viền xám nên đọc đúng cả khi tooltip đè lên cảnh sáng, túi đồ, rương; đồ có lỗ hiện rõ số lỗ cố định, chỉ liệt kê runeword đúng số lỗ, gợi ý nên gắn gì; sửa lỗi đọc "Socketed (I)", dòng rác trên tên rune, chữ J của jewel.
 - **0.7.1 (13/12/2026):** thêm ủng hộ qua Ko-fi (nút trong tab About, README, nút Sponsor trên GitHub).

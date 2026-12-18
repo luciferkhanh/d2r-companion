@@ -134,3 +134,9 @@ header > :first-child, .tab, .hint { white-space: nowrap; }
 
 a.kofi { display: inline-block; background: #72a4f2; color: #0e0c0a; font: 600 14px 'Oswald', sans-serif; letter-spacing: .05em; padding: 8px 16px; border-radius: 6px; text-decoration: none; margin-right: 8px; }
 a.kofi:hover { background: #8db6f5; }
+
+.rw-stats { color: #8f8fff; margin: 4px 0 8px; padding-left: 18px; }
+.rw-stats li { margin: 2px 0; }
+.rw-bonus { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.rw-bonus h4 { margin: 4px 0 0; font-size: 13px; color: #c8b27a; font-family: 'Oswald', sans-serif; letter-spacing: .03em; }
+.meta.src { opacity: .7; font-size: 12px; }

@@ -54,6 +54,7 @@ async function showDetail(k, id) {
       + `<p class="meta">${tr('m.rwMeta', { n: d.sockets, lvl: d.levelReq })}${d.ladderOnly ? esc(rwLadderNote()) : ''}</p>`
       + `<p class="runes">${esc(d.runes.join(' + '))}</p>`
       + `<div class="chips">${types.map((t) => `<span class="chip">${esc(t)}</span>`).join('')}</div>`
+      + rwStats(d)
       + `<p class="empty">${tr('m.rwHow', { n: d.sockets })}</p>`
       + basesTable(d.bases);
   } else if (k === 'rune') {
@@ -66,6 +67,17 @@ async function showDetail(k, id) {
       + priceLine(d)
       + `<ul>${d.lines.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>`;
   }
+}
+
+function rwStats(d) {
+  if (!d.lines || !d.lines.length) return '';
+  const ranged = d.lines.some((l) => /\d–\d/.test(l));
+  const bonus = (d.runeBonus || []).filter((b) => b.lines.length);
+  return `<h3>${tr('m.rwStats')}</h3><ul class="rw-stats">${d.lines.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>`
+    + (ranged ? `<p class="meta">${tr('m.rwRangeNote')}</p>` : '')
+    + (bonus.length ? `<h3>${tr('m.rwRuneBonus')}</h3><div class="rw-bonus">${bonus.map((b) => `<div><h4>${tr(`m.slot.${b.slot}`)}</h4>`
+      + `<ul class="rw-stats">${b.lines.map((l) => `<li>${esc(l)}</li>`).join('')}</ul></div>`).join('')}</div>` : '')
+    + `<p class="meta src">${tr('m.rwSrc')}</p>`;
 }
 
 function priceLine(d) {

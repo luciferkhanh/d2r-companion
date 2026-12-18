@@ -106,7 +106,8 @@ function createMainWindow(prefill) {
 let pendingShow = false;
 let lastGrab = null;
 
-/** Save the last screenshot (with the cursor marked) so a failed lookup can be sent as a bug report. */
+/** Save the last screenshot so a failed lookup can be sent as a bug report. The cursor position is in the
+ * file name; no mark is drawn, because a mark over the tooltip changes what the OCR reads when replayed. */
 async function saveLastGrab() {
   if (!lastGrab) return;
   const sharp = require('sharp');
@@ -114,9 +115,8 @@ async function saveLastGrab() {
   const dir = path.join(app.getPath('userData'), 'bug-reports');
   fs.mkdirSync(dir, { recursive: true });
   const stamp = new Date().toISOString().replace(/[:.]/g, '-');
-  const mark = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${img.width}" height="${img.height}"><circle cx="${cursor.x}" cy="${cursor.y}" r="14" fill="none" stroke="#ff00ff" stroke-width="3"/></svg>`);
   const file = path.join(dir, `tra-${stamp}_x${cursor.x}_y${cursor.y}.png`);
-  await sharp(Buffer.from(img.data), { raw: { width: img.width, height: img.height, channels: 4 } }).composite([{ input: mark }]).png().toFile(file);
+  await sharp(Buffer.from(img.data), { raw: { width: img.width, height: img.height, channels: 4 } }).png().toFile(file);
   log('saved bug image', file);
   shell.showItemInFolder(file);
 }
