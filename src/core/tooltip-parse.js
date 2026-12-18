@@ -9,7 +9,10 @@ const RUNE_SEQ = new RegExp(`^(${[...RUNES].sort((a, b) => b.length - a.length).
 /** A runeword's rune line, e.g. 'TalThulOrtAmn' — OCR may bend the quotes, add spaces or a dot. */
 function isRuneLine(line) {
   const core = line.replace(/^[\s'‘’"`´]+|[\s'‘’"`´.,]+$/g, '').replace(/\s+/g, '');
-  return core.length >= 4 && RUNE_SEQ.test(core);
+  if (core.length >= 4 && RUNE_SEQ.test(core)) return true;
+  // the ⊕-shaped O often comes back as extra letters ("'ORrRTSOL'"); a quoted run of
+  // letters only appears on runewords, so trust the quotes
+  return /^['‘’`´"]\s*[A-Za-z][A-Za-z ]{2,28}\s*['‘’`´".,]+$/.test(line.trim());
 }
 
 /** Turn OCR'd tooltip lines into a ParsedItem. `quality` comes from the name colour. */

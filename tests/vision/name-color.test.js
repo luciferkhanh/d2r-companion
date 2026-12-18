@@ -17,7 +17,7 @@ describe('nearestQuality', () => {
 
 describe('detectQuality on screenshots', () => {
   for (const [file, exp] of Object.entries(expected)) {
-    if (!exp.box || exp.junkAboveName) continue; // those are covered by the pipeline test (colour from the OCR'd name line)
+    if (!exp.box || exp.junkAboveName || exp.shortName) continue; // those are covered by the pipeline test (colour from the OCR'd name line)
     it(file, async () => {
       const full = await load(file);
       const region = captureRegion({ x: exp.cursor[0], y: exp.cursor[1] }, full);

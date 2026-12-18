@@ -69,3 +69,13 @@ describe('sockets and name lines from real tooltips', () => {
     expect(it.quality).toBe('rune');
   });
 });
+
+describe('rune line with a misread O (0.8.1)', () => {
+  const { parseTooltip } = require('../../src/core/tooltip-parse');
+  it('takes a quoted letters-only line as the rune line', () => {
+    const it2 = parseTooltip(['Lore', 'Full Helm', "'ORrRTSOL'", 'Defense: 26', 'Socketed (2)'], 'unique');
+    expect(it2.quality).toBe('runeword');
+    expect(it2.baseLine).toBe('Full Helm');
+    expect(it2.lines).not.toContain("'ORrRTSOL'");
+  });
+});

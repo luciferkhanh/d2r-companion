@@ -22,7 +22,8 @@
     const kind = KIND[r.match.kind] || '';
     if (kind) parts.push(kind);
     if (r.match.kind === 'unique' || r.match.kind === 'set' || r.match.kind === 'runeword') {
-      if (r.item.baseLine) parts.push(r.item.baseLine);
+      const baseName = (r.base && r.base.name) || r.item.baseLine;
+      if (baseName) parts.push(baseName);
     }
     if (r.match.kind === 'base' && r.def && r.def.tier) parts.push(TIER_VI[r.def.tier]);
     if (r.item.sockets) parts.push(tr('o.sockets', { n: r.item.sockets }));

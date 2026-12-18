@@ -10,6 +10,7 @@ const LANG_DIR = path.dirname(require.resolve('@tesseract.js-data/eng/package.js
 
 const PAD = 20;
 const MIN_LINE_CONF = 30;
+const QUOTED = /^['‘’`´"]\s*[A-Za-z][A-Za-z ]{2,28}\s*['‘’`´".,]+$/;
 
 /** Black text on white with a margin. At 1440p the tooltip font is already ~25 px tall, so no upscaling. */
 async function prepare(img, box) {
@@ -51,6 +52,7 @@ function ensureModel(langPath, cacheDir) {
  */
 function cleanLine(line) {
   return String(line).replace(/[®©⊕ØøΘθ¤]/g, 'O')
+    .replace(/@(?=[A-Za-z])|(?<=[A-Za-z])@/g, 'O') // ⊕ beside letters: "@RTSOL" → "ORTSOL"
     .replace(/\[(?=[A-Za-z]{2})/g, 'J') // the game font's J reads as "[": "[EWEL" → "JEWEL"
     .replace(/\s+/g, ' ').trim();
 }
@@ -73,7 +75,8 @@ async function createOcr({ langPath = path.join(LANG_DIR, '4.0.0'), cacheDir = p
       const raw = (data.blocks || []).flatMap((b) => b.paragraphs.flatMap((p) => p.lines));
       if (!raw.length) return data.text.split('\n').map(cleanLine).filter(Boolean).map((text) => ({ text, rect: null }));
       return raw
-        .filter((l) => l.confidence >= MIN_LINE_CONF)
+        // a runeword's quoted rune line ('⊕rtS⊕l') often comes back with low confidence: keep it
+        .filter((l) => l.confidence >= MIN_LINE_CONF || QUOTED.test(cleanLine(l.text)))
         .map((l) => ({
           text: cleanLine(l.text),
           rect: { x: box.x + l.bbox.x0 - PAD, y: box.y + l.bbox.y0 - PAD, width: l.bbox.x1 - l.bbox.x0, height: l.bbox.y1 - l.bbox.y0 },

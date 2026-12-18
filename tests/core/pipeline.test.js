@@ -19,6 +19,7 @@ describe('lookup on screenshots', () => {
       const r = await pipeline.lookup(img, { x: exp.cursor[0], y: exp.cursor[1] });
       results[file] = r;
       if (!exp.box) { expect(r).toEqual({ empty: true }); return; }
+      if (exp.mustName) expect(r.match.confident && r.match.name).toBe(exp.name);
       // never confidently wrong
       if (r.match.confident) expect(r.match.name).toBe(exp.name);
       else expect(r.verdict.verdict === 'unsure' || r.item.unidentified).toBe(true);

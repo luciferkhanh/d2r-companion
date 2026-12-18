@@ -325,5 +325,23 @@
     "name": "War Scythe",
     "verdict": "consider",
     "note": "Ảnh app tự lưu do Khanh gửi 17/12/2026, cắt quanh con trỏ; vòng tròn tím là chỗ con trỏ"
+  },
+  "real-lore-runeword-ortsol.png": {
+    "cursor": [
+      686,
+      269
+    ],
+    "box": [
+      354,
+      274,
+      546,
+      593
+    ],
+    "quality": "unique",
+    "name": "Lore",
+    "verdict": "keep",
+    "note": "Ảnh Khanh gửi 18/12/2026 (Lore trong ô mũ, inventory); đã xoá vòng tròn tím đánh dấu con trỏ. Dòng 'OrtSol' bị đọc '@RTSOL' với độ tin 14. Tên ngắn: màu đọc từ dòng tên OCR, không từ dải đầu khung",
+    "shortName": true,
+    "mustName": true
   }
 }

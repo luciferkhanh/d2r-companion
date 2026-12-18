@@ -107,8 +107,12 @@ function createPipeline(gd, rules, ocr, opts = {}) {
     const box = findTooltip(img, { x: cursor.x - region.x, y: cursor.y - region.y });
     if (!box) return { empty: true };
     const t1 = Date.now();
-    const detailed = ocr.readLinesDetailed ? await ocr.readLinesDetailed(img, box) : (await ocr.readLines(img, box)).map((text) => ({ text, rect: null }));
+    const read = ocr.readLinesDetailed ? await ocr.readLinesDetailed(img, box) : (await ocr.readLines(img, box)).map((text) => ({ text, rect: null }));
     const t2 = Date.now();
+    // the mouse cursor can sit on the tooltip's top edge and read as a stray "Ad" above the name
+    let skip = 0;
+    while (skip < read.length - 1 && !/[a-z]{3}/i.test(read[skip].text)) skip++;
+    const detailed = read.slice(skip);
     const lines = detailed.map((l) => l.text);
     // the name's colour is read from the first line OCR trusted; fall back to the box top
     const nameRect = detailed[0] && detailed[0].rect;
@@ -116,7 +120,15 @@ function createPipeline(gd, rules, ocr, opts = {}) {
     const item = parseTooltip(lines, quality);
     if (!item.nameLine || !/[a-z]{3}/i.test(item.nameLine)) return { empty: true };
     const stats = item.lines.map((l) => parseStatLine(l, gd.statTemplates)).filter(Boolean);
-    const { match, def, base } = identify(item, stats);
+    let { match, def, base } = identify(item, stats);
+    // runeword names share the unique gold; if the rune line was lost, the name still tells
+    if (item.quality === 'unique' && !match.confident && !item.unidentified) {
+      const rw = toMatch('runeword', bestMatch(item.nameLine, cand.runeword));
+      if (rw.confident) {
+        item.quality = 'runeword';
+        ({ match, def, base } = identify(item, stats));
+      }
+    }
     const ranges = (match.kind === 'unique' || match.kind === 'set') && match.confident ? checkRanges(def, stats) : [];
     const runewords = match.kind === 'base' && match.confident && def && !['magic', 'rare', 'crafted'].includes(item.quality) && !item.unidentified
       ? findRunewords(def, item.sockets, gd, rules.runewordTiers, mode) : [];

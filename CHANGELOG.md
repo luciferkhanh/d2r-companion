@@ -2,6 +2,11 @@
 
 *Tiếng Việt: [xem bên dưới](#nhật-ký-thay-đổi).*
 
+## 0.8.1 – 2026-12-18
+
+- Fix: runewords whose rune line contains an O (Lore 'OrtSol', Insight, Spirit and any other using Ort, Sol, Ko, Io, Lo, Ohm, Dol, Thul…) could be read as an unknown unique. The game's ⊕-shaped O made the OCR drop that line. The rune line is now kept, and a gold name that matches a runeword is treated as a runeword.
+- The mouse cursor sitting on the tooltip's top edge no longer becomes a junk name line.
+
 ## 0.8.0 – 2026-12-17
 
 - Much better tooltip detection: the app now finds the tooltip by its thin grey frame, so it works over bright scenes, over inventory and stash art, and in vendor/stash panels. All 7 real screenshots from bug reports are now read correctly and kept as tests.
@@ -58,6 +63,7 @@
 
 ## Nhật ký thay đổi
 
+- **0.8.1 (18/12/2026):** sửa lỗi runeword có rune chứa chữ O (Lore 'OrtSol', Insight, Spirit…) bị đọc nhầm thành unique không rõ, do chữ O hình ⊕ của game làm OCR bỏ mất dòng rune; con trỏ chuột đè mép trên tooltip không còn thành dòng tên rác.
 - **0.8.0 (17/12/2026):** nhận diện tooltip theo viền xám nên đọc đúng cả khi tooltip đè lên cảnh sáng, túi đồ, rương; đồ có lỗ hiện rõ số lỗ cố định, chỉ liệt kê runeword đúng số lỗ, gợi ý nên gắn gì; sửa lỗi đọc "Socketed (I)", dòng rác trên tên rune, chữ J của jewel.
 - **0.7.1 (13/12/2026):** thêm ủng hộ qua Ko-fi (nút trong tab About, README, nút Sponsor trên GitHub).
 - **0.7.0 (13/12/2026):** đổi tên thành **D2R Companion**; giao diện mặc định tiếng Anh (vẫn chọn được Tiếng Việt); tự chép cài đặt, bảng giá đã sửa và hình item từ bản cũ; README, hướng dẫn và nhật ký bằng tiếng Anh.
