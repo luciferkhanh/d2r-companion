@@ -422,9 +422,9 @@
         },
         {
           "id": "runes",
-          "name": "Nâng cấp rune / Rune upgrades",
-          "vi": "Cho 3 rune cùng loại vào Cube ra 1 rune bậc kế tiếp (từ Pul trở lên cần 2 rune). Từ Thul trở lên cần thêm 1 viên gem theo công thức.",
-          "en": "Cube three identical runes for the next rune (two from Pul upward). From Thul upward the recipe also needs a gem."
+          "name": "Ép lên cấp rune / Rune upgrades (Horadric Cube)",
+          "vi": "Bỏ rune cùng loại vào Horadric Cube rồi bấm Transmute để ra 1 rune bậc kế tiếp. El → Thul: 3 rune, không cần gem. Thul → Pul: 3 rune + 1 gem Chipped (ra Amn…Io) hoặc Flawed (ra Lum…Pul). Từ Pul trở lên chỉ cần 2 rune + 1 gem: Flawed (ra Um), thường (ra Mal…Lo), Flawless (ra Sur…Zod). Màu gem lặp theo thứ tự Topaz → Amethyst → Sapphire → Ruby → Emerald → Diamond. Ép được ở mọi chế độ (offline, ladder, non-ladder). Rune cao rất tốn: 1 Ber = 2 Sur = 4 Lo kèm 3 gem Flawless. Bảng đủ 32 công thức ở dưới; xem từng rune trong Thư viện để biết quy đổi.",
+          "en": "Put identical runes in the Horadric Cube and press Transmute to get the next rune. El → Thul: 3 runes, no gem. Thul → Pul: 3 runes + 1 Chipped gem (making Amn…Io) or Flawed gem (making Lum…Pul). From Pul up only 2 runes + 1 gem: Flawed (Um), normal (Mal…Lo), Flawless (Sur…Zod). Gem colours cycle Topaz → Amethyst → Sapphire → Ruby → Emerald → Diamond. Works in every mode (offline, ladder, non-ladder). High runes are costly: 1 Ber = 2 Sur = 4 Lo plus 3 Flawless gems. All 32 recipes are listed below; open a rune in the Library to see what it costs."
         },
         {
           "id": "potions",

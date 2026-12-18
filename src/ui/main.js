@@ -60,6 +60,7 @@ async function showDetail(k, id) {
   } else if (k === 'rune') {
     $('#detail').innerHTML = `<div class="detail-head">${icon(d.code, 'big-icon')}<div><h2 class="n-rune">${esc(d.fullName)}</h2><p class="meta">${tr('m.runeMeta', { rank: d.rank, lvl: d.levelReq })}</p></div></div>`
       + priceLine(d)
+      + runeUpgradeHtml(d)
       + `<h3>${tr('m.usedIn', { n: d.usedIn.length })}</h3><div class="chips">${d.usedIn.map((n) => `<span class="chip">${esc(n)}</span>`).join('')}</div>`;
   } else {
     $('#detail').innerHTML = `<div class="detail-head">${icon(d.baseCode, 'big-icon')}<div><h2 class="n-${k}">${esc(d.name)}</h2>`
@@ -67,6 +68,19 @@ async function showDetail(k, id) {
       + priceLine(d)
       + `<ul>${d.lines.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>`;
   }
+}
+
+const recipeText = (s) => `${s.qty} ${s.from}${s.gem ? ` + ${s.gem}` : ''} → ${s.to}`;
+
+function runeUpgradeHtml(d) {
+  const u = d.upgradeInfo;
+  if (!u || (!u.madeFrom && !u.makes)) return '';
+  const gems = (g) => Object.entries(g).map(([n, c]) => ` + ${c} ${n}`).join('');
+  return `<h3>${tr('m.cube')}</h3><table class="gear">`
+    + (u.madeFrom ? `<tr><th>${tr('m.cubeFrom')}</th><td>${esc(recipeText(u.madeFrom))}</td></tr>` : `<tr><th>${tr('m.cubeFrom')}</th><td class="muted">${tr('m.cubeLowest')}</td></tr>`)
+    + (u.makes ? `<tr><th>${tr('m.cubeTo')}</th><td>${esc(recipeText(u.makes))}</td></tr>` : '')
+    + (u.cost.length > 1 ? `<tr><th>${tr('m.cubeCost')}</th><td>${u.cost.map((c) => `<div>${c.count} ${esc(c.rune)}${esc(gems(c.gems))}</div>`).join('')}</td></tr>` : '')
+    + `</table><p class="meta">${tr('m.cubeNote')}</p>`;
 }
 
 function rwStats(d) {
@@ -285,6 +299,8 @@ async function showGuide(id) {
     + (g.online ? `<p class="meta"><span class="ladder">${esc(tr('g.online'))}</span></p>` : '')
     + (g.danger ? `<div class="box warn"><b>${esc(tr('g.danger'))}:</b> ${esc(g.danger)}</div>` : '')
     + `<h3>${esc(tr(g.section === 'bosses' ? 'g.tips' : 'g.how'))}</h3><p>${esc(g.text)}</p>`
+    + (g.runeTable ? `<table class="gear rune-table"><tr><th>${esc(tr('g.rtIn'))}</th><td class="muted">${esc(tr('g.rtOut'))}</td></tr>`
+      + g.runeTable.map((s) => `<tr><th>${s.qty} ${esc(s.from)}${s.gem ? ` + ${esc(s.gem)}` : ''}</th><td>${esc(s.to)}</td></tr>`).join('') + '</table>' : '')
     + (g.reward ? `<h3>${esc(tr('g.reward'))}</h3><div class="box">${esc(g.reward)}</div>` : '')
     + `<p class="legal">${esc(tr('g.note', { p: guidePatch }))}</p>`;
 }

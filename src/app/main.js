@@ -16,6 +16,7 @@ const settingsStore = require('./settings');
 const { searchLibrary, details } = require('../core/search');
 const { loadBuilds, listBuilds, buildDetails } = require('../core/builds');
 const { loadGuides, listGuides, guideDetails } = require('../core/guides');
+const { runeRecipes } = require('../core/rune-recipes');
 const ABOUT = require('../data/about.json');
 
 const ROOT = path.join(__dirname, '../..');
@@ -268,7 +269,11 @@ function wireIpc() {
     sections: guides.sections.map((s) => ({ id: s.id, title: s.title })),
     list: listGuides(guides, section, query, settings.language, settings.mode),
   }));
-  ipcMain.handle('guide-details', (_e, id) => guideDetails(guides, id, settings.language, settings.mode));
+  ipcMain.handle('guide-details', (_e, id) => {
+    const g = guideDetails(guides, id, settings.language, settings.mode);
+    if (g && g.id === 'runes') g.runeTable = runeRecipes(gd);
+    return g;
+  });
   ipcMain.handle('app-info', () => ({ version: app.getVersion(), ...ABOUT }));
   ipcMain.on('open-mail', () => shell.openExternal(`mailto:${ABOUT.email}?subject=${encodeURIComponent('D2R Companion ' + app.getVersion())}`));
   ipcMain.on('open-link', (_e, url) => { if (isAllowedLink(url)) shell.openExternal(url); });
@@ -333,7 +338,7 @@ async function runSmoke(outDir) {
   const shot = async (js, name) => { await mainWin.webContents.executeJavaScript(js); await new Promise((r) => setTimeout(r, 900)); fs.writeFileSync(path.join(outDir, name), (await mainWin.webContents.capturePage()).toPNG()); };
   await shot(`document.querySelector('[data-tab=builds]').click(); setTimeout(() => document.querySelector('#buildList li[data-build="${process.env.D2R_SMOKE_BUILD || 'fire-warlock'}"]').click(), 300); 1`, 'builds.png');
   await shot("document.querySelector('#buildDetail').scrollTop = 900; 1", 'builds2.png');
-  await shot("document.querySelector('[data-tab=guides]').click(); setTimeout(() => document.querySelector('#guideList li[data-guide=\"uber-trist\"]').click(), 300); 1", 'guides.png');
+  await shot(`document.querySelector('[data-tab=guides]').click(); setTimeout(() => document.querySelector('#guideList li[data-guide="${process.env.D2R_SMOKE_GUIDE || 'uber-trist'}"]').click(), 300); 1`, 'guides.png');
   await shot("document.querySelector('#guideList li[data-guide=\"dclone\"]').click(); 1", 'guides-mode.png');
   await shot("document.querySelector('[data-tab=prices]').click(); 1", 'prices.png');
   await shot("const q = document.querySelector('#pq'); q.value = 'charm'; q.dispatchEvent(new Event('input')); 1", 'prices-charm.png');

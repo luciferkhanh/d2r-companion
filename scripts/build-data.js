@@ -107,6 +107,16 @@ function buildData(rawDir, outDir) {
     }));
     gemMods[g.code] = { weapon: slot('weapon'), armor: slot('helm'), shield: slot('shield') };
   }
+  // rune upgrades from CubeMain.txt: "r10,qty=3" + gem → r11
+  const gemName = {};
+  for (const g of src.table('gems')) if (has(g.code) && has(g.name)) gemName[g.code] = String(g.name);
+  const upgradeTo = {};
+  for (const c of src.table('cubemain')) {
+    const m = /^"?(r\d\d),qty=(\d)"?$/.exec(String(c['input 1'] || ''));
+    if (!m || !/^r\d\d$/.test(String(c.output || '')) || String(c.enabled) === '0') continue;
+    const gem = has(c['input 2']) ? String(c['input 2']).replace(/"/g, '') : null;
+    upgradeTo[m[1]] = { qty: Number(m[2]), gem: gem ? gemName[gem] || gem : null, to: String(c.output) };
+  }
   const runes = src.table('misc')
     .filter((r) => r.type === 'rune' && /^r\d\d$/.test(r.code))
     .map((r) => {
@@ -114,6 +124,7 @@ function buildData(rawDir, outDir) {
       return {
         code: r.code, name: fullName.replace(/ Rune$/, ''), fullName, rank: Number(r.code.slice(1)), levelReq: num(r.levelreq),
         mods: gemMods[r.code] || { weapon: [], armor: [], shield: [] },
+        upgrade: upgradeTo[r.code] || null,
       };
     })
     .sort((a, b) => a.rank - b.rank);

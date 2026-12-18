@@ -1,6 +1,7 @@
 'use strict';
 const { normalize, similarity } = require('./fuzzy');
 const { formatProp, sumProps } = require('./prop-text');
+const { runeUpgrade } = require('./rune-recipes');
 
 function entries(gd, kind) {
   const all = [];
@@ -68,7 +69,7 @@ function details(kind, id, gd) {
   if (kind === 'rune') {
     const r = gd.runes.find((x) => x.code === id);
     if (!r) return null;
-    return { kind, ...r, usedIn: gd.runewords.filter((w) => w.runes.includes(r.name)).map((w) => w.name).sort() };
+    return { kind, ...r, upgradeInfo: runeUpgrade(gd, r.name), usedIn: gd.runewords.filter((w) => w.runes.includes(r.name)).map((w) => w.name).sort() };
   }
   if (kind === 'unique' || kind === 'set') {
     const list = kind === 'unique' ? gd.uniques : gd.sets;
