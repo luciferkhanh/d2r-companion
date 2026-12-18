@@ -57,8 +57,22 @@ function createPipeline(gd, rules, ocr, opts = {}) {
         return { match, def: match.id ? gd.byId('rune', match.id) : null };
       }
       case 'runeword': {
-        const match = toMatch('runeword', bestMatch(item.nameLine, cand.runeword));
-        return { match, def: gd.runewords.find((r) => r.id === match.id) || null, base: baseFor(item.baseLine) };
+        const base = baseFor(item.baseLine);
+        let match = toMatch('runeword', bestMatch(item.nameLine, cand.runeword));
+        // the name is often mangled by the ⊕-shaped O ("LeRrRE"); the rune line ('OrtSol') names it too
+        if (!match.confident && item.runeLine) {
+          const fits = (r) => (!item.sockets || r.sockets === item.sockets)
+            && (!base || (r.itemTypes.some((t) => base.typeChain.includes(t)) && !r.excludeTypes.some((t) => base.typeChain.includes(t))));
+          const seq = item.runeLine.replace(/[^A-Za-z@]/g, '');
+          const m = bestMatch(seq, gd.runewords.filter(fits).map((r) => ({ id: r.id, name: r.runes.join('') })));
+          // few runewords fit one base and socket count, so a looser score is safe when the runner-up is far behind
+          const byRunes = { ...toMatch('runeword', m), confident: m.score >= 0.6 && m.score - m.secondScore >= 0.2 };
+          if (byRunes.confident) {
+            const rw = gd.runewords.find((r) => r.id === byRunes.id);
+            match = { ...byRunes, name: rw.name };
+          }
+        }
+        return { match, def: gd.runewords.find((r) => r.id === match.id) || null, base };
       }
       case 'unique':
       case 'set': {

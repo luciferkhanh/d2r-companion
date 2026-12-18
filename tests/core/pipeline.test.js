@@ -38,3 +38,19 @@ describe('lookup on screenshots', () => {
     expect(good.length / withBox.length).toBeGreaterThanOrEqual(0.85);
   });
 });
+
+describe('runeword name mangled by the ⊕ O (0.8.3)', () => {
+  const sharp = require('sharp');
+  const path = require('path');
+  const { loadGameData } = require('../../src/core/gamedata');
+  const { createPipeline } = require('../../src/core/pipeline');
+  it('names Lore from its rune line when the name reads "LeRrRE"', async () => {
+    const lines = ['LeRrRE', 'Full Helm', '‘ORrRTSOL’', 'DEFENSE: 26', 'REQUIRED LEVEL: 27', '+1 TO ALL SKILLS', 'SeckeTED (2)'];
+    const ocr = { readLines: async () => lines };
+    const p = createPipeline(loadGameData(path.join(__dirname, '../../data/build')), require('../../rules/rules.json'), ocr, { lang: 'vi' });
+    const { data, info } = await sharp(path.join(__dirname, '../fixtures/screens/real-lore-runeword-ortsol.png')).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    const r = await p.lookup({ data, width: info.width, height: info.height }, { x: 686, y: 269 });
+    expect(r.match.confident).toBe(true);
+    expect(r.match.name).toBe('Lore');
+  });
+});

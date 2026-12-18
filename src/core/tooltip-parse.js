@@ -39,6 +39,7 @@ function parseTooltip(rawLines, quality) {
     item.quality = 'rune';
   } else if (all.slice(1, 4).some(isRuneLine)) {
     item.quality = 'runeword';
+    item.runeLine = all.slice(1, 4).find(isRuneLine);
     item.baseLine = all[1] || null;
     header = 2;
   } else if (item.unidentified) {

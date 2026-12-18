@@ -2,6 +2,10 @@
 
 *Tiếng Việt: [xem bên dưới](#nhật-ký-thay-đổi).*
 
+## 0.8.3 – 2026-12-18
+
+- Fix: a runeword whose name the OCR mangles (Lore read as "LeRrRE") is now named from its rune line ('OrtSol'), matched only against runewords that fit the base and socket count.
+
 ## 0.8.2 – 2026-12-18
 
 - Library: each runeword now shows its stats and the bonuses its runes add for each item type it fits (weapon, helm/armor, shield), from the game's Runes.txt and Gems.txt. Unique and set lines read better too (chance-to-cast, charges, per-level stats, skill tabs).
@@ -69,6 +73,7 @@
 
 ## Nhật ký thay đổi
 
+- **0.8.3 (18/12/2026):** runeword bị đọc sai tên (Lore thành "LeRrRE") giờ được nhận ra qua dòng rune ('OrtSol'), chỉ so với các runeword hợp phôi và số lỗ.
 - **0.8.2 (18/12/2026):** Thư viện hiện chỉ số từng runeword và phần rune cộng thêm theo loại đồ (vũ khí, mũ/giáp, khiên); dòng chỉ số unique/set dễ đọc hơn; so tên chịu được chữ O bị đọc nhầm (e, c, @, 0…); ảnh báo lỗi không còn vẽ vòng tròn đè lên tooltip.
 - **0.8.1 (18/12/2026):** sửa lỗi runeword có rune chứa chữ O (Lore 'OrtSol', Insight, Spirit…) bị đọc nhầm thành unique không rõ, do chữ O hình ⊕ của game làm OCR bỏ mất dòng rune; con trỏ chuột đè mép trên tooltip không còn thành dòng tên rác.
 - **0.8.0 (17/12/2026):** nhận diện tooltip theo viền xám nên đọc đúng cả khi tooltip đè lên cảnh sáng, túi đồ, rương; đồ có lỗ hiện rõ số lỗ cố định, chỉ liệt kê runeword đúng số lỗ, gợi ý nên gắn gì; sửa lỗi đọc "Socketed (I)", dòng rác trên tên rune, chữ J của jewel.
