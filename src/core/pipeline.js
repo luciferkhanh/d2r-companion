@@ -5,6 +5,7 @@ const { parseTooltip } = require('./tooltip-parse');
 const { parseStatLine } = require('./stat-lines');
 const { bestMatch, normalize } = require('./fuzzy');
 const { rateStats } = require('./stat-rating');
+const { repairRareName } = require('./rare-name');
 const { checkRanges } = require('./ranges');
 const { socketInfo } = require('./sockets');
 const { findRunewords } = require('./runewords');
@@ -156,6 +157,7 @@ function createPipeline(gd, rules, ocr, opts = {}) {
         ({ match, def, base } = identify(item, stats));
       }
     }
+    if (['rare', 'crafted'].includes(item.quality)) item.displayName = repairRareName(item.nameLine, gd.rareNames);
     const rating = rateStats(stats, def && match.kind === 'base' ? def : base || (def && def.typeChain ? def : null), rules, builds, gd.affixMax);
     const ranges = (match.kind === 'unique' || match.kind === 'set') && match.confident ? checkRanges(def, stats) : [];
     const runewords = match.kind === 'base' && match.confident && def && !['magic', 'rare', 'crafted'].includes(item.quality) && !item.unidentified

@@ -108,7 +108,7 @@
     const label = tr(`o.${vk}`);
     const cls = `v-${vk}`;
     const affixedName = r.match.kind === 'base' && ['magic', 'rare', 'crafted'].includes(r.item.quality) && r.item.nameLine;
-    const name = affixedName ? r.item.nameLine : r.match.confident ? r.match.name : r.item.nameLine;
+    const name = affixedName ? (r.item.displayName || r.item.nameLine) : r.match.confident ? r.match.name : r.item.nameLine;
     const search = r.verdict.verdict === 'unsure'
       ? `<button class="search" data-search="${esc(r.item.nameLine)}">${tr('o.search')}</button>` : '';
     return `<div class="card">`

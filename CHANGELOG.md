@@ -2,6 +2,10 @@
 
 *Tiếng Việt: [xem bên dưới](#nhật-ký-thay-đổi).*
 
+## 0.8.6 – 2026-12-21
+
+- Rare and crafted names garbled by the ⊕-shaped O are put right from the game's RarePrefix/RareSuffix word lists ("Deem TALISMAN" → Doom Talisman, "STeME FINGER" → Stone Finger).
+
 ## 0.8.5 – 2026-12-21
 
 - Rings and amulets are now known bases, so rare/magic jewellery is identified (a rare ring named "Stone Finger" was "not sure" before).
@@ -86,6 +90,7 @@
 
 ## Nhật ký thay đổi
 
+- **0.8.6 (21/12/2026):** tên đồ rare/crafted bị đọc sai chữ O được sửa lại theo bảng tên của game ("Deem TALISMAN" → Doom Talisman).
 - **0.8.5 (21/12/2026):** nhận ra nhẫn/dây chuyền rare/magic; chấm từng chỉ số (tốt/khá/yếu) kể cả khi không đọc được tên; charm/jewel/nhẫn chấm theo mức roll tối đa của game (GC all res 13/15 → giữ); thêm mục "Hợp với" class, lối chơi và build; đọc chỉ số tốt hơn (+I3, #23%, chữ O bị đọc sai).
 - **0.8.4 (18/12/2026):** hướng dẫn ép lên cấp rune: tab Hướng dẫn có bảng đủ 32 công thức Cube (El → Zod); mỗi rune trong Thư viện hiện ép ra từ gì, ép lên thành gì và quy đổi ra rune thấp hơn kèm gem.
 - **0.8.3 (18/12/2026):** runeword bị đọc sai tên (Lore thành "LeRrRE") giờ được nhận ra qua dòng rune ('OrtSol'), chỉ so với các runeword hợp phôi và số lỗ.

@@ -54,3 +54,19 @@ describe('runeword name mangled by the ⊕ O (0.8.3)', () => {
     expect(r.match.name).toBe('Lore');
   });
 });
+
+describe('rare names repaired (0.8.6)', () => {
+  it('Doom Talisman read as "Deem TALISMAN"', async () => {
+    const sharp = require('sharp');
+    const path = require('path');
+    const { createPipeline } = require('../../src/core/pipeline');
+    const { createOcr } = require('../../src/vision/ocr');
+    const ocr = await createOcr();
+    const p = createPipeline(require('../../src/core/gamedata').loadGameData(), require('../../rules/rules.json'), ocr);
+    const { data, info } = await sharp(path.join(__dirname, '../fixtures/screens/real-rare-amulet-doom-talisman.png')).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    const r = await p.lookup({ data, width: info.width, height: info.height }, { x: 300, y: 168 });
+    await ocr.close();
+    expect(r.item.displayName).toBe('Doom Talisman');
+    expect(r.match.name).toBe('Amulet');
+  }, 60000);
+});

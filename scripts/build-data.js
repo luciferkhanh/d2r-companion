@@ -116,6 +116,10 @@ function buildData(rawDir, outDir) {
   }
   write('affix-max.json', affixMax);
 
+  // rare item name words (RarePrefix/RareSuffix.txt), to repair names the OCR garbles ("Deem Talisman" → "Doom Talisman")
+  const words = (t) => [...new Set(src.table(t).filter((r) => has(r.name)).map((r) => clean(src.str(r.name) || r.name)))].sort();
+  write('rare-names.json', { prefixes: words('rareprefix'), suffixes: words('raresuffix') });
+
   // runes
   // rune bonuses by item slot (Gems.txt), e.g. Ort: weapon lightning damage, helm/armor or shield lightning resist
   const gemMods = {};

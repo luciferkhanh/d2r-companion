@@ -361,5 +361,23 @@
       840,
       395
     ]
+  },
+  "real-rare-amulet-doom-talisman.png": {
+    "cursor": [
+      300,
+      168
+    ],
+    "box": [
+      0,
+      160,
+      635,
+      333
+    ],
+    "quality": "rare",
+    "name": "Amulet",
+    "verdict": "drop",
+    "mustName": true,
+    "shortName": true,
+    "note": "Ảnh Khanh gửi 21/12/2026: rare amulet 'Doom Talisman' đọc thành 'Deem TALISMAN'; tên được sửa lại nhờ bảng RarePrefix/RareSuffix."
   }
 }
