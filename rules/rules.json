@@ -679,5 +679,512 @@
    "move2",
    "move3"
   ]
+ },
+ "statRating": {
+  "_note": "Ngưỡng tham khảo cho đồ rare/magic/crafted và đồ không đọc chắc tên (patch 3.x). Đồ đáng giữ thường có cả chỉ số sống còn (kháng, máu, FHR) lẫn chỉ số sát thương (skill, FCR, ED, IAS) — theo các hướng dẫn loot của cộng đồng D2R (Maxroll, d2r-lootgoblin, almarsguides). 'great' = 2 điểm, 'good' = 1 điểm; ≥4 điểm GIỮ, ≥2 CÂN NHẮC.",
+  "keepPoints": 4,
+  "considerPoints": 2,
+  "list": [
+   {
+    "stats": [
+     "allskills"
+    ],
+    "good": 1,
+    "great": 2,
+    "tags": [
+     "all"
+    ]
+   },
+   {
+    "stats": [
+     "ama",
+     "sor",
+     "nec",
+     "pal",
+     "bar",
+     "dru",
+     "ass",
+     "war",
+     "randclassskill"
+    ],
+    "good": 1,
+    "great": 2,
+    "tags": [
+     "class"
+    ]
+   },
+   {
+    "stats": [
+     "skilltab"
+    ],
+    "good": 1,
+    "great": 3,
+    "tags": [
+     "class"
+    ]
+   },
+   {
+    "stats": [
+     "skill",
+     "oskill"
+    ],
+    "good": 1,
+    "great": 3,
+    "tags": [
+     "skill"
+    ]
+   },
+   {
+    "stats": [
+     "fireskill"
+    ],
+    "good": 1,
+    "great": 2,
+    "tags": [
+     "fire"
+    ]
+   },
+   {
+    "stats": [
+     "cast1",
+     "cast2",
+     "cast3"
+    ],
+    "good": 10,
+    "great": 20,
+    "tags": [
+     "caster"
+    ],
+    "slot": {
+     "ring": [
+      10,
+      10
+     ],
+     "amul": [
+      10,
+      10
+     ],
+     "glov": [
+      10,
+      10
+     ]
+    }
+   },
+   {
+    "stats": [
+     "swing1",
+     "swing2",
+     "swing3"
+    ],
+    "good": 10,
+    "great": 20,
+    "tags": [
+     "melee",
+     "ranged"
+    ]
+   },
+   {
+    "stats": [
+     "move1",
+     "move2",
+     "move3"
+    ],
+    "good": 20,
+    "great": 30,
+    "tags": [
+     "all"
+    ]
+   },
+   {
+    "stats": [
+     "balance1",
+     "balance2",
+     "balance3"
+    ],
+    "good": 10,
+    "great": 24,
+    "tags": [
+     "all"
+    ]
+   },
+   {
+    "stats": [
+     "res-all"
+    ],
+    "good": 10,
+    "great": 15,
+    "tags": [
+     "all"
+    ]
+   },
+   {
+    "stats": [
+     "res-fire",
+     "res-cold",
+     "res-ltng",
+     "res-pois"
+    ],
+    "good": 20,
+    "great": 30,
+    "tags": [
+     "all"
+    ]
+   },
+   {
+    "stats": [
+     "hp"
+    ],
+    "good": 30,
+    "great": 60,
+    "tags": [
+     "all"
+    ],
+    "slot": {
+     "ring": [
+      25,
+      40
+     ],
+     "scha": [
+      15,
+      20
+     ],
+     "lcha": [
+      20,
+      30
+     ],
+     "mcha": [
+      20,
+      40
+     ],
+     "jewl": [
+      15,
+      20
+     ]
+    }
+   },
+   {
+    "stats": [
+     "mana"
+    ],
+    "good": 60,
+    "great": 90,
+    "tags": [
+     "caster"
+    ],
+    "slot": {
+     "ring": [
+      40,
+      60
+     ],
+     "amul": [
+      40,
+      60
+     ]
+    }
+   },
+   {
+    "stats": [
+     "str"
+    ],
+    "good": 10,
+    "great": 20,
+    "tags": [
+     "all"
+    ],
+    "slot": {
+     "ring": [
+      10,
+      15
+     ],
+     "amul": [
+      10,
+      15
+     ]
+    }
+   },
+   {
+    "stats": [
+     "dex"
+    ],
+    "good": 10,
+    "great": 20,
+    "tags": [
+     "melee",
+     "ranged"
+    ],
+    "slot": {
+     "ring": [
+      10,
+      15
+     ],
+     "amul": [
+      10,
+      15
+     ]
+    }
+   },
+   {
+    "stats": [
+     "vit"
+    ],
+    "good": 10,
+    "great": 20,
+    "tags": [
+     "all"
+    ]
+   },
+   {
+    "stats": [
+     "enr"
+    ],
+    "good": 10,
+    "great": 20,
+    "tags": [
+     "caster"
+    ]
+   },
+   {
+    "stats": [
+     "lifesteal"
+    ],
+    "good": 5,
+    "great": 8,
+    "tags": [
+     "melee",
+     "ranged"
+    ]
+   },
+   {
+    "stats": [
+     "manasteal"
+    ],
+    "good": 4,
+    "great": 6,
+    "tags": [
+     "melee",
+     "ranged"
+    ]
+   },
+   {
+    "stats": [
+     "dmg%"
+    ],
+    "good": 80,
+    "great": 150,
+    "tags": [
+     "melee",
+     "ranged",
+     "physical"
+    ],
+    "slot": {
+     "jewl": [
+      30,
+      40
+     ]
+    }
+   },
+   {
+    "stats": [
+     "dmg-max"
+    ],
+    "good": 5,
+    "great": 10,
+    "tags": [
+     "melee",
+     "ranged",
+     "physical"
+    ]
+   },
+   {
+    "stats": [
+     "att"
+    ],
+    "good": 100,
+    "great": 200,
+    "tags": [
+     "melee",
+     "ranged",
+     "physical"
+    ]
+   },
+   {
+    "stats": [
+     "crush"
+    ],
+    "good": 20,
+    "great": 40,
+    "tags": [
+     "melee",
+     "ranged",
+     "physical"
+    ]
+   },
+   {
+    "stats": [
+     "deadly"
+    ],
+    "good": 20,
+    "great": 33,
+    "tags": [
+     "melee",
+     "ranged",
+     "physical"
+    ]
+   },
+   {
+    "stats": [
+     "openwounds"
+    ],
+    "good": 20,
+    "great": 40,
+    "tags": [
+     "melee",
+     "physical"
+    ]
+   },
+   {
+    "stats": [
+     "mag%"
+    ],
+    "good": 20,
+    "great": 35,
+    "tags": [
+     "mf"
+    ]
+   },
+   {
+    "stats": [
+     "pierce-fire",
+     "pierce-mag"
+    ],
+    "good": 10,
+    "great": 20,
+    "tags": [
+     "caster",
+     "fire"
+    ]
+   },
+   {
+    "stats": [
+     "pierce-cold"
+    ],
+    "good": 10,
+    "great": 20,
+    "tags": [
+     "caster",
+     "cold"
+    ]
+   },
+   {
+    "stats": [
+     "pierce-ltng",
+     "pierce-dmg"
+    ],
+    "good": 10,
+    "great": 20,
+    "tags": [
+     "caster",
+     "lightning"
+    ]
+   },
+   {
+    "stats": [
+     "pierce-pois"
+    ],
+    "good": 10,
+    "great": 20,
+    "tags": [
+     "caster",
+     "poison"
+    ]
+   },
+   {
+    "stats": [
+     "extra-fire"
+    ],
+    "good": 10,
+    "great": 20,
+    "tags": [
+     "caster",
+     "fire"
+    ]
+   },
+   {
+    "stats": [
+     "extra-cold"
+    ],
+    "good": 10,
+    "great": 20,
+    "tags": [
+     "caster",
+     "cold"
+    ]
+   },
+   {
+    "stats": [
+     "extra-ltng"
+    ],
+    "good": 10,
+    "great": 20,
+    "tags": [
+     "caster",
+     "lightning"
+    ]
+   },
+   {
+    "stats": [
+     "extra-pois"
+    ],
+    "good": 10,
+    "great": 20,
+    "tags": [
+     "caster",
+     "poison"
+    ]
+   },
+   {
+    "stats": [
+     "extra-mag"
+    ],
+    "good": 10,
+    "great": 20,
+    "tags": [
+     "caster",
+     "magic"
+    ]
+   },
+   {
+    "stats": [
+     "regen-mana"
+    ],
+    "good": 10,
+    "great": 20,
+    "tags": [
+     "caster"
+    ]
+   },
+   {
+    "stats": [
+     "nofreeze"
+    ],
+    "good": 0,
+    "great": 1,
+    "tags": [
+     "all"
+    ]
+   },
+   {
+    "stats": [
+     "ignore-ac"
+    ],
+    "good": 0,
+    "great": 0,
+    "tags": [
+     "melee",
+     "ranged",
+     "physical"
+    ]
+   }
+  ]
  }
 }

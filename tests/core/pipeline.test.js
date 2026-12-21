@@ -22,7 +22,7 @@ describe('lookup on screenshots', () => {
       if (exp.mustName) expect(r.match.confident && r.match.name).toBe(exp.name);
       // never confidently wrong
       if (r.match.confident) expect(r.match.name).toBe(exp.name);
-      else expect(r.verdict.verdict === 'unsure' || r.item.unidentified).toBe(true);
+      else expect(r.verdict.verdict === 'unsure' || r.verdict.nameUnsure || r.item.unidentified).toBe(true);
       if (r.match.confident && exp.verdict) expect(r.verdict.verdict).toBe(exp.verdict);
       if (r.match.confident && exp.quality && r.match.kind !== 'rune' && r.match.kind !== 'runeword') expect(r.item.quality).toBe(exp.quality);
       expect(r.timingsMs.total).toBeLessThanOrEqual(1000);

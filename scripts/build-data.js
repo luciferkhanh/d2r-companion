@@ -86,15 +86,35 @@ function buildData(rawDir, outDir) {
   for (const [kind, rows] of [['armor', src.table('armor')], ['weapon', src.table('weapons')], ['misc', src.table('misc')]]) {
     for (const r of rows) {
       if (!has(r.code) || !has(r.name)) continue;
-      if (kind === 'misc' && !['jewl', 'scha', 'mcha', 'lcha'].includes(r.type)) continue;
+      if (kind === 'misc' && !['jewl', 'scha', 'mcha', 'lcha', 'ring', 'amul'].includes(r.type)) continue;
       const tier = r.code === r.ultracode ? 'elite' : r.code === r.ubercode ? 'exceptional' : 'normal';
       bases.push({
         code: r.code, name: clean(src.str(r.code) || r.name), kind, type: r.type, typeChain: chain(r.type),
-        maxSockets: num(r.gemsockets), levelReq: num(r.levelreq), reqStr: num(r.reqstr), reqDex: num(r.reqdex), tier,
+        maxSockets: ['ring', 'amul'].includes(r.type) ? 0 : num(r.gemsockets), levelReq: num(r.levelreq), reqStr: num(r.reqstr), reqDex: num(r.reqdex), tier,
       });
     }
   }
   write('bases.json', bases);
+
+  // highest value each magic affix can roll on jewellery, charms and jewels (MagicPrefix/MagicSuffix.txt),
+  // so a read value can be graded against the real ceiling (Grand Charm all res 13 of 15 is near max)
+  const AFFIX_SLOTS = ['ring', 'amul', 'scha', 'mcha', 'lcha', 'jewl'];
+  const affixMax = {};
+  for (const tbl of ['magicprefix', 'magicsuffix']) {
+    for (const a of src.table(tbl)) {
+      const types = [1, 2, 3, 4, 5, 6, 7].map((i) => a[`itype${i}`]).filter(has).map(String);
+      for (const slot of AFFIX_SLOTS.filter((t) => types.includes(t))) {
+        for (const i of [1, 2, 3]) {
+          const code = a[`mod${i}code`];
+          if (!has(code) || !has(a[`mod${i}max`])) continue;
+          const key = String(code);
+          affixMax[slot] = affixMax[slot] || {};
+          affixMax[slot][key] = Math.max(affixMax[slot][key] || 0, num(a[`mod${i}max`]));
+        }
+      }
+    }
+  }
+  write('affix-max.json', affixMax);
 
   // runes
   // rune bonuses by item slot (Gems.txt), e.g. Ort: weapon lightning damage, helm/armor or shield lightning resist

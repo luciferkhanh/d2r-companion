@@ -2,6 +2,15 @@
 
 *Tiếng Việt: [xem bên dưới](#nhật-ký-thay-đổi).*
 
+## 0.8.5 – 2026-12-21
+
+- Rings and amulets are now known bases, so rare/magic jewellery is identified (a rare ring named "Stone Finger" was "not sure" before).
+- Every item is rated stat by stat (great / good / weak), even when its name can't be read; the verdict then comes from the stats and says the name is unclear.
+- Jewellery, charms and jewels are graded against the highest roll the game allows on that item (from MagicPrefix/MagicSuffix.txt): a Grand Charm with All Resistances +13 (max 15) is now a keep.
+- New "Suits" line: which classes, play styles (caster, melee, fire, cold…) and builds from the Builds tab the stats fit, e.g. +2 Sorceress skills and FCR → Blizzard / Lightning / Fire Sorceress.
+- Stat lines read better: "+I3" and "#23%" are fixed, class skills and single skills are told apart, and lines with a garbled O ("Pe1seN LENGTH…") are matched loosely.
+- If a name colour is misread as white but line two is a base, the item is treated as rare instead of an unknown base.
+
 ## 0.8.4 – 2026-12-18
 
 - Rune upgrades: the Guides tab lists all 32 Horadric Cube rune recipes (El → Zod, from the game's CubeMain.txt), and each rune in the Library shows what it is made from, what it upgrades to, and what one costs in lower runes and gems (e.g. 1 Ber = 4 Lo + 2 Flawless Topaz + 1 Flawless Amethyst).
@@ -77,6 +86,7 @@
 
 ## Nhật ký thay đổi
 
+- **0.8.5 (21/12/2026):** nhận ra nhẫn/dây chuyền rare/magic; chấm từng chỉ số (tốt/khá/yếu) kể cả khi không đọc được tên; charm/jewel/nhẫn chấm theo mức roll tối đa của game (GC all res 13/15 → giữ); thêm mục "Hợp với" class, lối chơi và build; đọc chỉ số tốt hơn (+I3, #23%, chữ O bị đọc sai).
 - **0.8.4 (18/12/2026):** hướng dẫn ép lên cấp rune: tab Hướng dẫn có bảng đủ 32 công thức Cube (El → Zod); mỗi rune trong Thư viện hiện ép ra từ gì, ép lên thành gì và quy đổi ra rune thấp hơn kèm gem.
 - **0.8.3 (18/12/2026):** runeword bị đọc sai tên (Lore thành "LeRrRE") giờ được nhận ra qua dòng rune ('OrtSol'), chỉ so với các runeword hợp phôi và số lỗ.
 - **0.8.2 (18/12/2026):** Thư viện hiện chỉ số từng runeword và phần rune cộng thêm theo loại đồ (vũ khí, mũ/giáp, khiên); dòng chỉ số unique/set dễ đọc hơn; so tên chịu được chữ O bị đọc nhầm (e, c, @, 0…); ảnh báo lỗi không còn vẽ vòng tròn đè lên tooltip.

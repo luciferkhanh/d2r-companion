@@ -6,6 +6,7 @@
   let L = 'vi';
   const tr = (k, p) => i18n.t(L, k, p);
   const KIND = { unique: 'Unique', set: 'Set', runeword: 'Runeword', rune: 'Rune', base: 'Base', none: '' };
+  const QUAL = { magic: 'Magic', rare: 'Rare', crafted: 'Crafted' };
   const TIER_VI = { normal: 'Normal', exceptional: 'Exceptional', elite: 'Elite' };
 
   const esc = (s) => String(s === undefined || s === null ? '' : s)
@@ -19,13 +20,15 @@
 
   function subtitle(r) {
     const parts = [];
-    const kind = KIND[r.match.kind] || '';
+    const affixed = r.match.kind === 'base' && ['magic', 'rare', 'crafted'].includes(r.item.quality);
+    const kind = affixed ? QUAL[r.item.quality] : KIND[r.match.kind] || '';
     if (kind) parts.push(kind);
+    if (affixed && r.match.confident) parts.push(r.match.name);
     if (r.match.kind === 'unique' || r.match.kind === 'set' || r.match.kind === 'runeword') {
       const baseName = (r.base && r.base.name) || r.item.baseLine;
       if (baseName) parts.push(baseName);
     }
-    if (r.match.kind === 'base' && r.def && r.def.tier) parts.push(TIER_VI[r.def.tier]);
+    if (r.match.kind === 'base' && r.def && r.def.tier && r.def.kind !== 'misc' && !affixed) parts.push(TIER_VI[r.def.tier]);
     if (r.item.sockets) parts.push(tr('o.sockets', { n: r.item.sockets }));
     if (r.item.ethereal) parts.push('Ethereal');
     if (r.item.unidentified) parts.push(tr('o.unid'));
@@ -34,6 +37,11 @@
 
   function rangeRows(r) {
     if (!r.ranges || !r.ranges.length) {
+      if (r.rating && r.rating.lines.length) {
+        const mark = { great: '★', good: '✓', weak: '·', other: '' };
+        return `<h3>${tr('o.statsHead')}</h3><ul class="stats graded">${r.rating.lines.map((l) => `<li class="g-${l.grade}"><span class="mk">${mark[l.grade]}</span>`
+          + `<span class="lbl">${esc(l.raw)}</span>${l.grade !== 'other' ? `<span class="gr">${tr(`o.g.${l.grade}`)}</span>` : ''}</li>`).join('')}</ul>`;
+      }
       if (!r.stats || !r.stats.length) return '';
       return `<ul class="stats">${r.stats.map((s) => `<li>${esc(s.raw)}</li>`).join('')}</ul>`;
     }
@@ -45,6 +53,18 @@
         + `<span class="num">${g.min}–${g.max}</span><span class="pct">${g.pct}%</span></li>`;
     });
     return `<ul class="ranges">${rows.join('')}</ul>`;
+  }
+
+  function fitRows(r) {
+    const f = r.rating && r.rating.fit;
+    if (!f || r.match.kind === 'rune' || !r.rating.lines.some((l) => l.grade === 'great' || l.grade === 'good')) return '';
+    const roles = f.roles.slice(0, 3).map((x) => tr(`o.role.${x}`));
+    const parts = [];
+    if (f.classes.length) parts.push(f.classes.join(', '));
+    if (roles.length) parts.push(roles.join(' · '));
+    let body = parts.length ? `<p class="fit-main">${esc(parts.join(' — '))}</p>` : `<p class="fit-main muted">${tr(f.universal ? 'o.fitAll' : 'o.fitNone')}</p>`;
+    if (f.builds.length && f.builds.length <= 5) body += `<p class="fit-builds">${f.builds.map((b) => esc(b.name)).join(' · ')}</p>`;
+    return `<h3>${tr('o.fit')}</h3>${body}`;
   }
 
   function socketRows(r) {
@@ -87,7 +107,8 @@
     const vk = ['keep', 'consider', 'drop', 'unsure'].includes(r.verdict.verdict) ? r.verdict.verdict : 'unsure';
     const label = tr(`o.${vk}`);
     const cls = `v-${vk}`;
-    const name = r.match.confident ? r.match.name : r.item.nameLine;
+    const affixedName = r.match.kind === 'base' && ['magic', 'rare', 'crafted'].includes(r.item.quality) && r.item.nameLine;
+    const name = affixedName ? r.item.nameLine : r.match.confident ? r.match.name : r.item.nameLine;
     const search = r.verdict.verdict === 'unsure'
       ? `<button class="search" data-search="${esc(r.item.nameLine)}">${tr('o.search')}</button>` : '';
     return `<div class="card">`
@@ -98,6 +119,7 @@
       + `<p class="reason">${esc(r.verdict.reason)}</p>`
       + priceRow(r)
       + rangeRows(r)
+      + fitRows(r)
       + socketRows(r)
       + runewordRows(r)
       + (r.timingsMs ? `<p class="foot">${r.timingsMs.total} ms</p>` : '')

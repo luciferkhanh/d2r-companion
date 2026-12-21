@@ -55,12 +55,24 @@ function rateBase(input, rules) {
   return v('drop', 'r.basePlain');
 }
 
+const goodCount = (rating) => rating.lines.filter((l) => l.grade === 'great' || l.grade === 'good').length;
+const rated = (rating) => rating.lines.filter((l) => l.grade !== 'other').length;
+
+/** Verdict from the stat lines alone (rare / magic / crafted, or when the name could not be read). */
+function rateByStats(rating) {
+  const n = goodCount(rating);
+  if (rating.verdict === 'keep') return v('keep', 'r.statsKeep', { n });
+  if (rating.verdict === 'consider') return v('consider', 'r.statsConsider', { n });
+  return v('drop', 'r.statsDrop');
+}
+
 function rateAffixes(input, rules) {
   const chain = (input.def && input.def.typeChain) || [];
   const cat = chain.includes('jewl') ? 'jewel'
     : chain.some((t) => CHARMS.includes(t)) ? 'charm'
       : input.item.quality === 'magic' ? 'magic' : 'rare';
   const wanted = (rules.valuableAffixes && rules.valuableAffixes[cat]) || [];
+  if (input.rating && input.rating.lines.some((l) => l.grade !== 'other')) return rateByStats(input.rating);
   const hits = (input.stats || []).filter((s) => (s.aliases || [s.stat]).some((a) => wanted.includes(a)));
   if (hits.length >= 2) return v('consider', 'r.affixMany', { n: hits.length });
   if (hits.length === 1 && (cat === 'charm' || cat === 'jewel' || cat === 'magic')) {
@@ -75,6 +87,11 @@ function evaluate(input, rules, lang = 'vi') {
   const { item, match } = input;
   if (item.unidentified) return v('consider', 'r.unid');
   if (!match || match.kind === 'none' || !match.confident) {
+    // name not read: still rate what the stat lines say, and say the name is unsure
+    if (input.rating && rated(input.rating) >= 2) {
+      const r = rateByStats(input.rating);
+      return { ...r, nameUnsure: true, reason: cut(`${t(LANG, 'r.nameUnsure')} ${r.reason}`) };
+    }
     return v('unsure', 'r.unsure');
   }
   switch (match.kind) {

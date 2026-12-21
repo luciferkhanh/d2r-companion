@@ -14,6 +14,7 @@ function loadGameData(dir = DEFAULT_DIR) {
     runewords: read('runewords.json'),
     runes: read('runes.json'),
     statTemplates: read('stat-templates.json'),
+    affixMax: fs.existsSync(path.join(dir, 'affix-max.json')) ? read('affix-max.json') : {},
   };
   const baseIdx = new Map();
   for (const b of gd.bases) if (!baseIdx.has(normalize(b.name))) baseIdx.set(normalize(b.name), b);

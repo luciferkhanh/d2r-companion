@@ -4,6 +4,7 @@ const { detectQuality } = require('../vision/name-color');
 const { parseTooltip } = require('./tooltip-parse');
 const { parseStatLine } = require('./stat-lines');
 const { bestMatch, normalize } = require('./fuzzy');
+const { rateStats } = require('./stat-rating');
 const { checkRanges } = require('./ranges');
 const { socketInfo } = require('./sockets');
 const { findRunewords } = require('./runewords');
@@ -25,6 +26,7 @@ function toMatch(kind, m) {
 }
 
 function createPipeline(gd, rules, ocr, opts = {}) {
+  const builds = opts.builds || require('../data/builds.json').builds;
   let lang = opts.lang || 'vi';
   let mode = opts.mode || 'offline';
   const cand = {
@@ -143,12 +145,24 @@ function createPipeline(gd, rules, ocr, opts = {}) {
         ({ match, def, base } = identify(item, stats));
       }
     }
+    // a ring/amulet/… whose name colour was misread as white: line 2 is a base, so line 1 is a rare/magic name
+    if (!match.confident && (!item.quality || item.quality === 'normal') && !item.baseLine && item.lines && item.lines[0]) {
+      const b = bestMatch(item.lines[0], cand.base);
+      if (b.score >= CONF_SCORE) {
+        item.quality = 'rare';
+        item.qualityGuessed = true;
+        item.baseLine = item.lines[0];
+        item.lines = item.lines.slice(1);
+        ({ match, def, base } = identify(item, stats));
+      }
+    }
+    const rating = rateStats(stats, def && match.kind === 'base' ? def : base || (def && def.typeChain ? def : null), rules, builds, gd.affixMax);
     const ranges = (match.kind === 'unique' || match.kind === 'set') && match.confident ? checkRanges(def, stats) : [];
     const runewords = match.kind === 'base' && match.confident && def && !['magic', 'rare', 'crafted'].includes(item.quality) && !item.unidentified
       ? findRunewords(def, item.sockets, gd, rules.runewordTiers, mode) : [];
-    const verdict = evaluate({ item, match, def, ranges, runewords, stats }, rules, lang);
+    const verdict = evaluate({ item, match, def, ranges, runewords, stats, rating }, rules, lang);
     const out = {
-      item, match, def: def || null, base: base || null, stats, ranges, runewords, verdict,
+      item, match, def: def || null, base: base || null, stats, ranges, runewords, verdict, rating,
       sockets: socketInfo(item, def, match),
       box: { x: box.x + region.x, y: box.y + region.y, width: box.width, height: box.height },
       timingsMs: { capture: t1 - t0, ocr: t2 - t1, total: Date.now() - t0 },

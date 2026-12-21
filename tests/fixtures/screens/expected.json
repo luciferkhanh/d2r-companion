@@ -343,5 +343,23 @@
     "note": "Ảnh Khanh gửi 18/12/2026 (Lore trong ô mũ, inventory); đã xoá vòng tròn tím đánh dấu con trỏ. Dòng 'OrtSol' bị đọc '@RTSOL' với độ tin 14. Tên ngắn: màu đọc từ dòng tên OCR, không từ dải đầu khung",
     "shortName": true,
     "mustName": true
+  },
+  "real-rare-ring-stone-finger.png": {
+    "cursor": [
+      420,
+      340
+    ],
+    "quality": "rare",
+    "name": "Ring",
+    "verdict": "drop",
+    "mustName": true,
+    "shortName": true,
+    "note": "Ảnh Khanh gửi 21/12/2026: rare ring 'Stone Finger' đọc thành 'STeME FINGER'; trước 0.8.5 app không có base Ring/Amulet nên báo không chắc. Mép trái tooltip sát mép ảnh.",
+    "box": [
+      0,
+      345,
+      840,
+      395
+    ]
   }
 }
