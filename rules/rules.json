@@ -681,7 +681,7 @@
   ]
  },
  "statRating": {
-  "_note": "Ngưỡng tham khảo cho đồ rare/magic/crafted và đồ không đọc chắc tên (patch 3.x). Đồ đáng giữ thường có cả chỉ số sống còn (kháng, máu, FHR) lẫn chỉ số sát thương (skill, FCR, ED, IAS) — theo các hướng dẫn loot của cộng đồng D2R (Maxroll, d2r-lootgoblin, almarsguides). 'great' = 2 điểm, 'good' = 1 điểm; ≥4 điểm GIỮ, ≥2 CÂN NHẮC.",
+  "_note": "Ngưỡng tham khảo cho đồ rare/magic/crafted và đồ không đọc chắc tên (patch 3.x). Đồ đáng giữ thường có cả chỉ số sống còn (kháng, máu, FHR) lẫn chỉ số sát thương (skill, FCR, ED, IAS) — theo các hướng dẫn loot của cộng đồng D2R (Maxroll, d2r-lootgoblin, almarsguides). 'great' = 2 điểm, 'good' = 1 điểm; ≥4 điểm GIỮ, ≥2 CÂN NHẮC. Dòng có keepAlone (+skill, +class skill, +skill tab) đạt mức 'great' thì đủ để GIỮ một mình.",
   "keepPoints": 4,
   "considerPoints": 2,
   "list": [
@@ -693,7 +693,8 @@
     "great": 2,
     "tags": [
      "all"
-    ]
+    ],
+    "keepAlone": true
    },
    {
     "stats": [
@@ -711,7 +712,8 @@
     "great": 2,
     "tags": [
      "class"
-    ]
+    ],
+    "keepAlone": true
    },
    {
     "stats": [
@@ -721,7 +723,8 @@
     "great": 3,
     "tags": [
      "class"
-    ]
+    ],
+    "keepAlone": true
    },
    {
     "stats": [
@@ -732,7 +735,8 @@
     "great": 3,
     "tags": [
      "skill"
-    ]
+    ],
+    "keepAlone": true
    },
    {
     "stats": [

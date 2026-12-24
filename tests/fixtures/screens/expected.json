@@ -379,5 +379,22 @@
     "mustName": true,
     "shortName": true,
     "note": "Ảnh Khanh gửi 21/12/2026: rare amulet 'Doom Talisman' đọc thành 'Deem TALISMAN'; tên được sửa lại nhờ bảng RarePrefix/RareSuffix."
+  },
+  "real-magic-amulet-cut-left.png": {
+    "cursor": [
+      480,
+      572
+    ],
+    "box": [
+      0,
+      566,
+      836,
+      272
+    ],
+    "quality": "magic",
+    "name": "Amulet",
+    "verdict": "keep",
+    "mustName": true,
+    "note": "Ảnh Khanh gửi 24/12/2026: Glacial Amulet of Sorcery (+3 Cold Skills), tooltip bị mép màn hình/cửa sổ cắt mất cạnh trái nên trước 0.8.7 không tìm được khung (ra tên rác 'Jfm')."
   }
 }

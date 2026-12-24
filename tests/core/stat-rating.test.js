@@ -8,6 +8,12 @@ const base = (name) => gd.bases.find((b) => b.name === name);
 const rate = (lines, baseName) => rateStats(lines.map((l) => parseStatLine(l, gd.statTemplates)).filter(Boolean), base(baseName), rules, builds, gd.affixMax);
 
 describe('rateStats', () => {
+  it('+3 Cold Skills amulet (bug report 24/12) is a keep for the Blizzard Sorceress', () => {
+    const r = rate(['Required Level: 45', '+3 To CoLD SkiLLs (SORCERESS ONLY)', '*15 Te ENERGY'], 'Amulet');
+    expect(r.verdict).toBe('keep');
+    expect(r.fit.classes).toEqual(['Sorceress']);
+    expect(r.fit.builds[0].id).toBe('blizzard-sorc');
+  });
   it('Grand Charm all res 13 (cap 15) is a keep, also when "13" reads "I3"', () => {
     const r = rate(['Required Level: 27', 'All Resistances +I3'], 'Grand Charm');
     expect(r.lines.find((l) => /Resist/i.test(l.raw)).grade).toBe('great');

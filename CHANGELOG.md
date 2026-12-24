@@ -2,6 +2,11 @@
 
 *Tiếng Việt: [xem bên dưới](#nhật-ký-thay-đổi).*
 
+## 0.8.7 – 2026-12-24
+
+- Fix: a tooltip cut off by the edge of the screen or game window (its left or right border missing) is now found. Before, the app read the wrong area and showed a junk name with no stats.
+- A single top-roll skill line (+3 to a skill tab, +2 class skills, +1 all skills) is enough to keep jewellery; "+3 to Cold Skills" points to cold builds (Blizzard Sorceress) first.
+
 ## 0.8.6 – 2026-12-21
 
 - Rare and crafted names garbled by the ⊕-shaped O are put right from the game's RarePrefix/RareSuffix word lists ("Deem TALISMAN" → Doom Talisman, "STeME FINGER" → Stone Finger).
@@ -90,6 +95,7 @@
 
 ## Nhật ký thay đổi
 
+- **0.8.7 (24/12/2026):** tìm được tooltip bị mép màn hình/cửa sổ game cắt mất một cạnh (trước đó ra tên rác, không có chỉ số); dây chuyền/nhẫn có dòng skill roll tối đa (vd. +3 Cold Skills) được GIỮ và gợi ý đúng build băng.
 - **0.8.6 (21/12/2026):** tên đồ rare/crafted bị đọc sai chữ O được sửa lại theo bảng tên của game ("Deem TALISMAN" → Doom Talisman).
 - **0.8.5 (21/12/2026):** nhận ra nhẫn/dây chuyền rare/magic; chấm từng chỉ số (tốt/khá/yếu) kể cả khi không đọc được tên; charm/jewel/nhẫn chấm theo mức roll tối đa của game (GC all res 13/15 → giữ); thêm mục "Hợp với" class, lối chơi và build; đọc chỉ số tốt hơn (+I3, #23%, chữ O bị đọc sai).
 - **0.8.4 (18/12/2026):** hướng dẫn ép lên cấp rune: tab Hướng dẫn có bảng đủ 32 công thức Cube (El → Zod); mỗi rune trong Thư viện hiện ép ra từ gì, ép lên thành gì và quy đổi ra rune thấp hơn kèm gem.

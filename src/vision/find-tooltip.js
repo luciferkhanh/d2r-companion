@@ -153,12 +153,17 @@ function findFramed(img, cursor) {
     const y0 = ys[0]; const y1 = ys[ys.length - 1];
     if (y1 - y0 < 40 || x1 - x0 > MAX_W || y1 - y0 > MAX_H) continue;
     // the left and right edges must be frame grey along most of the height
-    if (frameRatioCol(img, x0, y0, y1) < 0.8 || frameRatioCol(img, x1, y0, y1) < 0.8) continue;
+    // a tooltip pushed past the screen's (or game window's) edge has that side cut off: accept the other three
+    const leftCut = x0 === 0;
+    const rightCut = x1 === img.width - 1;
+    if (leftCut && rightCut) continue;
+    if ((!leftCut && frameRatioCol(img, x0, y0, y1) < 0.8) || (!rightCut && frameRatioCol(img, x1, y0, y1) < 0.8)) continue;
     const dx = Math.max(x0 - cursor.x, 0, cursor.x - x1);
     const dy = Math.max(y0 - cursor.y, 0, cursor.y - y1);
     const dist = Math.hypot(dx, dy);
     if (dist > (dx === 0 ? MAX_DIST_ABOVE : MAX_DIST)) continue;
-    cands.push({ dist, area: (x1 - x0) * (y1 - y0), box: { x: x0 + 1, y: y0 + 1, width: x1 - x0 - 1, height: y1 - y0 - 1 } });
+    const bx = leftCut ? 0 : x0 + 1;
+    cands.push({ dist, area: (x1 - x0) * (y1 - y0), box: { x: bx, y: y0 + 1, width: (rightCut ? x1 + 1 : x1) - bx, height: y1 - y0 - 1 } });
   }
   cands.sort((a, b) => a.dist - b.dist || b.area - a.area);
   return cands.length ? cands[0].box : null;

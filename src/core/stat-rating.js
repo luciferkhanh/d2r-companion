@@ -37,7 +37,7 @@ function skillOwner(param, builds) {
     const c = CLASSES.find((x) => lc(x) === lc(only[1]));
     if (c) return { cls: c, builds: builds.filter((b) => b.class === c && b.final.some((f) => lc(f[0]).includes(p))).map((b) => b.id) };
   }
-  if (TAB_CLASS[p] !== undefined) return { cls: TAB_CLASS[p], builds: [] };
+  if (TAB_CLASS[p] !== undefined) return { cls: TAB_CLASS[p], builds: [], element: ['fire', 'cold', 'lightning'].includes(p) ? p : null };
   const users = builds.filter((b) => b.final.some((f) => lc(f[0]).split(/ \/ |, /).some((n) => n === p || n.startsWith(`${p} `))));
   const cls = users.length ? users[0].class : null;
   return { cls, builds: users.map((b) => b.id) };
@@ -51,6 +51,7 @@ function rateStats(stats, def, rules, builds = [], affixMax = {}) {
   const cfg = rules.statRating || { list: [] };
   const slot = slotOf(def);
   let points = 0;
+  let keepAlone = false;
   const lines = [];
   for (const s of stats || []) {
     const al = s.aliases || [s.stat];
@@ -70,15 +71,17 @@ function rateStats(stats, def, rules, builds = [], affixMax = {}) {
       const o = skillOwner(s.param, builds);
       line.cls = o.cls;
       line.builds = o.builds;
+      if (o.element) line.tags.push(o.element); // "+3 to Cold Skills" → cold builds first
     }
     points += grade === 'great' ? 2 : grade === 'good' ? 1 : 0;
+    if (r.keepAlone && grade === 'great') keepAlone = true;
     lines.push(line);
   }
   // a charm or jewel has one or two lines, so one top roll is already worth keeping
   const small = ['scha', 'mcha', 'lcha', 'jewl'].includes(slot);
   const keepAt = small ? 2 : (cfg.keepPoints || 4);
   const considerAt = small ? 2 : (cfg.considerPoints || 2);
-  const verdict = points >= keepAt ? 'keep' : points >= considerAt ? 'consider' : 'drop';
+  const verdict = points >= keepAt || keepAlone ? 'keep' : points >= considerAt ? 'consider' : 'drop';
   return { lines, points, verdict, fit: buildFit(lines, builds) };
 }
 
@@ -92,7 +95,12 @@ function buildFit(lines, builds) {
     let score = 0;
     for (const l of useful) {
       const w = l.grade === 'great' ? 2 : 1;
-      if (l.cls) { score += l.cls === b.class ? 3 * w : -10; if (l.builds && l.builds.includes(b.id)) score += 3; continue; }
+      if (l.cls) {
+        score += l.cls === b.class ? 3 * w : -10;
+        if (l.builds && l.builds.includes(b.id)) score += 3;
+        if (l.tags.some((t) => ['fire', 'cold', 'lightning'].includes(t) && (b.tags || []).includes(t))) score += 3;
+        continue;
+      }
       if (l.tags.includes('all')) continue;
       if (l.tags.some((t) => (b.tags || []).includes(t))) score += w;
       else if (l.tags.includes('caster') && (b.tags || []).includes('melee')) score -= w;
