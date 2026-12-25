@@ -1,4 +1,5 @@
 'use strict';
+const { similarity } = require('./fuzzy');
 
 const QUALITY_WORDS = /^(superior|cracked|damaged|crude|low quality)\s+/i;
 const TWO_LINE = new Set(['unique', 'set', 'rare', 'crafted', 'runeword']);
@@ -30,7 +31,12 @@ function parseTooltip(rawLines, quality) {
     if (/^unidentified$/i.test(l)) item.unidentified = true;
     if (/\bethereal\b/i.test(l)) item.ethereal = true;
     // OCR: "SeockeTED (2)", "ockeTED (I)" — the game font draws 1 like a capital I
-    const s = l.match(/\w{0,4}ck\w{0,3}ted\s*[(\[{]\s*([1-6Il|!])\s*[)\]}]/i);
+    // "Socketed (3)", also as the OCR garbles it: "SeckeTeED (3)", "Sock@ted [I]"
+    let s = l.match(/\w{0,4}ck\w{0,3}ted\s*[(\[{]\s*([1-6Il|!])\s*[)\]}]/i);
+    if (!s) {
+      const m = l.trim().match(/^([A-Za-z@0-9]{5,12})\s*[(\[{]\s*([1-6Il|!])\s*[)\]}]$/);
+      if (m && similarity(m[1], 'socketed') >= 0.6) s = [m[0], m[2]];
+    }
     if (s && !/inserted/i.test(l)) item.sockets = /\d/.test(s[1]) ? Number(s[1]) : 1;
   }
 

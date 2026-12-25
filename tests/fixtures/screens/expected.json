@@ -396,5 +396,23 @@
     "verdict": "keep",
     "mustName": true,
     "note": "Ảnh Khanh gửi 24/12/2026: Glacial Amulet of Sorcery (+3 Cold Skills), tooltip bị mép màn hình/cửa sổ cắt mất cạnh trái nên trước 0.8.7 không tìm được khung (ra tên rác 'Jfm')."
+  },
+  "real-superior-breast-plate-3os.png": {
+    "cursor": [
+      230,
+      212
+    ],
+    "quality": "normal",
+    "name": "Breast Plate",
+    "verdict": "consider",
+    "mustName": true,
+    "note": "Ảnh Khanh gửi 25/12/2026: Superior Breast Plate 3 lỗ, dòng 'Socketed (3)' đọc thành 'SeckeTeED (3)' nên trước 0.8.8 app tưởng chưa có lỗ và gợi ý Stealth (2 lỗ). Mép trái tooltip bị cắt.",
+    "box": [
+      0,
+      200,
+      471,
+      307
+    ],
+    "sockets": 3
   }
 }

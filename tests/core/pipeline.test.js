@@ -20,6 +20,7 @@ describe('lookup on screenshots', () => {
       results[file] = r;
       if (!exp.box) { expect(r).toEqual({ empty: true }); return; }
       if (exp.mustName) expect(r.match.confident && r.match.name).toBe(exp.name);
+      if (exp.sockets) expect(r.item.sockets).toBe(exp.sockets);
       // never confidently wrong
       if (r.match.confident) expect(r.match.name).toBe(exp.name);
       else expect(r.verdict.verdict === 'unsure' || r.verdict.nameUnsure || r.item.unidentified).toBe(true);

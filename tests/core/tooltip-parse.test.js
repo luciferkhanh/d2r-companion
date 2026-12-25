@@ -79,3 +79,14 @@ describe('rune line with a misread O (0.8.1)', () => {
     expect(it2.lines).not.toContain("'ORrRTSOL'");
   });
 });
+
+describe('garbled socket line (0.8.8)', () => {
+  const { parseTooltip } = require('../../src/core/tooltip-parse');
+  it('reads "SeckeTeED (3)" as 3 sockets', () => {
+    const it3 = parseTooltip(['SUPERIeR BREAST PLATE', 'DEFENSE: 73', '+6% ENHANCED DEFENSE', 'SeckeTeED (3)'], 'superior');
+    expect(it3.sockets).toBe(3);
+  });
+  it('does not take other "(n)" lines as sockets', () => {
+    expect(parseTooltip(['Lore', 'Full Helm', 'Level 3 (2)'], 'normal').sockets).toBe(null);
+  });
+});

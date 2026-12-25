@@ -2,6 +2,11 @@
 
 *Tiếng Việt: [xem bên dưới](#nhật-ký-thay-đổi).*
 
+## 0.8.8 – 2026-12-25
+
+- Fix: a socket line garbled by the OCR ("SeckeTeED (3)") was missed, so a 3-socket base was treated as unsocketed and offered 2-socket runewords (Stealth). The line is now matched loosely, and only runewords with exactly that many sockets are listed.
+- Superior bases say "Superior" on the card.
+
 ## 0.8.7 – 2026-12-24
 
 - Fix: a tooltip cut off by the edge of the screen or game window (its left or right border missing) is now found. Before, the app read the wrong area and showed a junk name with no stats.
@@ -95,6 +100,7 @@
 
 ## Nhật ký thay đổi
 
+- **0.8.8 (25/12/2026):** sửa lỗi đọc sai dòng "Socketed (3)" (thành "SeckeTeED (3)") khiến phôi 3 lỗ bị coi là chưa có lỗ và gợi ý runeword 2 lỗ; phôi Superior ghi rõ trên thẻ.
 - **0.8.7 (24/12/2026):** tìm được tooltip bị mép màn hình/cửa sổ game cắt mất một cạnh (trước đó ra tên rác, không có chỉ số); dây chuyền/nhẫn có dòng skill roll tối đa (vd. +3 Cold Skills) được GIỮ và gợi ý đúng build băng.
 - **0.8.6 (21/12/2026):** tên đồ rare/crafted bị đọc sai chữ O được sửa lại theo bảng tên của game ("Deem TALISMAN" → Doom Talisman).
 - **0.8.5 (21/12/2026):** nhận ra nhẫn/dây chuyền rare/magic; chấm từng chỉ số (tốt/khá/yếu) kể cả khi không đọc được tên; charm/jewel/nhẫn chấm theo mức roll tối đa của game (GC all res 13/15 → giữ); thêm mục "Hợp với" class, lối chơi và build; đọc chỉ số tốt hơn (+I3, #23%, chữ O bị đọc sai).

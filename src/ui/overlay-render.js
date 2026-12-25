@@ -23,6 +23,7 @@
     const affixed = r.match.kind === 'base' && ['magic', 'rare', 'crafted'].includes(r.item.quality);
     const kind = affixed ? QUAL[r.item.quality] : KIND[r.match.kind] || '';
     if (kind) parts.push(kind);
+    if (r.match.kind === 'base' && /^sup\w*r\b/i.test(r.item.nameLine || '')) parts.push('Superior');
     if (affixed && r.match.confident) parts.push(r.match.name);
     if (r.match.kind === 'unique' || r.match.kind === 'set' || r.match.kind === 'runeword') {
       const baseName = (r.base && r.base.name) || r.item.baseLine;
