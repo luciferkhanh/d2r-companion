@@ -56,7 +56,7 @@ function rateStats(stats, def, rules, builds = [], affixMax = {}) {
   for (const s of stats || []) {
     const al = s.aliases || [s.stat];
     const r = cfg.list.find((x) => x.stats.some((id) => al.includes(id)));
-    if (!r) { if (!/^(levelreq|ac|dur|req)/.test(s.stat)) lines.push({ raw: s.raw, grade: 'other', tags: [] }); continue; }
+    if (!r) { if (!/^(levelreq|ac|dur|req|sock)/.test(s.stat) && !/\(\s*[1-6Il|!]\s*\)\s*$/.test(s.raw || '')) lines.push({ raw: s.raw, grade: 'other', tags: [] }); continue; }
     let [good, great] = (r.slot && slot && r.slot[slot]) || [r.good, r.great];
     // on jewellery, charms and jewels grade against the highest roll the game allows there
     const cap = slot && affixMax[slot] ? Math.max(0, ...al.map((a) => affixMax[slot][a] || 0)) : 0;
