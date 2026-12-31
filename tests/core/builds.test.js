@@ -39,6 +39,6 @@ describe('build guides', () => {
     const all = data.builds.flatMap((b) => buildDetails(data, b.id, gd)).flatMap((d) => [...d.gear.early, ...d.gear.end].flatMap(([, i]) => i));
     const named = all.filter((i) => !/skiller|Sunder|hiếm|\+/.test(i.name));
     const unknown = named.filter((i) => i.kind === 'text').map((i) => i.name);
-    expect([...new Set(unknown)]).toEqual(['Hellwarden\'s Will']);
+    expect([...new Set(unknown)]).toEqual([]);
   });
 });

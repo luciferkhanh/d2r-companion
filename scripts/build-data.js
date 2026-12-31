@@ -158,6 +158,7 @@ function buildData(rawDir, outDir) {
   // skill ids used as property params (e.g. Fury "skill 147" = Frenzy)
   const skillById = {};
   for (const k of src.table('skills')) if (has(k['*Id']) && has(k.skill)) skillById[String(k['*Id'])] = String(k.skill);
+  write('skill-names.json', [...new Set(Object.values(skillById))].sort());
   const skillParam = (p) => (/^\d+$/.test(p.param) && /skill|charged|aura/.test(p.stat) && skillById[p.param] ? { ...p, param: skillById[p.param] } : p);
   const RW_PROP = { prop: (i) => `T1Code${i}`, par: (i) => `T1Param${i}`, min: (i) => `T1Min${i}`, max: (i) => `T1Max${i}` };
 
@@ -183,10 +184,13 @@ function buildData(rawDir, outDir) {
   write('runewords.json', runewords);
 
   // uniques and sets
+  // a few Reign of the Warlock rows in the d2data dump still carry a placeholder index and no string;
+  // their in-game names (checked on d2runewizard.com / d2emu.com, patch 3.x)
+  const NAME_FIX = { 'Unique Warlock Helm': "Hellwarden's Will" };
   const uniques = src.table('uniqueitems')
     .filter((r) => has(r.index) && has(r.code))
     .map((r) => ({
-      id: r.index, name: clean(src.str(r.index) || r.index), baseCode: r.code,
+      id: r.index, name: NAME_FIX[r.index] || clean(src.str(r.index) || r.index), baseCode: r.code,
       levelReq: num(r['lvl req']), ladderOnly: false, props: props(r, 12, PROP),
     }));
   write('uniques.json', uniques);

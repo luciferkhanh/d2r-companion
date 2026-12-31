@@ -27,3 +27,20 @@ describe('parseStatLine on real D2R OCR output', () => {
     expect(parseStatLine('ADDS [-3 LIGHTNING DAMAGE', t)).toMatchObject({ value: 1 });
   });
 });
+
+describe('slashed zero read as Q/@/O (0.8.9)', () => {
+  const { loadGameData } = require('../../src/core/gamedata');
+  const tt = loadGameData().statTemplates;
+  it('reads the Hellwarden lines', () => {
+    expect(parseStatLine('~%2Q% INCREASED ATTACK SPEED', tt)).toMatchObject({ value: 20 });
+    expect(parseStatLine('‘ “2Q% FASTER CAST RATE', tt)).toMatchObject({ value: 20 });
+    expect(parseStatLine('~8% To ENEMY FIRE RESISTANCE', tt)).toMatchObject({ value: 8 });
+    expect(parseStatLine('#4 Te MANA AFTER £ACH KILL', tt)).toMatchObject({ value: 4 });
+  });
+  it('keeps the other readings of a long zero run', () => {
+    const s = parseStatLine('*2QO@% ENHANCED DEFENSE', tt);
+    expect(s.value).toBe(200);
+    expect(s.alts).toEqual([20, 200, 2000]);
+  });
+});
+

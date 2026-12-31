@@ -2,6 +2,13 @@
 
 *Tiếng Việt: [xem bên dưới](#nhật-ký-thay-đổi).*
 
+## 0.8.9 – 2027-01-01
+
+- Fix: Hellwarden's Will (Reign of the Warlock unique) was missing by name — the game-data dump lists it as "Unique Warlock Helm". Without a name, the verdict depended on how the OCR read the numbers that time, so the same helm came out as keep one time and drop the next.
+- The game's slashed zero Ø, which the OCR returns as Q, @, O or two or three of them ("+2Q%", "+2QO@%"), is read as zeros; for uniques and sets the reading that fits the item's real range is used (+200% Enhanced Defense, not +2%).
+- "+4 to Mana after each Kill" is no longer mistaken for a skill line.
+- A unique or set item that a build in the Builds tab uses says so on the card and is a keep.
+
 ## 0.8.8 – 2026-12-25
 
 - Fix: a socket line garbled by the OCR ("SeckeTeED (3)") was missed, so a 3-socket base was treated as unsocketed and offered 2-socket runewords (Stealth). The line is now matched loosely, and only runewords with exactly that many sockets are listed.
@@ -100,6 +107,7 @@
 
 ## Nhật ký thay đổi
 
+- **0.8.9 (01/01/2027):** nhận ra Hellwarden's Will (unique mới của Reign of the Warlock, dữ liệu gốc ghi tên tạm); đọc đúng số 0 hình Ø (Q, @, QO@…) và chọn cách đọc khớp khoảng chỉ số của món; món unique/set mà build trong app dùng thì ghi rõ và GIỮ.
 - **0.8.8 (25/12/2026):** sửa lỗi đọc sai dòng "Socketed (3)" (thành "SeckeTeED (3)") khiến phôi 3 lỗ bị coi là chưa có lỗ và gợi ý runeword 2 lỗ; phôi Superior ghi rõ trên thẻ.
 - **0.8.7 (24/12/2026):** tìm được tooltip bị mép màn hình/cửa sổ game cắt mất một cạnh (trước đó ra tên rác, không có chỉ số); dây chuyền/nhẫn có dòng skill roll tối đa (vd. +3 Cold Skills) được GIỮ và gợi ý đúng build băng.
 - **0.8.6 (21/12/2026):** tên đồ rare/crafted bị đọc sai chữ O được sửa lại theo bảng tên của game ("Deem TALISMAN" → Doom Talisman).

@@ -158,7 +158,12 @@ function createPipeline(gd, rules, ocr, opts = {}) {
       }
     }
     if (['rare', 'crafted'].includes(item.quality)) item.displayName = repairRareName(item.nameLine, gd.rareNames);
-    const rating = rateStats(stats, def && match.kind === 'base' ? def : base || (def && def.typeChain ? def : null), rules, builds, gd.affixMax);
+    const rating = rateStats(stats, def && match.kind === 'base' ? def : base || (def && def.typeChain ? def : null), rules, builds, gd.affixMax, gd.skillNames);
+    // a known unique/set/runeword that the Builds tab recommends: name those builds
+    if (match.confident && ['unique', 'set', 'runeword'].includes(match.kind) && rating) {
+      const used = builds.filter((b) => JSON.stringify(b.gear || b).includes(`"${match.name}"`));
+      rating.fit.usedBy = used.map((b) => ({ id: b.id, name: b.name, class: b.class }));
+    }
     const ranges = (match.kind === 'unique' || match.kind === 'set') && match.confident ? checkRanges(def, stats) : [];
     const runewords = match.kind === 'base' && match.confident && def && !['magic', 'rare', 'crafted'].includes(item.quality) && !item.unidentified
       ? findRunewords(def, item.sockets, gd, rules.runewordTiers, mode) : [];

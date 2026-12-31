@@ -44,8 +44,9 @@
     ],
     "quality": "set",
     "name": "Tal Rasha's Horadric Crest",
-    "verdict": "consider",
-    "synthetic": true
+    "verdict": "keep",
+    "synthetic": true,
+    "note": "Từ 0.8.9: build trong app dùng món này → giữ."
   },
   "synthetic-rune-ber.png": {
     "cursor": [
@@ -414,5 +415,22 @@
       307
     ],
     "sockets": 3
+  },
+  "real-unique-hellwardens-will.png": {
+    "cursor": [
+      330,
+      390
+    ],
+    "box": [
+      105,
+      374,
+      559,
+      552
+    ],
+    "quality": "unique",
+    "name": "Hellwarden's Will",
+    "verdict": "keep",
+    "mustName": true,
+    "note": "Ảnh Khanh gửi 01/01/2027: unique Reign of the Warlock, trong dữ liệu d2data có tên tạm 'Unique Warlock Helm' nên trước 0.8.9 không nhận ra; số 0 hình Ø đọc thành Q/@/QO@."
   }
 }

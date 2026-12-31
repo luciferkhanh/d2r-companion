@@ -1061,8 +1061,8 @@
      "pierce-fire",
      "pierce-mag"
     ],
-    "good": 10,
-    "great": 20,
+    "good": 5,
+    "great": 8,
     "tags": [
      "caster",
      "fire"
@@ -1072,8 +1072,8 @@
     "stats": [
      "pierce-cold"
     ],
-    "good": 10,
-    "great": 20,
+    "good": 5,
+    "great": 8,
     "tags": [
      "caster",
      "cold"
@@ -1084,8 +1084,8 @@
      "pierce-ltng",
      "pierce-dmg"
     ],
-    "good": 10,
-    "great": 20,
+    "good": 5,
+    "great": 8,
     "tags": [
      "caster",
      "lightning"
@@ -1095,8 +1095,8 @@
     "stats": [
      "pierce-pois"
     ],
-    "good": 10,
-    "great": 20,
+    "good": 5,
+    "great": 8,
     "tags": [
      "caster",
      "poison"

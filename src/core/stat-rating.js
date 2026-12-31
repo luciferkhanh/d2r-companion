@@ -47,7 +47,8 @@ function skillOwner(param, builds) {
  * Rate stats.
  * → { lines: [{ raw, grade: 'great'|'good'|'weak'|'other', tags, cls?, builds? }], points, verdict, fit: { roles, classes, builds } }
  */
-function rateStats(stats, def, rules, builds = [], affixMax = {}) {
+function rateStats(stats, def, rules, builds = [], affixMax = {}, skillNames = null) {
+  const known = skillNames ? new Set(skillNames.map(lc)) : null;
   const cfg = rules.statRating || { list: [] };
   const slot = slotOf(def);
   let points = 0;
@@ -55,7 +56,12 @@ function rateStats(stats, def, rules, builds = [], affixMax = {}) {
   const lines = [];
   for (const s of stats || []) {
     const al = s.aliases || [s.stat];
-    const r = cfg.list.find((x) => x.stats.some((id) => al.includes(id)));
+    let r = cfg.list.find((x) => x.stats.some((id) => al.includes(id)));
+    // "+4 to Mana after each Kill" can fit the "+# to [Skill]" pattern: only real skills or skill tabs count
+    if (r && r.tags.includes('skill') && known) {
+      const p = lc(s.param).replace(/ \(\w+ only\)$/, '').replace(/ skills?$/, '');
+      if (!known.has(p) && TAB_CLASS[p] === undefined) r = null;
+    }
     if (!r) { if (!/^(levelreq|ac|dur|req|sock)/.test(s.stat) && !/\(\s*[1-6Il|!]\s*\)\s*$/.test(s.raw || '')) lines.push({ raw: s.raw, grade: 'other', tags: [] }); continue; }
     let [good, great] = (r.slot && slot && r.slot[slot]) || [r.good, r.great];
     // on jewellery, charms and jewels grade against the highest roll the game allows there

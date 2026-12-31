@@ -5,9 +5,14 @@ const rules = require('../../rules/rules.json');
 const builds = require('../../src/data/builds.json').builds;
 const gd = loadGameData();
 const base = (name) => gd.bases.find((b) => b.name === name);
-const rate = (lines, baseName) => rateStats(lines.map((l) => parseStatLine(l, gd.statTemplates)).filter(Boolean), base(baseName), rules, builds, gd.affixMax);
+const rate = (lines, baseName) => rateStats(lines.map((l) => parseStatLine(l, gd.statTemplates)).filter(Boolean), base(baseName), rules, builds, gd.affixMax, gd.skillNames);
 
 describe('rateStats', () => {
+  it('Hellwarden\'s Will lines read with Ø as Q/@ (bug 01/01) rate as a keep', () => {
+    const r = rate(['+1 To ALL SKILLS', '+2@% INCREASED ATTACK SPEED', '+2QO% FASTER CAST RATE', '-8% To ENEMY MAGIC RESISTANCE', '-8% To ENEMY FIRE RESISTANCE', '+4 to MANA AFTER £ACH KiLL'], 'Death Mask');
+    expect(r.verdict).toBe('keep');
+    expect(r.lines.find((l) => /MANA AFTER/i.test(l.raw)).grade).toBe('other');
+  });
   it('+3 Cold Skills amulet (bug report 24/12) is a keep for the Blizzard Sorceress', () => {
     const r = rate(['Required Level: 45', '+3 To CoLD SkiLLs (SORCERESS ONLY)', '*15 Te ENERGY'], 'Amulet');
     expect(r.verdict).toBe('keep');

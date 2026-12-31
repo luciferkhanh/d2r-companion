@@ -96,8 +96,13 @@ function evaluate(input, rules, lang = 'vi') {
   }
   switch (match.kind) {
     case 'unique':
-    case 'set':
-      return rateUnique(input, rules);
+    case 'set': {
+      const r = rateUnique(input, rules);
+      // a unique the Builds tab recommends is worth keeping even when its tier is unknown
+      const used = input.rating && input.rating.fit && input.rating.fit.usedBy;
+      if (r.verdict === 'consider' && used && used.length) return v('keep', 'r.usedByBuild', { b: used.slice(0, 2).map((b) => b.name).join(', ') });
+      return r;
+    }
     case 'runeword': {
       const tier = tierOf(rules.runewordTiers, match.name) || 'C';
       return tier === 'S' || tier === 'A'

@@ -33,9 +33,21 @@ function compile(templates) {
 }
 
 /** Undo the OCR slips the D2R font causes: + read as * or #, 1 read as ] [ | l I, "to" as Te/Toe. */
-function fixOcr(line) {
-  return String(line || '').trim().replace(/\s+/g, ' ')
+// the game's slashed zero Ø comes back as Q, @ or O, often as two or three of them for one zero
+// ("+2Q%" = 20, "+2QO@%" = 200): each such run becomes k zeros, k = half its length by default
+const ZERO_RUN = /(?<=\d)[QO@Øo0]*[Q@Ø][QO@Øo0]*(?=[%\s:(]|$)/g;
+function zeroVariants(text, pick) {
+  return text.replace(ZERO_RUN, (m) => '0'.repeat(pick(m.length)));
+}
+
+function fixOcr(line, pick = (n) => Math.ceil(n / 2)) {
+  const t = String(line || '').trim().replace(/\s+/g, ' ')
+    .replace(/^[‘“'"`]+\s*/, '')
+    .replace(/^~(?=\d)/, '-').replace(/^~?%(?=\d)/, '+');
+  return zeroVariants(t, pick)
     .replace(/^[*#✱•¥]\s*/, '+')
+    .replace(/£/g, 'E')
+    .replace(/(?<=\d)[Oo](?=[\d%\s:]|$)/g, '0')
     .replace(/#(?=\d)/g, '+')
     .replace(/(^|[\s+\-])[\][|lI](?=[\s\-%0-9]|$)/g, '$11')
     .replace(/(?<=[0-9])[\][|](?=[0-9%\s]|$)/g, '1')
@@ -60,7 +72,21 @@ function parseStatLine(line, templates) {
   const compiled = compile(templates);
   for (const c of compiled) {
     const m = text.match(c.re);
-    if (m) return result(c, m, text);
+    if (m) {
+      const out = result(c, m, text);
+      // other readings of a garbled zero run, for checking against a known stat range
+      const runs = (String(line).match(ZERO_RUN) || []).filter((r) => /[^0]/.test(r));
+      if (runs.length === 1 && runs[0].length > 1) {
+        const alts = [];
+        for (let k = 1; k <= runs[0].length; k++) {
+          const tk = fixOcr(line, () => k);
+          const mk = tk.match(c.re);
+          if (mk) alts.push(result(c, mk, tk).value);
+        }
+        out.alts = [...new Set(alts)];
+      }
+      return out;
+    }
   }
   // fuzzy fallback for letters the OCR garbles (the ⊕-shaped O: "Pe1seN LENGTH REDUCED BY 25%")
   const lower = text.toLowerCase().replace(/(?<=[a-z])[10](?=[a-z])/g, 'o');

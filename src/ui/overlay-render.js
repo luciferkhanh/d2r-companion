@@ -58,14 +58,15 @@
 
   function fitRows(r) {
     const f = r.rating && r.rating.fit;
-    if (!f || r.match.kind === 'rune' || !r.rating.lines.some((l) => l.grade === 'great' || l.grade === 'good')) return '';
+    const used = f && f.usedBy && f.usedBy.length ? `<p class="fit-builds used">${tr('o.usedBy')}: ${f.usedBy.map((b) => esc(b.name)).join(' · ')}</p>` : '';
+    if (!f || r.match.kind === 'rune' || !r.rating.lines.some((l) => l.grade === 'great' || l.grade === 'good')) return used ? `<h3>${tr('o.fit')}</h3>${used}` : '';
     const roles = f.roles.slice(0, 3).map((x) => tr(`o.role.${x}`));
     const parts = [];
     if (f.classes.length) parts.push(f.classes.join(', '));
     if (roles.length) parts.push(roles.join(' · '));
     let body = parts.length ? `<p class="fit-main">${esc(parts.join(' — '))}</p>` : `<p class="fit-main muted">${tr(f.universal ? 'o.fitAll' : 'o.fitNone')}</p>`;
     if (f.builds.length && f.builds.length <= 5) body += `<p class="fit-builds">${f.builds.map((b) => esc(b.name)).join(' · ')}</p>`;
-    return `<h3>${tr('o.fit')}</h3>${body}`;
+    return `<h3>${tr('o.fit')}</h3>${used}${body}`;
   }
 
   function socketRows(r) {
