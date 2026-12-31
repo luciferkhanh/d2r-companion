@@ -1058,8 +1058,7 @@
    },
    {
     "stats": [
-     "pierce-fire",
-     "pierce-mag"
+     "pierce-fire"
     ],
     "good": 5,
     "great": 8,
@@ -1081,8 +1080,7 @@
    },
    {
     "stats": [
-     "pierce-ltng",
-     "pierce-dmg"
+     "pierce-ltng"
     ],
     "good": 5,
     "great": 8,
@@ -1186,6 +1184,27 @@
     "tags": [
      "melee",
      "ranged",
+     "physical"
+    ]
+   },
+   {
+    "stats": [
+     "pierce-mag"
+    ],
+    "good": 5,
+    "great": 8,
+    "tags": [
+     "caster",
+     "magic"
+    ]
+   },
+   {
+    "stats": [
+     "pierce-dmg"
+    ],
+    "good": 5,
+    "great": 8,
+    "tags": [
      "physical"
     ]
    }

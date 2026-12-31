@@ -207,6 +207,9 @@ function buildData(rawDir, outDir) {
   const statTemplates = src.table('properties')
     .filter((p) => has(p.code) && has(p['*Tooltip']))
     .map((p) => ({ stat: p.code, template: String(p['*Tooltip']) }));
+  // Properties.txt copies the Fire / Lightning tooltip onto the magic and physical pierce rows
+  const TEMPLATE_FIX = { 'pierce-mag': '-#% to Enemy Magic Resistance', 'pierce-dmg': '-#% to Enemy Physical Resistance' };
+  for (const t of statTemplates) if (TEMPLATE_FIX[t.stat]) t.template = TEMPLATE_FIX[t.stat];
   write('stat-templates.json', statTemplates);
 
   return { bases: bases.length, runes: runes.length, runewords: runewords.length, uniques: uniques.length, sets: sets.length, statTemplates: statTemplates.length };

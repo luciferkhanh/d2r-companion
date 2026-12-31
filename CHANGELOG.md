@@ -6,7 +6,7 @@
 
 - Fix: Hellwarden's Will (Reign of the Warlock unique) was missing by name — the game-data dump lists it as "Unique Warlock Helm". Without a name, the verdict depended on how the OCR read the numbers that time, so the same helm came out as keep one time and drop the next.
 - The game's slashed zero Ø, which the OCR returns as Q, @, O or two or three of them ("+2Q%", "+2QO@%"), is read as zeros; for uniques and sets the reading that fits the item's real range is used (+200% Enhanced Defense, not +2%).
-- "+4 to Mana after each Kill" is no longer mistaken for a skill line.
+- "+4 to Mana after each Kill" is no longer mistaken for a skill line, and "-x% to Enemy Magic / Physical Resistance" lines are no longer shown as Fire / Lightning (the game table copies the wrong tooltip there).
 - A unique or set item that a build in the Builds tab uses says so on the card and is a keep.
 
 ## 0.8.8 – 2026-12-25
