@@ -76,7 +76,9 @@ async function createOcr({ langPath = path.join(LANG_DIR, '4.0.0'), cacheDir = p
       if (!raw.length) return data.text.split('\n').map(cleanLine).filter(Boolean).map((text) => ({ text, rect: null }));
       return raw
         // a runeword's quoted rune line ('⊕rtS⊕l') often comes back with low confidence: keep it
-        .filter((l) => l.confidence >= MIN_LINE_CONF || QUOTED.test(cleanLine(l.text)))
+        .filter((l, i) => l.confidence >= MIN_LINE_CONF || QUOTED.test(cleanLine(l.text))
+          // the top line is the name; grey names (socketed / ethereal items) come back with low confidence
+          || (i === 0 && /^[A-Za-z' \-]{3,40}$/.test(cleanLine(l.text).trim())))
         .map((l) => ({
           text: cleanLine(l.text),
           rect: { x: box.x + l.bbox.x0 - PAD, y: box.y + l.bbox.y0 - PAD, width: l.bbox.x1 - l.bbox.x0, height: l.bbox.y1 - l.bbox.y0 },

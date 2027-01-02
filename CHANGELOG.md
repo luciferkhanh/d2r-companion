@@ -2,6 +2,10 @@
 
 *Tiếng Việt: [xem bên dưới](#nhật-ký-thay-đổi).*
 
+## 0.8.10 – 2027-01-02
+
+- Fix: grey item names (socketed or ethereal bases, e.g. a 3-socket Flail) were read correctly but with low OCR confidence and thrown away, so the first stat line was taken as the name. The top line is now kept when it looks like a name.
+
 ## 0.8.9 – 2027-01-01
 
 - Fix: Hellwarden's Will (Reign of the Warlock unique) was missing by name — the game-data dump lists it as "Unique Warlock Helm". Without a name, the verdict depended on how the OCR read the numbers that time, so the same helm came out as keep one time and drop the next.
@@ -107,6 +111,7 @@
 
 ## Nhật ký thay đổi
 
+- **0.8.10 (02/01/2027):** sửa lỗi tên màu xám (phôi có lỗ / ethereal, vd. Flail 3 lỗ) bị bỏ vì OCR báo độ tin thấp.
 - **0.8.9 (01/01/2027):** nhận ra Hellwarden's Will (unique mới của Reign of the Warlock, dữ liệu gốc ghi tên tạm); đọc đúng số 0 hình Ø (Q, @, QO@…) và chọn cách đọc khớp khoảng chỉ số của món; món unique/set mà build trong app dùng thì ghi rõ và GIỮ.
 - **0.8.8 (25/12/2026):** sửa lỗi đọc sai dòng "Socketed (3)" (thành "SeckeTeED (3)") khiến phôi 3 lỗ bị coi là chưa có lỗ và gợi ý runeword 2 lỗ; phôi Superior ghi rõ trên thẻ.
 - **0.8.7 (24/12/2026):** tìm được tooltip bị mép màn hình/cửa sổ game cắt mất một cạnh (trước đó ra tên rác, không có chỉ số); dây chuyền/nhẫn có dòng skill roll tối đa (vd. +3 Cold Skills) được GIỮ và gợi ý đúng build băng.

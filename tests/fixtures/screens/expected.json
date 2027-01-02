@@ -432,5 +432,24 @@
     "verdict": "keep",
     "mustName": true,
     "note": "Ảnh Khanh gửi 01/01/2027: unique Reign of the Warlock, trong dữ liệu d2data có tên tạm 'Unique Warlock Helm' nên trước 0.8.9 không nhận ra; số 0 hình Ø đọc thành Q/@/QO@."
+  },
+  "real-grey-flail-3os.png": {
+    "cursor": [
+      280,
+      330
+    ],
+    "quality": "normal",
+    "name": "Flail",
+    "verdict": "consider",
+    "mustName": true,
+    "sockets": 3,
+    "shortName": true,
+    "note": "Ảnh Khanh gửi 02/01/2027: tên xám (đồ có lỗ) đọc đúng 'FLaiL' nhưng độ tin 8 nên trước 0.8.10 bị bỏ dòng tên. Mép trái tooltip bị cắt.",
+    "box": [
+      0,
+      315,
+      558,
+      377
+    ]
   }
 }
